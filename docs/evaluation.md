@@ -79,4 +79,10 @@ The Python monthly/map tests and 3,366 web/Python comparison cases verify code,
 input handling, units, support rules and consistent outputs. The independent state
 checks also reproduce saved predictions and scores. These are important engineering
 checks, but they do not establish the reliability of monthly household estimates.
-That remains a separate validation task.
+That remains a separate validation task. The
+[external monthly protocol and runner](monthly-household-validation.md) now specify
+how to freeze estimates, reveal monthly actuals, compare the state-account baseline,
+report errors by home type/geography and evaluate uncertainty on separate clusters.
+NEEA RBSA provides a documented candidate source, but access, individual meter scope
+and coverage still require verification. No monthly household accuracy result has
+been produced; software-test fixtures are not observations.

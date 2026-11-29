@@ -20,3 +20,18 @@
 
 See `tests/test_refresh.py`, `web-app-20261116/scripts/verify-final.mjs` and the
 [annual/state report](../reports/final-evaluation-20261129/report.md).
+
+## External monthly validation preparation — later November 29 update
+
+- Added a two-step freeze/score runner, provenance record, blank input templates
+  and a [prespecified protocol](monthly-household-validation.md).
+- **17 new tests passed**, including production-estimator parity, future-input
+  independence, separation of calibration/evaluation buildings, incomplete-month
+  accounting, retained zero usage, frozen-file tamper detection and the two-step CLI.
+- Full Python suite after the addition: **62 passed, 8 skipped** in the existing
+  environment. Skip reasons remain the optional legacy artifacts noted above.
+- Submission check passed: **174 selected files**, 54 Python sources, 35 JSON files,
+  180 local documentation links, and unchanged saved source/forecast evidence.
+- Synthetic fixtures exercise evaluator behavior only. No external monthly
+  household records were obtained and no monthly accuracy score was produced.
+- Public estimates and published uncertainty remain unchanged by this preparation.

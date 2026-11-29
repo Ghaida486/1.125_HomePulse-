@@ -32,11 +32,15 @@ docs/midpoint/README-at-midpoint.md
 docs/midpoint/recording-checklist.txt
 docs/midpoint/video-script.md
 docs/midpoint/video-timing.json
+docs/monthly-household-validation.md
 docs/references/recs2020_codebook_v7.xlsx
 docs/setup-check-20261114/rebuild-verification.json
 docs/setup-verification-20261114.md
 docs/setup.md
 docs/target-input-audit-20261114/result.json
+docs/templates/monthly-household-actuals.csv
+docs/templates/monthly-household-profiles.csv
+docs/templates/monthly-household-source.json
 docs/usability-results.csv
 docs/usability-test.md
 experiments/apartment-inputs-20261116/README.md
@@ -104,6 +108,7 @@ reports/monthly/test-predictions.csv
 reports/monthly/test-state-metrics.csv
 requirements-lock.txt
 scripts/build_monthly.py
+scripts/check_monthly_households.py
 scripts/check_submission.py
 scripts/download_monthly_sources.py
 scripts/evaluate_final.py
@@ -122,6 +127,7 @@ src/homepulse/home_profile_training.py
 src/homepulse/home_profile_ui.py
 src/homepulse/location_estimator.py
 src/homepulse/monthly.py
+src/homepulse/monthly_household_check.py
 src/homepulse/monthly_map.py
 src/homepulse/monthly_ui.py
 src/homepulse/peer_matching.py
@@ -137,6 +143,7 @@ tests/test_geography.py
 tests/test_home_profile.py
 tests/test_location_estimator.py
 tests/test_monthly.py
+tests/test_monthly_household_check.py
 tests/test_monthly_map.py
 tests/test_peer_matching.py
 tests/test_pipeline.py

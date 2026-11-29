@@ -1,0 +1,11 @@
+{
+  "provider": "",
+  "url": "",
+  "permission_or_license": "",
+  "geographic_scope": "",
+  "retrieved_on": "",
+  "calendarization_notes": "",
+  "external_households_not_used_in_recs_profile_build": false,
+  "outcomes_not_used_to_select_this_model": false,
+  "unit_metering_confirmed": false
+}

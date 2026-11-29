@@ -413,8 +413,12 @@ integration. Automatic scheduling/publication and monthly household intervals ar
 
 1. Run the [3–5-person user test](docs/usability-test.md), document actual observations
    and fix misunderstandings. Results are currently blank.
-2. Obtain suitable household monthly observations before claiming monthly accuracy;
-   meanwhile keep outputs explicitly framed as planning scenarios.
+2. Run the [external monthly household check](docs/monthly-household-validation.md)
+   when suitable observed data is obtained. A two-step runner now freezes predictions
+   before reading actuals, compares with the state-account baseline and checks errors
+   and interval coverage by subgroup. NEEA RBSA is a candidate requiring access and
+   meter/coverage verification. No external monthly results are available yet;
+   outputs remain planning scenarios.
 3. Evaluate an untouched future state period when suitable observations are available.
    The current method choice used an already inspected historical test.
 4. Record a focused final demo connecting a renter's comparison to the calculation,

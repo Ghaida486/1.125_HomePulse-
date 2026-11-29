@@ -16,6 +16,7 @@ technologies, architecture, code, demo, risks and next steps.
 | [System architecture](architecture.md) | Offline model development, SQLite storage, export and public/local app execution |
 | [Data sources and cleaning](data-and-cleaning.md) | Variables, cleaning checks, exclusions, units, survey weights and source hashes |
 | [Model evaluation](evaluation.md) | XGBoost graph, baseline comparisons, test periods, subgroup errors and household limitations |
+| [External monthly household check](monthly-household-validation.md) | Candidate observed data, frozen protocol, blank templates and two-step runner; monthly results pending |
 | [Installation and reproduction](setup.md) | Run the public app, rebuild data/models and execute checks |
 | [Response to instructor feedback](feedback-response-20261114.md) | How baseline, leakage, tuning, weights and uncertainty suggestions were addressed |
 | [Household validation protocol](household-validation-plan-20261114.md) | Preserved design required to reproduce the historical household investigation |

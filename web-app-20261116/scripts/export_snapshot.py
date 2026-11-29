@@ -55,7 +55,7 @@ evidence = {
 }
 (root/'evidence').mkdir(exist_ok=True)
 (root/'evidence/model-results.json').write_text(json.dumps(evidence, allow_nan=False, separators=(',',':')))
-(root/'dist/assets/homepulse-data.json').write_text(json.dumps(payload, allow_nan=False, separators=(',',':')))
-(root/'dist/assets/plotly.min.js').write_text(get_plotlyjs())
+(root/'public/assets/homepulse-data.json').write_text(json.dumps(payload, allow_nan=False, separators=(',',':')))
+(root/'public/assets/plotly.min.js').write_text(get_plotlyjs())
 (root/'scripts/parity-fixtures.json').write_text(json.dumps(fixtures, allow_nan=False))
 print(json.dumps({'profile_groups':len(profiles),'supported_groups':sum('factor' in v for v in profiles.values()),'parity_cases':len(fixtures),'state_month_tests':len(evidence['test_predictions'])}))

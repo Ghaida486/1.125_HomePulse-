@@ -30,7 +30,7 @@ def main():
         source=args.workbook
         try:
             if args.api:
-                template=json.loads((args.web_root/'dist/assets/homepulse-data.json').read_text())
+                template=json.loads((args.web_root/'public/assets/homepulse-data.json').read_text())
                 result=EIAClient(load_api_key(ROOT)).fetch_residential(template['states'],start=args.api_start,end=args.api_end)
                 rows,provenance=result.rows,result.provenance
             else:
@@ -44,7 +44,7 @@ def main():
                 rows=read_workbook(source)
             def check(path):
                 subprocess.run([args.node,str(args.web_root/'scripts/validate-payload.mjs'),str(path)],check=True,capture_output=True)
-            receipt=refresh(args.web_root/'dist/assets/homepulse-data.json',rows,args.snapshots,check,provenance=provenance)
+            receipt=refresh(args.web_root/'public/assets/homepulse-data.json',rows,args.snapshots,check,provenance=provenance)
             success=True
         except EIAError as error:
             receipt={'status':'failed','active_snapshot':'unchanged','mode':mode,'error_code':error.code,'reason':str(error)}

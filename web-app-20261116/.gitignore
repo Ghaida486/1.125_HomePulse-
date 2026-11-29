@@ -3,3 +3,16 @@ __pycache__/
 *.pyc
 *.tar.gz
 .openai/site-workflow/
+
+node_modules/
+dist/
+.next/
+.wrangler/
+.env*
+.openai/execution-profile.json
+
+.sites-runtime/
+.vinext/
+.dev.vars*
+*.tsbuildinfo
+next-env.d.ts

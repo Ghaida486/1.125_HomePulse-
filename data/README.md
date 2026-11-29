@@ -41,6 +41,6 @@ internet connection.
 The full RECS 2020 household CSV is **not bundled**. Its download/checksum procedure
 is included, together with the [RECS codebook](../docs/references/recs2020_codebook_v7.xlsx).
 The public app's aggregate household profiles are included in
-[its JSON snapshot](../web-app-20261116/dist/assets/homepulse-data.json).
+[its JSON snapshot](../web-app-20261116/public/assets/homepulse-data.json).
 Generated SQLite databases and fitted model binaries are rebuilt using the
 [setup instructions](../docs/setup.md).

@@ -34,7 +34,7 @@ def test_corrupt_input_rejected(obs,mode):
     with pytest.raises(ValueError):validate_observations(x,STATES,'2026-08')
 
 def test_failed_refresh_keeps_active_and_fallback(tmp_path,obs):
-    payload=(ROOT/'web-app-20261116/dist/assets/homepulse-data.json').read_bytes()
+    payload=(ROOT/'web-app-20261116/public/assets/homepulse-data.json').read_bytes()
     active=tmp_path/'homepulse-data.json';active.write_bytes(payload)
     backup=tmp_path/'homepulse-fallback.json';backup.write_bytes(payload)
     def reject(path):raise ValueError('Candidate contract failed')
@@ -44,7 +44,7 @@ def test_failed_refresh_keeps_active_and_fallback(tmp_path,obs):
 
 def test_successful_refresh_archives_and_atomically_promotes(tmp_path,obs):
     active=tmp_path/'homepulse-data.json'
-    old=(ROOT/'web-app-20261116/dist/assets/homepulse-data.json').read_bytes();active.write_bytes(old)
+    old=(ROOT/'web-app-20261116/public/assets/homepulse-data.json').read_bytes();active.write_bytes(old)
     def validate(path):
         d=json.loads(path.read_text());assert len(d['forecasts'])==153
         assert all(r['forecast_method']=='same_month_three_year_mean' for r in d['forecasts'])

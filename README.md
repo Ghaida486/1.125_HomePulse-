@@ -6,6 +6,8 @@ Updated November 29, 2026
 
 [Open the working app](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/) · [Installation and reproduction](docs/setup.md) · [Detailed architecture](docs/architecture.md) · [Supporting documents](docs/README.md)
 
+**New public API:** [Try a request](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/developers) · [API documentation](docs/public-api.md). Other apps can request the same estimate, with provenance and survey support; no HomePulse key is required.
+
 The current app adds **Compare two homes**, a checked data-refresh/fallback workflow,
 and annual household error evidence. It now uses the **seasonal average** for state
 forecasts, because that method beat XGBoost in the historical comparison.
@@ -62,6 +64,7 @@ household accuracy remains an open part of the project.
 | **Seasonal average** | Mean of the same month in the previous three years, calculated separately for each state | Offline snapshot build and refresh |
 | **SQLite** | Stores prepared observations, saved forecast values, household profiles, evaluation results and build metadata | In the offline pipeline and local prototype; exported to aggregate JSON for the public app |
 | **EIA API v2 + Python HTTP client** | Retrieves residential state sales/account counts with pagination, unit checks and bounded retries; saved snapshots survive failures | Offline refresh; implementation tested with HTTP fixtures, live connection pending personal key |
+| **HomePulse API v1 · Vinext/Vite + Cloudflare Worker** | Validates HTTP requests, calls the shared calculation, returns JSON with survey support and provenance; uses saved fallback data | Public server; no per-request EIA fetch or model training |
 | **JavaScript** | Validates the four user inputs, looks up a saved forecast and profile factor, calculates the home estimate and creates the downloadable JSON report | In the user's browser |
 | **Plotly** | Draws the clickable U.S. map, state electricity outlook and state-average/home-profile comparison bars | In the public browser app; also used in the local prototype and evaluation charts |
 | **HTML + CSS** | Define the form, navigation, explanatory panels and responsive dark-theme layout | In the public browser app |
@@ -110,6 +113,10 @@ flowchart TD
   C --> ARCH[Timestamped snapshot and hash manifest]
   ARCH --> A[Active snapshot + previous valid fallback]
   A --> B[Browser validates active; falls back if necessary]
+  A --> W[Worker validates active; falls back if necessary]
+  EXT[Other apps: GET or POST /api/v1/estimate] --> W
+  W --> CALC
+  CALC --> JSON[API response: estimate, support, provenance and limitations]
   U[State, month, home type, unit floor area] --> UI[Estimate or Compare two homes]
   B --> UI
   UI --> CALC[State MWh × 1000 ÷ accounts × survey factor]
@@ -262,8 +269,8 @@ estimate. See [matching and validation details](docs/code-walkthrough.md).
 Relevant code: [survey matcher](src/homepulse/peer_matching.py),
 [Python calculation](src/homepulse/monthly.py),
 [SQLite-to-web export](web-app-20261116/scripts/export_snapshot.py),
-[browser calculation](web-app-20261116/dist/model.js)
-and [public interface](web-app-20261116/dist/app.js).
+[browser calculation](web-app-20261116/public/model.js)
+and [public interface](web-app-20261116/public/app.js).
 
 ### D. Evaluation and software verification
 
@@ -365,8 +372,8 @@ The **How it works** page explains the three user steps and the calculation:
 state forecast × 1,000 ÷ residential accounts × home-profile factor. It also provides
 data-source links and explains the research snapshot and comparison rules. Return
 to **Estimate** and choose **Download this estimate** to save a JSON report containing
-the selected profile, calculation results, snapshot date and source links. User
-entries stay in the browser.
+the selected profile, calculation results, snapshot date and source links. Planner
+entries stay in the browser. API playground requests are sent to the HomePulse server; the application does not persist them.
 
 ### 5.6 Inspect the calculation and geographic fallback
 
@@ -383,11 +390,11 @@ tested local November 18 update; the earlier walkthrough images show the Novembe
 To run the same prepared interface locally:
 
 ```bash
-python3 -m http.server 8767 --directory web-app-20261116/dist
+python3 -m http.server 8767 --directory web-app-20261116/public
 ```
 
-Open `http://127.0.0.1:8767/`. The prepared web snapshot does not require an ML package
-installation. Full build and verification commands are in [setup instructions](docs/setup.md).
+Open `http://127.0.0.1:8767/`. This serves the planner only, without API routes. The prepared web snapshot does not require an ML package
+installation. For the website plus API, follow the Node setup in [API documentation](docs/public-api.md). Full build and verification commands are in [setup instructions](docs/setup.md).
 
 ### 5.7 Compare two homes
 
@@ -399,6 +406,18 @@ shows its support geography; the larger profile expands to national survey suppo
 Open annual accuracy evidence and download both profiles with their assumptions.
 
 ![Two-home comparison](docs/images/demo/07-compare-two-homes.jpg)
+
+### 5.8 Use the public API from another application
+
+Open the [API playground](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/developers),
+choose a profile and click **Send request**. The response includes monthly kWh,
+comparison-group support, the calculation and data dates. GET and POST use the same
+`public/model.js` calculation as the planner. Unsupported months or weak survey support
+return a structured error, not a made-up estimate. See the [API guide](docs/public-api.md)
+for curl, Python and JavaScript examples, OpenAPI, errors and the local server setup.
+
+This API exposes the existing planning calculation; it does not establish new monthly
+household accuracy. The offline EIA API adapter refreshes source data separately.
 
 ## 6. Risks and evidence limits
 
@@ -430,7 +449,7 @@ a personal key. Automatic scheduling/publication and monthly household intervals
    method choice, evidence and limitations.
 
 Implemented since midpoint: two-home comparison, seasonal default, annual diagnostic
-and support evidence, plus checked refresh/fallback. The EIA API adapter has now been
+and support evidence, plus checked refresh/fallback and a public read-only estimate API. The EIA API adapter has now been
 added alongside the workbook option. A real API retrieval is still pending; no
 fixture-based check is reported as a successful live connection.
 

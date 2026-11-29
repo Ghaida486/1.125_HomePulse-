@@ -52,3 +52,27 @@ See `tests/test_refresh.py`, `web-app-20261116/scripts/verify-final.mjs` and the
   Fixture replay is not a new data release. The public snapshot remains unchanged.
 - This connects HomePulse to an external data API. It does not create or deploy a
   public HomePulse prediction endpoint.
+
+
+## Public HomePulse API — November 29, 2026
+
+- Public Sites version 7, source revision `9bf35d6ea294e6eafbafee3cc255a72a9493f47f`.
+- 22 API tests passed: GET/POST parity with the shared browser function, supported
+  state/type/size combinations, strict input validation, CORS, error statuses,
+  bounded request bodies, active/fallback validation and no snapshot mutation.
+- Existing JavaScript checks passed: 3,366 Python/browser scenarios, 408 unsupported
+  groups, 24 corrupt payloads, independent two-home profiles and report consistency.
+- Python suite: 84 passed, 8 skipped. The skipped artifact-dependent checks are not
+  counted as passing predictive validation.
+- The GitHub-source copy installed with the frozen pnpm lockfile and built successfully
+  using the documented local configuration. The deployment artifact built successfully.
+- 11 real HTTP checks passed locally and against the public HTTPS site, without a
+  sign-in or API credential: GET/POST, options, CORS preflight, invalid month, unknown
+  route, health, OpenAPI, homepage, developer page and shared module delivery.
+- Browser playground verified HTTP 200 for MA, November 2026, apartment building
+  with 5+ units, 1,000 sq ft: 338.4509602279417 kWh (338 rounded), 149 Northeast homes.
+- These checks establish API operation and implementation consistency. They do not
+  establish monthly household predictive accuracy or live EIA source connectivity.
+
+[Public API playground](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/developers)
+· [Contract and usage](public-api.md).

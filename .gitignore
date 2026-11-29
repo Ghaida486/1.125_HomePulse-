@@ -24,9 +24,15 @@ dist/
 experiments/**/*.ubj
 experiments/**/*.joblib
 
-# The buildless public web app is source and must be included in GitHub.
-!web-app-20261116/dist/
-!web-app-20261116/dist/**
+# Generated Worker build and local tool caches
+web-app-20261116/dist/
+web-app-20261116/node_modules/
+web-app-20261116/.wrangler/
+web-app-20261116/.sites-runtime/
+web-app-20261116/.vinext/
+web-app-20261116/.next/
+web-app-20261116/*.tsbuildinfo
+web-app-20261116/next-env.d.ts
 # Hosting identity and local editor state are not needed to run the project.
 web-app-20261116/.openai/
 

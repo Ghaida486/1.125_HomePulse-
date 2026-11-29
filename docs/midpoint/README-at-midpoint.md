@@ -246,8 +246,8 @@ estimate. See [matching and validation details](../../docs/code-walkthrough.md).
 Relevant code: [survey matcher](../../src/homepulse/peer_matching.py),
 [Python calculation](../../src/homepulse/monthly.py),
 [SQLite-to-web export](../../web-app-20261116/scripts/export_snapshot.py),
-[browser calculation](../../web-app-20261116/dist/model.js)
-and [public interface](../../web-app-20261116/dist/app.js).
+[browser calculation](../../web-app-20261116/public/model.js)
+and [public interface](../../web-app-20261116/public/app.js).
 
 ### D. Evaluation and software verification
 
@@ -372,7 +372,7 @@ tested local November 18 update; the earlier walkthrough images show the Novembe
 To run the same prepared interface locally:
 
 ```bash
-python3 -m http.server 8767 --directory web-app-20261116/dist
+python3 -m http.server 8767 --directory web-app-20261116/public
 ```
 
 Open `http://127.0.0.1:8767/`. The prepared web snapshot does not require an ML package

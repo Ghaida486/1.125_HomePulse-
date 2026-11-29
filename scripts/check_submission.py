@@ -44,7 +44,7 @@ def main():
                 "data/README.md", "data/source-manifest.json",
                 "data/sources/eia_monthly_state_sales.xlsx",
                 "data/sources/monthly_residential_sales_2010_2026.csv",
-                "web-app-20261116/dist/index.html", "web-app-20261116/dist/model.js"}
+                "web-app-20261116/public/index.html", "web-app-20261116/public/model.js"}
     require(required.issubset(listed), "A required entry is absent from the manifest")
     python_files = json_files = links = byte_count = 0
     for relative in listed:
@@ -126,7 +126,7 @@ def main():
             require(close(value, evidence["historical_test"][label][key]), f"Incorrect {label} {key}")
         metrics[label] = measured
 
-    data = load_json("web-app-20261116/dist/assets/homepulse-data.json")
+    data = load_json("web-app-20261116/public/assets/homepulse-data.json")
     require("test_predictions" not in data and "state_metrics" not in data,
             "Technical results should be separate from public app data")
     require(len(data["states"]) == 51 and len(data["profiles"]) == 1530,

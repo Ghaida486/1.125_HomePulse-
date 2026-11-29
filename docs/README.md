@@ -45,3 +45,5 @@ implement the guide's full replicate-weight uncertainty procedure.
 
 The current midpoint presentation and recording guide are included under `docs/midpoint/`.
 Older recording drafts, the course handout and duplicate figure formats are excluded.
+
+- [Public HomePulse API](public-api.md): endpoints, input contract, examples, fallback and verification.

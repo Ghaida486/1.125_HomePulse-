@@ -6,11 +6,27 @@ The commands below run from the repository root.
 ## Open the prepared web app
 
 ```bash
-python3 -m http.server 8767 --directory web-app-20261116/dist
+python3 -m http.server 8767 --directory web-app-20261116/public
 ```
 
 Open `http://127.0.0.1:8767/`. The included aggregate snapshot needs no ML installation
 and covers September–November 2026.
+
+## Run the website and public API together
+
+The static preview above does not serve API routes. Use Node 22.13+ and pnpm 10.11.0:
+
+```bash
+cd web-app-20261116
+pnpm install --frozen-lockfile
+pnpm setup:local
+pnpm test
+pnpm build
+pnpm start
+```
+
+Open `http://127.0.0.1:8787/` or `/developers.html`. Return to the repository root for
+Python commands. See [the API guide](public-api.md) for HTTP checks and examples.
 
 ## Rebuild the monthly data and models
 

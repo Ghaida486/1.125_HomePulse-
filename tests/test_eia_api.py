@@ -122,7 +122,7 @@ def test_config_uses_environment_or_ignored_file_without_echoing(tmp_path,monkey
 
 def test_api_fixture_refresh_keeps_previous_snapshot_and_archives_normalized_data(tmp_path):
     """Replay included real workbook-derived rows through a mocked API boundary."""
-    original=(ROOT/"web-app-20261116/dist/assets/homepulse-data.json").read_bytes()
+    original=(ROOT/"web-app-20261116/public/assets/homepulse-data.json").read_bytes()
     template=json.loads(original)
     obs=validate_observations(read_workbook(ROOT/"data/sources/eia_monthly_state_sales.xlsx"),template["states"])
     obs=obs.sort_values(["date","state"])
@@ -153,8 +153,8 @@ def test_api_fixture_refresh_keeps_previous_snapshot_and_archives_normalized_dat
 
 
 def test_missing_key_cli_keeps_saved_assets_and_writes_safe_failure_log(tmp_path):
-    web=tmp_path/"web"; assets=web/"dist/assets"; assets.mkdir(parents=True)
-    original=(ROOT/"web-app-20261116/dist/assets/homepulse-data.json").read_bytes()
+    web=tmp_path/"web"; assets=web/"public/assets"; assets.mkdir(parents=True)
+    original=(ROOT/"web-app-20261116/public/assets/homepulse-data.json").read_bytes()
     for name in ["homepulse-data.json","homepulse-fallback.json"]:
         (assets/name).write_bytes(original)
     env=os.environ.copy();env["EIA_API_KEY"]=""

@@ -57,7 +57,7 @@ invalid measurements, duplicate households and accidental mutation by a caller.
 
 ## 3. Reject inconsistent snapshots before showing a result
 
-**Code:** [`validateSnapshot()`, `validateSupport()` and `estimate()`](../web-app-20261116/dist/model.js).
+**Code:** [`validateSnapshot()`, `validateSupport()` and `estimate()`](../web-app-20261116/public/model.js).
 
 The browser checks the snapshot's schema, complete state-month coverage, unique
 forecasts, positive finite sales/account counts and the three-month cutoff. It also
@@ -74,8 +74,8 @@ inconsistent geography and other failures. Every corrupted snapshot must be reje
 ## 4. Carry the calculation into the interface and download
 
 **Code:** [`export_snapshot.py`](../web-app-20261116/scripts/export_snapshot.py),
-[`evidence-view.js`](../web-app-20261116/dist/evidence-view.js),
-[`app.js`](../web-app-20261116/dist/app.js).
+[`evidence-view.js`](../web-app-20261116/public/evidence-view.js),
+[`app.js`](../web-app-20261116/public/app.js).
 
 The exporter separates aggregate public data from repository-only model evidence.
 The website displays four calculated steps and the matching decision table. The

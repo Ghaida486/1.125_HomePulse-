@@ -1,0 +1,451 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "HomePulse Public API",
+    "version": "1.0.0",
+    "description": "Read-only electricity planning estimates. No API key required. Uses the same calculation and saved data as the public website. Monthly household accuracy has not been validated. No service-availability guarantee; clients should handle 429 and 5xx responses."
+  },
+  "servers": [
+    {
+      "url": "/"
+    }
+  ],
+  "paths": {
+    "/api/v1/estimate": {
+      "get": {
+        "operationId": "getEstimate",
+        "summary": "Estimate one home",
+        "parameters": [
+          {
+            "name": "state",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Z]{2}$",
+              "description": "Supported state abbreviation or DC; see /api/v1/options."
+            }
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+              "description": "Must be an available saved-snapshot month."
+            }
+          },
+          {
+            "name": "home_type",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "enum": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ],
+              "description": "1 mobile, 2 detached, 3 attached/townhouse, 4 apartment in 2\u20134-unit building, 5 apartment in 5+-unit building."
+            }
+          },
+          {
+            "name": "area_sqft",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "number",
+              "minimum": 200,
+              "maximum": 15000,
+              "description": "Floor area of one home or apartment."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Planning estimate, supporting evidence and limitations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstimateResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Unsupported method",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body exceeds 4096 bytes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON content type required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid/unsupported input or insufficient survey support",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "No validated snapshot available",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "operationId": "createEstimate",
+        "summary": "Calculate an estimate from a JSON body (nothing is saved)",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EstimateInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Planning estimate, supporting evidence and limitations",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EstimateResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid JSON",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Unsupported method",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body exceeds 4096 bytes",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "JSON content type required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid/unsupported input or insufficient survey support",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "No validated snapshot available",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Unexpected server failure",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/options": {
+      "get": {
+        "operationId": "getOptions",
+        "summary": "Available states, months, home types and area limits",
+        "responses": {
+          "200": {
+            "description": "Options and snapshot provenance"
+          },
+          "503": {
+            "description": "No validated snapshot available",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "Validated snapshot availability (ok or degraded fallback)",
+        "responses": {
+          "200": {
+            "description": "Snapshot status; not a statement of model accuracy or data freshness"
+          },
+          "503": {
+            "description": "No validated snapshot available",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/openapi.json": {
+      "get": {
+        "operationId": "getOpenApi",
+        "summary": "This API contract",
+        "responses": {
+          "200": {
+            "description": "OpenAPI 3.1 document"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "EstimateInput": {
+        "type": "object",
+        "required": [
+          "state",
+          "month",
+          "home_type",
+          "area_sqft"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "state": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "Supported state abbreviation or DC; see /api/v1/options."
+          },
+          "month": {
+            "type": "string",
+            "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$",
+            "description": "Must be an available saved-snapshot month."
+          },
+          "home_type": {
+            "type": "integer",
+            "enum": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "description": "1 mobile, 2 detached, 3 attached/townhouse, 4 apartment in 2\u20134-unit building, 5 apartment in 5+-unit building."
+          },
+          "area_sqft": {
+            "type": "number",
+            "minimum": 200,
+            "maximum": 15000,
+            "description": "Floor area of one home or apartment."
+          }
+        }
+      },
+      "EstimateResponse": {
+        "type": "object",
+        "required": [
+          "api_version",
+          "request_id",
+          "input",
+          "estimate",
+          "support",
+          "calculation",
+          "provenance",
+          "limitations"
+        ],
+        "properties": {
+          "api_version": {
+            "type": "string"
+          },
+          "request_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "input": {
+            "$ref": "#/components/schemas/EstimateInput"
+          },
+          "estimate": {
+            "type": "object",
+            "required": [
+              "monthly_kwh",
+              "rounded_monthly_kwh",
+              "state_account_kwh",
+              "unit",
+              "purpose",
+              "prediction_interval"
+            ],
+            "properties": {
+              "monthly_kwh": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "rounded_monthly_kwh": {
+                "type": "integer"
+              },
+              "state_account_kwh": {
+                "type": "number"
+              },
+              "unit": {
+                "const": "kWh"
+              },
+              "purpose": {
+                "const": "planning_estimate"
+              },
+              "prediction_interval": {
+                "type": "null",
+                "description": "No validated monthly household interval is available."
+              }
+            }
+          },
+          "support": {
+            "type": "object",
+            "description": "Selected type/size group, geography, raw/effective counts, weights and fallback attempts."
+          },
+          "calculation": {
+            "type": "object",
+            "description": "State MWh \u00d7 1000 / residential accounts \u00d7 survey factor."
+          },
+          "provenance": {
+            "type": "object",
+            "description": "Snapshot date/source, EIA cutoff, RECS year and chosen forecast method."
+          },
+          "limitations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": [
+          "error",
+          "request_id"
+        ],
+        "properties": {
+          "request_id": {
+            "type": "string"
+          },
+          "error": {
+            "type": "object",
+            "required": [
+              "code",
+              "message"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "message": {
+                "type": "string"
+              },
+              "details": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "security": []
+}

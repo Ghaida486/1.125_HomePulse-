@@ -1,9 +1,9 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {compareProfiles,comparisonReport} from '../dist/compare.js';
-import {validateSnapshot,estimate} from '../dist/model.js';
-import {loadSnapshot} from '../dist/household-check.js';
-const data=JSON.parse(fs.readFileSync(new URL('../dist/assets/homepulse-data.json',import.meta.url)));
+import {compareProfiles,comparisonReport} from '../public/compare.js';
+import {validateSnapshot,estimate} from '../public/model.js';
+import {loadSnapshot} from '../public/household-check.js';
+const data=JSON.parse(fs.readFileSync(new URL('../public/assets/homepulse-data.json',import.meta.url)));
 const month=data.metadata.estimate_months.at(-1);
 const a={state:'MA',kind:5,area:1000},b={state:'MA',kind:5,area:1800};
 const saved=JSON.stringify(data),both=compareProfiles(data,month,a,b);

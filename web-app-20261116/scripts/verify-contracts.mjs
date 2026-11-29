@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {estimate, validateSnapshot} from '../dist/model.js';
-const data = JSON.parse(fs.readFileSync(new URL('../dist/assets/homepulse-data.json', import.meta.url)));
+import {estimate, validateSnapshot} from '../public/model.js';
+const data = JSON.parse(fs.readFileSync(new URL('../public/assets/homepulse-data.json', import.meta.url)));
 const profileKey = 'MA|5|1,000–1,499 sq ft';
 const profile = copy => copy.profiles[profileKey];
 const cases = [

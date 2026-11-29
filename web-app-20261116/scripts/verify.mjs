@@ -1,8 +1,8 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
-import {estimate,sizeBand,validateSnapshot} from '../dist/model.js';
+import {estimate,sizeBand,validateSnapshot} from '../public/model.js';
 const root=new URL('../',import.meta.url);
-const data=JSON.parse(fs.readFileSync(new URL('dist/assets/homepulse-data.json',root)));
+const data=JSON.parse(fs.readFileSync(new URL('public/assets/homepulse-data.json',root)));
 validateSnapshot(data);
 const evidence=JSON.parse(fs.readFileSync(new URL('evidence/model-results.json',root)));
 const cases=JSON.parse(fs.readFileSync(new URL('scripts/parity-fixtures.json',root)));

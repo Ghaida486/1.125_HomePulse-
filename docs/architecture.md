@@ -22,6 +22,10 @@ flowchart TD
   C --> ARCH[Timestamped snapshot and hash manifest]
   ARCH --> A[Active snapshot + previous valid fallback]
   A --> B[Browser validates active; falls back if necessary]
+  A --> W[Worker validates active; falls back if necessary]
+  EXT[Other apps: GET or POST /api/v1/estimate] --> W
+  W --> CALC
+  CALC --> JSON[API response: estimate, support, provenance and limitations]
   U[State, month, home type, unit floor area] --> UI[Estimate or Compare two homes]
   B --> UI
   UI --> CALC[State MWh × 1000 ÷ accounts × survey factor]
@@ -52,11 +56,11 @@ historical comparison evidence, not a new independent confirmation.
 - `web-app-20261116/scripts/export_snapshot.py`: historical database → schema-3 public
   JSON and reference fixtures. The exporter selects the seasonal column from the
   database; XGBoost evaluation data remain in repository evidence.
-- `dist/model.js`: strict snapshot/input checks and household calculation.
-- `dist/household-check.js`: validated fallback loading and annual error evidence.
-- `dist/compare.js`: independent Home A/B profiles, common month, linked bars and JSON
+- `public/model.js`: strict snapshot/input checks and household calculation.
+- `public/household-check.js`: validated fallback loading and annual error evidence.
+- `public/compare.js`: independent Home A/B profiles, common month, linked bars and JSON
   comparison report. A missing/invalid estimate suppresses the difference and download.
-- `dist/app.js`: map, form, outlook, provenance, navigation and integration.
+- `public/app.js`: map, form, outlook, provenance, navigation and integration.
 - `scripts/evaluate_final.py`: the annual follow-up using frozen development-derived
   profile factors, calibration/evaluation IDs, baseline and support rules.
 
@@ -74,7 +78,9 @@ one occupied home. The factor uses annual survey patterns and assumes those rela
 differences transfer to a month; that assumption remains unvalidated at household level.
 
 The public JSON includes aggregate counts and factors, not individual RECS records.
-User inputs remain in the browser; downloads are generated locally. The shared month
+Planner inputs remain in the browser; downloads are generated locally. API requests
+(including the developer playground) send the four fields to the public Worker; the
+application does not persist profiles. Hosting request logs may contain metadata. The shared month
 updates both comparison homes; each home's location, type and size remain independent.
 
 ## Validation and uncertainty
@@ -89,3 +95,22 @@ validated monthly range. Two-home differences also have no validated savings int
 The public method and date are visible; invalid snapshots and unsupported profiles
 fail without invented estimates. [Refresh details](data-refresh.md) describe exactly
 what remains available when a source or candidate fails.
+
+## Public HomePulse API
+
+Other applications send HTTP GET or POST requests to `/api/v1/estimate`. The route
+adapter calls `lib/public-api.mjs`, which validates four fields and uses the exact
+same `public/model.js` function as the website. Both use the bundled aggregate data;
+the Worker validates active/fallback snapshots once when its isolate starts.
+
+Responses contain monthly kWh, support geography/counts, calculation and provenance.
+No raw household rows or EIA credential are published. Unsupported input or weak
+support returns 422; loss of both snapshots returns 503. CORS permits browser clients,
+POST bodies are bounded at 4 KB, and unexpected errors hide implementation details.
+No database writes, external EIA fetches, model training or request-profile storage
+occur in the estimate route. App-level per-client quotas are not implemented.
+
+`public/` is now the canonical browser source directory; `dist/` is generated Worker
+and static build output. Vinext/Vite supplies routing and Cloudflare Worker packaging.
+The Sites build adapter is retained. The [API guide](public-api.md) documents usage,
+verification and the distinction between the HomePulse API and the EIA source API.

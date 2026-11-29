@@ -1,80 +1,97 @@
-# HomePulse web app
+# HomePulse website and public API
 
-A responsive web interface for the existing HomePulse monthly electricity planner. The underlying Python/SQLite training project is retained separately; this app uses a verified export of its aggregate snapshot. It does not train a model on each page visit or call an external AI service.
+The public planner and versioned JSON API share `public/model.js`. A Cloudflare
+Worker, built with Vinext/Vite, handles API requests; HTML/CSS/JavaScript and Plotly
+provide the existing browser planner. Python/SQLite preparation remains offline.
 
-## Run and verify
+[Open the planner](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/)
+· [API playground](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/developers)
+· [OpenAPI contract](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/api/openapi.json)
 
-Requires Python 3 to preview and Node.js 18+ for verification. No JavaScript dependency installation is needed.
+## Run locally
 
-```sh
-python3 -m http.server 8767 --directory dist
-node scripts/verify.mjs
-node scripts/verify-contracts.mjs
-node scripts/verify-final.mjs
-```
-
-Open `http://127.0.0.1:8767/`. Deployable static files are in `dist/`. Hosting-specific identity files are excluded from this repository; this package can be served by a static web host.
-
-## What works
-
-- Compare two independent homes for one shared month, with linked charts and a downloadable comparison report.
-- Household annual errors by type, explicitly separate from the monthly scenario.
-- Validated active/fallback snapshot loading and a visible source/snapshot date.
-
-- Clickable U.S. state map and equivalent accessible dropdown, including Alaska, Hawaii and D.C.
-- Four inputs: state/district, saved estimate month, home type, own unit floor area.
-- Monthly home-profile planning estimate with a state-account comparison, supporting survey count and disclosed geographic fallback.
-- State electricity outlook and home-versus-state Plotly comparisons.
-- Model scores and actual-versus-predicted evaluation graphs are kept in the repository and presentation, outside the user interface.
-- Downloadable estimate report, official source links and a plain-language explanation of the estimate.
-- Responsive desktop/phone layout, input checks and unsupported-profile handling.
-
-## Data and calculation
-
-Snapshot generated 2026-11-29 from the current project's `data/homepulse_monthly.sqlite`. EIA observations end August 2026. Available saved forecasts are September–November 2026. This is a frozen research snapshot; there is no automatic data refresh. Manual validated API/workbook refresh and bundled fallback are implemented. The API client awaits live verification with a personal key; see `../docs/data-refresh.md`.
-
-Formula: state forecast MWh × 1,000 ÷ assumed residential accounts × RECS profile factor. The factor is a survey-weighted home-type/size-band mean divided by the geographic reference mean. State support falls back to region and then nation, requiring at least 50 survey records and an effective sample of 30. Unsupported profiles return no result.
-
-The export contains 153 state/month forecasts, 1,530 aggregate profile groups (1,122 supported), the latest 24 observation months per state, with model evaluation records stored separately in `evidence/model-results.json`. No individual RECS survey records are published. User form entries are processed in the browser; no app analytics or form-submission endpoint is implemented.
-
-## Validation and interpretation
-
-`scripts/verify.mjs` checks all 3,366 supported state/month/type/size-band cases against Python-generated reference outputs, all 408 unsupported profile groups, boundary cases and the pooled R² recalculated from the exported predictions. The Massachusetts November 2026 1,000-sq-ft apartment in a 5+ unit building reproduces 338 kWh.
-
-Historical state test (Jan 2024–Aug 2026): XGBoost pooled R² 0.990236 and WAPE 6.0859%; seasonal baseline R² 0.992416 and WAPE 5.3558%. The baseline is stronger overall. These aggregate scores **do not validate individual household accuracy**. Household output is an unvalidated planning scenario. Annual 2020 profile differences are assumed to apply to each forecast month; electricity accounts and RECS households are not identical populations. No household prediction interval is available. Revised EIA historical records were used rather than reconstructed publication vintages.
-
-Bedrooms, building age and heating type remain offline experiments and are not published inputs. The seasonal method is now the default in both the public estimate and local Streamlit calculation. XGBoost historical scores are unchanged. Annual follow-up evidence is bundled separately.
-
-## Updating the snapshot
-
-Run using the original project's Python environment, which contains pandas and Plotly:
+Use Node.js 22.13+ and pnpm 10.11.0. From this directory:
 
 ```sh
-/path/to/HomePulse/.venv/bin/python scripts/export_snapshot.py --project /path/to/HomePulse
-node scripts/verify.mjs
-node scripts/verify-contracts.mjs
-node scripts/verify-final.mjs
+pnpm install --frozen-lockfile
+pnpm setup:local
+pnpm test
+pnpm build
+pnpm start
 ```
 
-Review the app's fixed date labels and UI after any data refresh. Do not relabel state-level accuracy as household accuracy.
+Open `http://127.0.0.1:8787/` and `/developers.html`. In another terminal run
+`pnpm test:http -- http://127.0.0.1:8787` (or `node scripts/verify-http.mjs http://127.0.0.1:8787`).
+The setup command creates an ignored, credential-free local hosting config and never
+replaces an existing config. `dist/` is generated build output. `public/` is source.
+For a planner-only static preview, use `python3 -m http.server 8767 --directory public`;
+that static server does not implement API routes.
 
-## File guide
+## API contract
 
-- `dist/index.html` / `styles.css`: interface and responsive theme.
-- `dist/app.js`: form, map, outlook and household comparison views.
-- `dist/model.js`: pure validated estimate calculation.
-- `dist/compare.js`: independent profile comparison and report.
-- `dist/household-check.js`: snapshot fallback and annual error evidence.
-- `dist/assets/homepulse-data.json`: aggregate production snapshot with provenance hashes.
-- `scripts/export_snapshot.py`: reproducible SQLite-to-JSON export and Python parity fixtures.
-- `evidence/model-results.json`: technical model scores and 1,632 historical test records; not deployed to the app.
-- `scripts/verify.mjs`: calculation parity, support rules, boundaries and metric checks.
+- `GET /api/v1/options`: supported states, saved months, home types and size bands.
+- `GET` or `POST /api/v1/estimate`: state, month, home_type, area_sqft → monthly kWh,
+  comparison support, calculation, data provenance and limitations.
+- `GET /api/v1/health`: validated active/fallback availability, not data freshness.
+- `GET /api/openapi.json`: machine-readable OpenAPI 3.1 specification.
 
-## Sources and libraries
+No HomePulse API key is required. CORS allows browser applications to read responses.
+POST JSON is limited to 4 KB. Invalid input/unsupported survey profiles return 422;
+unavailable active and fallback snapshots return 503. Both GET and POST are read-only.
+The API application does not persist request profiles. Hosting access logs may contain
+request metadata; do not send personal identifiers or bills. This academic prototype
+has no uptime guarantee or application-level per-client quota. Handle 429/5xx with
+bounded backoff. The EIA API credential belongs only to the separate offline refresh.
 
-- [EIA monthly state electricity data](https://www.eia.gov/electricity/data/state/)
-- [EIA RECS 2020 microdata](https://www.eia.gov/consumption/residential/data/2020/index.php?view=microdata)
-- Plotly.js, bundled from the existing Python Plotly installation; retains its MIT license header.
-- U.S. boundary asset: `https://cdn.plot.ly/usa_110m.json`, bundled locally for the map.
+## Calculation and evidence
 
-HomePulse is a student research project by Ghaida Aljuhani for MIT 1.125, not an EIA product.
+State forecast MWh × 1,000 ÷ assumed residential accounts × RECS home-profile factor.
+The selected seasonal baseline averages same-month state sales from the previous
+three years. RECS factors use weighted annual home-type/size groups with state →
+region → national fallback, minimum 50 records and effective count 30.
+
+The bundled snapshot is dated November 29, 2026; EIA observations end August 2026,
+and saved estimate months are September–November 2026. API requests do not retrieve
+fresh EIA data or retrain models. Updating and redeploying a checked snapshot updates
+both API and planner. Invalid active data falls back to the previous valid snapshot;
+the response identifies which source was used. No raw survey records are exposed.
+
+The API reproduces the existing **planning estimate**, not a newly validated household
+prediction. Annual RECS factors are assumed to apply monthly. Monthly household error
+and prediction ranges remain unestablished; `prediction_interval` is null. The high
+state R² does not validate one home's estimate. XGBoost is an offline comparator;
+the seasonal baseline performed better in the historical state comparison.
+
+## Implementation guide
+
+- `public/index.html`, `styles.css`, `app.js`: planner, map and outlook.
+- `public/model.js`: shared validated calculation used in browser and Worker.
+- `public/compare.js`, `household-check.js`: two-home comparison, fallback and annual evidence.
+- `public/developers.*`: interactive API examples and documentation.
+- `public/openapi.json`: versioned request/response schema.
+- `lib/public-api.mjs`: validation, calculation response, errors, CORS and fallback.
+- `lib/api-runtime.ts`: bundle and validate the two saved snapshots once per Worker isolate.
+- `app/api/[...path]/route.ts`: HTTP route adapter; `app/route.ts` serves the planner.
+- `worker/`, `scripts/vite/`, `scripts/run-framework.mjs`: hosting/build adapter.
+- `tests/api.test.mjs`: 22 API tests including parity, invalid input and fallback.
+- `scripts/verify*.mjs`: Python/browser parity, corrupt payloads and live HTTP checks.
+- `scripts/export_snapshot.py`: SQLite-to-public JSON exporter.
+- `evidence/model-results.json`: historical state evaluation, excluded from public assets.
+
+The supplied framework adapter retains its Sites build integration. It does not add
+an LLM, database service or authentication requirement to estimate requests.
+
+## Refresh and publication
+
+Use the repository's `scripts/refresh_snapshot.py` to validate source data, archive
+dated snapshots and promote `public/assets/homepulse-data.json` locally. Its previous
+valid data becomes the fallback. Run the JS and API checks, build, then publish the
+same source revision and artifact. Runtime source fetch failures never replace the
+bundled saved data. EIA live retrieval still requires the owner's personal key.
+
+## Sources
+
+[EIA monthly state electricity data](https://www.eia.gov/electricity/data/state/) and
+[RECS 2020](https://www.eia.gov/consumption/residential/data/2020/index.php?view=microdata).
+Plotly.js retains its MIT license header. U.S. boundary data are bundled from Plotly.
+HomePulse is Ghaida Aljuhani's MIT 1.125 project, not an EIA product.

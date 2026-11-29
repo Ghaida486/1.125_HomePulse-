@@ -127,7 +127,7 @@ Follow the technology roles rather than reading the entire table. SQLite was exp
 <details>
 <summary>Sources and context</summary>
 
-Verified current implementation: web-app-20261116/dist/index.html, styles.css, app.js, model.js and evidence-view.js; src/homepulse/; scripts/; experiments/state-forecast-20261113/; app.py; docs/architecture.md. Repository: https://github.com/Ghaida486/1.125_HomePulse- . Plotly choropleth/scattergeo renders the US map, Plotly scatter traces render the electricity outlook, and a Plotly bar trace compares the home scenario with the state account average. JavaScript validates the saved snapshot and calculates the household scenario. XGBoost forecasts are computed offline in Python. The public website does not run Streamlit or retrain XGBoost on user input.
+Verified current implementation: web-app-20261116/public/index.html, styles.css, app.js, model.js and evidence-view.js; src/homepulse/; scripts/; experiments/state-forecast-20261113/; app.py; docs/architecture.md. Repository: https://github.com/Ghaida486/1.125_HomePulse- . Plotly choropleth/scattergeo renders the US map, Plotly scatter traces render the electricity outlook, and a Plotly bar trace compares the home scenario with the state account average. JavaScript validates the saved snapshot and calculates the household scenario. XGBoost forecasts are computed offline in Python. The public website does not run Streamlit or retrain XGBoost on user input.
 
 </details>
 

@@ -17,6 +17,7 @@ experiments/**/results/
 # Local credentials and packaging outputs
 .env
 .env.*
+.eia-key-*
 .streamlit/secrets.toml
 build/
 dist/

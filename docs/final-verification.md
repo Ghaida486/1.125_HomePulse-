@@ -35,3 +35,20 @@ See `tests/test_refresh.py`, `web-app-20261116/scripts/verify-final.mjs` and the
 - Synthetic fixtures exercise evaluator behavior only. No external monthly
   household records were obtained and no monthly accuracy score was produced.
 - Public estimates and published uncertainty remain unchanged by this preparation.
+
+## EIA API adapter — later November 29 update
+
+- Added an EIA v2 residential sales/account-count client with explicit units,
+  bounded pagination and retries, local credential loading and safe error messages.
+- **22 additional tests passed**. These cover mocked API requests, unit conversion,
+  pagination, authentication/network failure, rejected records, a saved-workbook
+  replay through the API boundary, and missing-key CLI fallback behavior.
+- Full Python suite: **84 passed, 8 skipped** in the existing environment. JavaScript
+  parity, payload contracts, comparison behavior and fallback checks also passed.
+- Submission check passed for **178 selected files**, 57 Python sources, 35 JSON
+  files and 181 local documentation links; included data hashes and saved forecast
+  evidence remain unchanged.
+- No personal EIA key has been configured and no live API retrieval is claimed.
+  Fixture replay is not a new data release. The public snapshot remains unchanged.
+- This connects HomePulse to an external data API. It does not create or deploy a
+  public HomePulse prediction endpoint.

@@ -12,7 +12,7 @@ remaining validation questions have been solved.
 | John: planning estimate and weak support | Existing state→region→US trail retained; comparison shows sample/effective counts and refuses unsupported cases. Annual calibration range and subgroup coverage documented separately. | Implemented; no validated monthly household interval |
 | Both: establish individual monthly reliability | [External monthly check](monthly-household-validation.md): predictions frozen before actuals, state-account baseline, 15% MAE target, home-type/geography errors and separate-cluster interval calibration/coverage. NEEA RBSA monthly bills identified as a candidate. | Code and protocol prepared; external data/access and meter-scope checks pending. Monthly accuracy still unestablished |
 | John: side-by-side comparison | Two independent profiles, common month, linked chart, evidence trail, downloadable JSON report. | Implemented and browser checked |
-| John: reliable refresh/fallback | Source/schema checks, staged SQLite/JSON, dated hashes, atomic promotion, bundled fallback. The integration check reused the saved workbook. | Implemented manual workbook workflow; API/scheduling not implemented |
+| John: reliable refresh/fallback | API/workbook source checks, staged SQLite/JSON, dated hashes, atomic promotion, bundled fallback. API tests replay saved data through mocked HTTP responses. | API client implemented; live verification pending personal key. Scheduling not implemented |
 | John: prospective user feedback | [Short study kit](usability-test.md) and [blank sheet](usability-results.csv). User confirmed no feedback yet. | Prepared; participant testing still required |
 
 ## Final demonstration focus

@@ -61,6 +61,7 @@ household accuracy remains an open part of the project.
 | **XGBoost** | Trained and evaluated comparator for monthly state residential sales; the seasonal average is now selected for the public app | Offline research and evaluation |
 | **Seasonal average** | Mean of the same month in the previous three years, calculated separately for each state | Offline snapshot build and refresh |
 | **SQLite** | Stores prepared observations, saved forecast values, household profiles, evaluation results and build metadata | In the offline pipeline and local prototype; exported to aggregate JSON for the public app |
+| **EIA API v2 + Python HTTP client** | Retrieves residential state sales/account counts with pagination, unit checks and bounded retries; saved snapshots survive failures | Offline refresh; implementation tested with HTTP fixtures, live connection pending personal key |
 | **JavaScript** | Validates the four user inputs, looks up a saved forecast and profile factor, calculates the home estimate and creates the downloadable JSON report | In the user's browser |
 | **Plotly** | Draws the clickable U.S. map, state electricity outlook and state-average/home-profile comparison bars | In the public browser app; also used in the local prototype and evaluation charts |
 | **HTML + CSS** | Define the form, navigation, explanatory panels and responsive dark-theme layout | In the public browser app |
@@ -93,7 +94,10 @@ for the household scenario. Only the residential sector is used for the state fo
 
 ```mermaid
 flowchart TD
-  E[EIA monthly residential workbook] --> V[pandas: dates, units, complete coverage]
+  API[EIA API v2: residential sales and accounts] --> CLIENT[Python client: pagination, units, bounded retries]
+  CLIENT --> V[pandas: dates, units, complete coverage]
+  E[EIA workbook: retained source option] --> V
+  CLIENT -->|request fails| KEEP[Keep last valid saved snapshot]
   V --> EXP[Offline chronological evaluation: seasonal baseline and XGBoost]
   EXP --> REPORT[Repository: overall and per-state errors]
   V --> F[Chosen method: prior three-year same-month mean]
@@ -405,9 +409,10 @@ Open annual accuracy evidence and download both profiles with their assumptions.
 - **Weak comparison support:** some profiles require broader geography; unsupported
   cases receive no estimate. Counts alone are not proof of accuracy.
 
-The [refresh workflow](docs/data-refresh.md) validates candidates before local promotion
-and preserves the last valid snapshot. It uses the public workbook, not an EIA API
-integration. Automatic scheduling/publication and monthly household intervals are not implemented.
+The [refresh workflow](docs/data-refresh.md) accepts EIA API v2 or workbook inputs,
+validates candidates before local promotion and preserves the last valid snapshot.
+The API client is implemented and tested with HTTP fixtures; live verification awaits
+a personal key. Automatic scheduling/publication and monthly household intervals are not implemented.
 
 ## 7. Remaining final work
 
@@ -425,8 +430,9 @@ integration. Automatic scheduling/publication and monthly household intervals ar
    method choice, evidence and limitations.
 
 Implemented since midpoint: two-home comparison, seasonal default, annual diagnostic
-and support evidence, plus checked workbook refresh/fallback. API integration was
-replaced by a working workbook approach; it is not reported as completed API work.
+and support evidence, plus checked refresh/fallback. The EIA API adapter has now been
+added alongside the workbook option. A real API retrieval is still pending; no
+fixture-based check is reported as a successful live connection.
 
 ## Repository guide
 

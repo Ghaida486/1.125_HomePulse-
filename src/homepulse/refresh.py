@@ -72,11 +72,13 @@ def build_snapshot(template, source):
         refresh_mode='Manually triggered, validated snapshot; last valid snapshot retained on failure')
     return data,obs
 
-def refresh(template_path, source, snapshots_dir, validator):
+def refresh(template_path, source, snapshots_dir, validator, *, provenance=None):
     """Validator must check the complete candidate. Failure never overwrites active JSON."""
     active=Path(template_path); snapshots=Path(snapshots_dir); snapshots.mkdir(parents=True,exist_ok=True)
     previous=active.read_bytes(); template=json.loads(previous)
     candidate,obs=build_snapshot(template,source)
+    if provenance:
+        candidate['metadata']['refresh_source']=copy.deepcopy(provenance)
     run=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
     with tempfile.TemporaryDirectory(dir=snapshots) as staging:
         staging=Path(staging); db=staging/'observations.sqlite'
@@ -93,9 +95,13 @@ def refresh(template_path, source, snapshots_dir, validator):
         archive=snapshots/f'{run}-{digest[:10]}'
         archive.mkdir(); (archive/'homepulse-data.json').write_bytes(payload)
         (archive/'observations.sqlite').write_bytes(db.read_bytes())
+        source_csv=source.to_csv(index=False).encode()
+        (archive/'source-normalized.csv').write_bytes(source_csv)
         receipt=dict(status='validated',snapshot=archive.name,sha256=digest,
             latest_observation=candidate['metadata']['latest_eia_observation'],method=METHOD,
-            source_rows=len(obs),forecast_rows=len(candidate['forecasts']))
+            source_rows=len(obs),forecast_rows=len(candidate['forecasts']),
+            source=provenance or {'provider':'EIA','mode':'workbook'},
+            normalized_source_sha256=hashlib.sha256(source_csv).hexdigest())
         (archive/'manifest.json').write_text(json.dumps(receipt,indent=2)+'\n')
         # Readers see either the old complete snapshot or the new complete snapshot.
         backup=active.with_name('homepulse-fallback.json')

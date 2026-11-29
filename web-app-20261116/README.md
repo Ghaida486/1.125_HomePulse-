@@ -31,7 +31,7 @@ Open `http://127.0.0.1:8767/`. Deployable static files are in `dist/`. Hosting-s
 
 ## Data and calculation
 
-Snapshot generated 2026-11-29 from the current project's `data/homepulse_monthly.sqlite`. EIA observations end August 2026. Available saved forecasts are September–November 2026. This is a frozen research snapshot; there is no automatic data refresh. A manual validated workbook refresh and bundled fallback are now implemented; see `../docs/data-refresh.md`.
+Snapshot generated 2026-11-29 from the current project's `data/homepulse_monthly.sqlite`. EIA observations end August 2026. Available saved forecasts are September–November 2026. This is a frozen research snapshot; there is no automatic data refresh. Manual validated API/workbook refresh and bundled fallback are implemented. The API client awaits live verification with a personal key; see `../docs/data-refresh.md`.
 
 Formula: state forecast MWh × 1,000 ÷ assumed residential accounts × RECS profile factor. The factor is a survey-weighted home-type/size-band mean divided by the geographic reference mean. State support falls back to region and then nation, requiring at least 50 survey records and an effective sample of 30. Unsupported profiles return no result.
 

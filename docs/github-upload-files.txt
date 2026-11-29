@@ -10,6 +10,7 @@ data/sources/monthly_residential_sales_2010_2026.csv
 docs/README.md
 docs/architecture.md
 docs/code-walkthrough.md
+docs/course-alignment.md
 docs/data-and-cleaning.md
 docs/data-refresh.md
 docs/evaluation.md
@@ -110,6 +111,7 @@ requirements-lock.txt
 scripts/build_monthly.py
 scripts/check_monthly_households.py
 scripts/check_submission.py
+scripts/configure_eia_key.py
 scripts/download_monthly_sources.py
 scripts/evaluate_final.py
 scripts/make_final_evidence.py
@@ -121,6 +123,7 @@ src/homepulse/config.py
 src/homepulse/dashboard.css
 src/homepulse/dashboard_theme.py
 src/homepulse/data.py
+src/homepulse/eia_api.py
 src/homepulse/geography.py
 src/homepulse/home_profile.py
 src/homepulse/home_profile_training.py
@@ -139,6 +142,7 @@ src/homepulse/refresh.py
 src/homepulse/states.json
 src/homepulse/training.py
 tests/test_app.py
+tests/test_eia_api.py
 tests/test_geography.py
 tests/test_home_profile.py
 tests/test_location_estimator.py

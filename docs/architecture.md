@@ -6,7 +6,10 @@ before publication. No model is fitted in the browser.
 
 ```mermaid
 flowchart TD
-  E[EIA monthly residential workbook] --> V[pandas: dates, units, complete coverage]
+  API[EIA API v2: residential sales and accounts] --> CLIENT[Python client: pagination, units, bounded retries]
+  CLIENT --> V[pandas: dates, units, complete coverage]
+  E[EIA workbook: retained source option] --> V
+  CLIENT -->|request fails| KEEP[Keep last valid saved snapshot]
   V --> EXP[Offline chronological evaluation: seasonal baseline and XGBoost]
   EXP --> REPORT[Repository: overall and per-state errors]
   V --> F[Chosen method: prior three-year same-month mean]
@@ -38,8 +41,12 @@ historical comparison evidence, not a new independent confirmation.
 - `src/homepulse/refresh.py`: source validation, dated lag lookups, snapshot creation,
   immutable archive and atomic local promotion. Forecasts use same-month sales at
   lags 12, 24 and 36; account count comes from target−3 months.
-- `scripts/refresh_snapshot.py`: local or downloaded workbook → validated candidate.
-  This is a manual workbook refresh, not live API integration.
+- `src/homepulse/eia_api.py`: narrow EIA API v2 client; explicit residential/state
+  filters, paginated retrieval, units, bounded retries and safe errors. Live retrieval
+  awaits a configured personal key; HTTP fixtures verify the implementation.
+- `scripts/refresh_snapshot.py`: API or workbook → validated candidate. Saved data
+  remains available on failure; public deployment is a separate step.
+- `scripts/configure_eia_key.py`: hidden local credential setup; no browser/GitHub key.
 - `src/homepulse/peer_matching.py`: validated records, weighted groups, minimum 50
   records and effective sample size 30, cached decision trail.
 - `web-app-20261116/scripts/export_snapshot.py`: historical database → schema-3 public

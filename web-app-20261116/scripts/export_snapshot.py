@@ -1,5 +1,6 @@
 """Export aggregate HomePulse data for the web UI. Never publish household records."""
 import argparse
+from datetime import date
 import hashlib
 import json
 import sys
@@ -36,13 +37,15 @@ for state in STATES:
 obs = store['monthly_observations'].sort_values('date').groupby('state').tail(24)
 payload = {
     'states': STATES, 'home_types': HOME_TYPES, 'size_bands': SIZE_LABELS,
-    'profiles': profiles, 'forecasts': store['forecasts'].to_dict('records'),
+    'profiles': profiles, 'forecasts': [{k:v for k,v in r.items() if k != 'xgboost_mwh'} | {'forecast_mwh':r['seasonal_mean_mwh'],'forecast_method':'same_month_three_year_mean'} for r in store['forecasts'].to_dict('records')],
     'history': obs[['state','date','sales_mwh']].to_dict('records'),
     'metadata': {k: v for k, v in store['metadata'].items() if k not in ('historical_test', 'selected_model')},
-    'snapshot_date': '2026-11-16',
-    'schema_version': 2,
+    'snapshot_date': date.today().isoformat(),
+    'schema_version': 3,
     'source_db_sha256': hashlib.sha256(database.read_bytes()).hexdigest(),
 }
+payload['metadata']['forecast_method'] = 'same_month_three_year_mean'
+payload['metadata']['method_decision'] = 'Selected after inspecting the existing historical test; not fresh validation.'
 evidence = {
     'test_predictions': store['test_predictions'][['state','date','sales_mwh','xgboost','same_month_three_year_mean']].to_dict('records'),
     'state_metrics': store['test_state_metrics'].to_dict('records'),

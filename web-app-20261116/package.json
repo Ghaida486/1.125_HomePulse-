@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node scripts/verify.mjs && node scripts/verify-contracts.mjs"
+    "test": "node scripts/verify.mjs && node scripts/verify-contracts.mjs && node scripts/verify-final.mjs"
   }
 }

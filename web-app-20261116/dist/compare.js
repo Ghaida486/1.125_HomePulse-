@@ -1,0 +1,61 @@
+import {estimate} from './model.js';
+import {renderHouseholdCheck} from './household-check.js';
+const $=id=>document.getElementById(id);
+const number=x=>Math.round(x).toLocaleString('en-US');
+
+export function compareProfiles(data, month, a, b) {
+  const calculate=p=>{try{return {result:estimate(data,p.state,month,p.kind,p.area)}}catch(e){return {error:e.message}}};
+  const first=calculate(a),second=calculate(b);
+  return {a:first,b:second,difference_kwh:first.result&&second.result?second.result.estimate_kwh-first.result.estimate_kwh:null};
+}
+export function comparisonReport(data, month, result) {
+  if(!result.a.result||!result.b.result)throw new Error('Both profiles need supported estimates.');
+  return {project:'HomePulse',purpose:'Monthly planning comparison; not measured consumption or guaranteed savings',
+    month,snapshot_date:data.snapshot_date,source_db_sha256:data.source_db_sha256,
+    method:data.metadata.forecast_method,latest_observation:data.metadata.latest_eia_observation,
+    home_a:result.a.result,home_b:result.b.result,difference_b_minus_a_kwh:result.difference_kwh,
+    limitations:['Annual survey factors are assumed to apply month to month.',
+      'Monthly household prediction errors and intervals have not been validated.',
+      'Homes within the same type and size band share a factor; exact size is not continuously modelled.']};
+}
+
+export function setupComparison(data,evidence,chart) {
+  const month=$('compare-month');
+  data.metadata.estimate_months.forEach(m=>month.add(new Option(new Date(m+'-15T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'}),m)));
+  month.value=data.metadata.estimate_months.at(-1);
+  for(const id of ['a','b']){
+    const card=document.createElement('article');card.className='panel comparison-home';
+    card.innerHTML=`<p class="eyebrow">HOME ${id.toUpperCase()}</p><label>State or district<select id="${id}-state"></select></label><label>Home type<select id="${id}-kind"></select></label><p class="field-help">Apartment counts describe the building, not the number of bedrooms.</p><label>Your unit’s floor area (sq ft)<input id="${id}-area" type="number" min="200" max="15000" step="1" value="${id==='a'?1000:1800}"></label><p class="compare-value" id="${id}-value" aria-live="polite"></p><p id="${id}-support"></p><p class="field-help" id="${id}-match"></p><details><summary>Annual accuracy evidence</summary><div id="${id}-evidence" class="household-check"></div></details>`;
+    $('compare-profiles').append(card);
+    Object.entries(data.states).sort((a,b)=>a[1].name.localeCompare(b[1].name)).forEach(([key,info])=>$(id+'-state').add(new Option(info.name,key)));
+    Object.entries(data.home_types).forEach(([key,label])=>$(id+'-kind').add(new Option(label,key)));
+    $(id+'-state').value='MA';$(id+'-kind').value='5';
+    for(const field of ['state','kind','area'])$(id+'-'+field).addEventListener('change',update);
+    $(id+'-area').addEventListener('input',update);
+  }
+  let current;
+  function profile(id){return {state:$(id+'-state').value,kind:Number($(id+'-kind').value),area:Number($(id+'-area').value)}}
+  function update(){
+    current=compareProfiles(data,month.value,profile('a'),profile('b'));
+    for(const id of ['a','b']){
+      const r=current[id].result;
+      $(id+'-area').removeAttribute('aria-invalid');
+      $(id+'-value').textContent=r?`${number(r.estimate_kwh)} kWh / month`:'Estimate unavailable';
+      $(id+'-support').textContent=r?`${r.geography} comparison · ${r.sample_n} survey homes · effective count ${r.effective_n.toFixed(1)}`:current[id].error;
+      $(id+'-match').textContent=r?`Size band: ${r.size_band}. `+r.matching_attempts.map(x=>`${x.geography}: ${x.sample_n} homes (${x.decision==='selected'?'used':'too little support'})`).join('; '):'';
+      if(r)renderHouseholdCheck($(id+'-evidence'),evidence,r.kind);else $(id+'-evidence').replaceChildren();
+      if(!Number.isFinite(profile(id).area)||profile(id).area<200||profile(id).area>15000)$(id+'-area').setAttribute('aria-invalid','true');
+    }
+    const valid=current.difference_kwh!==null;
+    $('compare-download').disabled=!valid;
+    $('compare-difference').textContent=valid?(Math.abs(current.difference_kwh)<.5?'The two profiles have the same planning estimate.':`Home B is estimated at ${number(Math.abs(current.difference_kwh))} kWh ${current.difference_kwh>=0?'more':'less'} than Home A for this month.`):'Choose two supported profiles to compare. No difference is calculated when either estimate is unavailable.';
+    chart('two-homes-chart',valid?[{type:'bar',x:['Home A','Home B'],y:[current.a.result.estimate_kwh,current.b.result.estimate_kwh],text:[number(current.a.result.estimate_kwh),number(current.b.result.estimate_kwh)],textposition:'outside',cliponaxis:false,marker:{color:['#82b6ff','#69e7c0']},hovertemplate:'%{x}: %{y:,.0f} kWh<extra></extra>'}]:[],{showlegend:false,margin:{t:40,b:45,l:60,r:30},yaxis:{title:'Estimated monthly kWh',gridcolor:'#29384a',rangemode:'tozero'}});
+  }
+  month.addEventListener('change',update);
+  $('compare-download').addEventListener('click',()=>{
+    const report=comparisonReport(data,month.value,current),link=document.createElement('a');
+    const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
+    link.href=url;link.download=`HomePulse-two-homes-${month.value}.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  update();
+}

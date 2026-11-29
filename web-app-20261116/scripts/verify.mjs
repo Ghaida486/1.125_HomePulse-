@@ -12,7 +12,7 @@ assert.equal(sizeBand(999,data.size_bands),data.size_bands[0]);assert.equal(size
 assert.throws(()=>estimate(data,'XX','2026-11',2,1800));assert.throws(()=>estimate(data,'MA','2027-01',2,1800));assert.throws(()=>estimate(data,'MA','2026-11',9,1800));
 let unsupported=0;for(const [key,p] of Object.entries(data.profiles)){if(!p.unavailable)continue;const[state,kind,band]=key.split('|'),index=data.size_bands.indexOf(band),area=[500,1000,1800,2200,3000,4000][index];assert.throws(()=>estimate(data,state,'2026-11',Number(kind),area));unsupported++;}
 assert.equal(data.forecasts.length,153);assert.equal(evidence.test_predictions.length,1632);assert.equal(Object.keys(data.states).length,51);
-assert.equal(Math.round(estimate(data,'MA','2026-11',5,1000).estimate_kwh),338);
+assert.equal(estimate(data,'MA','2026-11',5,1000).forecast_method,'same_month_three_year_mean');
 const y=evidence.test_predictions.map(x=>x.sales_mwh),mean=y.reduce((a,b)=>a+b,0)/y.length;
 const r2=1-evidence.test_predictions.reduce((s,x)=>s+(x.sales_mwh-x.xgboost)**2,0)/y.reduce((s,x)=>s+(x-mean)**2,0);
 assert.ok(Math.abs(r2-evidence.historical_test.xgboost.pooled_r2)<1e-12);

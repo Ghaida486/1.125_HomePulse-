@@ -1,0 +1,26 @@
+# Response to Abel and John — final development
+
+November 29, 2026. These changes follow the midpoint feedback. They do not claim all
+remaining validation questions have been solved.
+
+| Feedback | Action and evidence | Status |
+|---|---|---|
+| Abel: household evaluation first | Reused frozen development/calibration/evaluation IDs; calculated estimates before joining actual annual KWH; compared with development-only regional median. See the [report](../reports/final-evaluation-20261129/report.md). | Implemented; annual follow-up, not fresh external validation |
+| Abel: errors by home type, simple comparison | Annual MAE, RMSE, R², weighted MAE, sample counts and coverage by type, region and fallback geography. The app exposes type-level annual MAE next to planning results. | Implemented |
+| Abel: keep annual checks annual | Annual MAE 4,264 kWh versus 4,770 baseline; no conversion into a monthly accuracy claim. 56 unsupported evaluation homes retained in the accounting. | Implemented; monthly validation remains open |
+| John: baseline central; choose method for users | Seasonal mean chosen consistently for all states: MAE 133,306 vs 151,477 MWh, better in 48/51 series. Both methods and all state errors remain visible in repository evidence. | Implemented; no new independent state period tested |
+| John: planning estimate and weak support | Existing state→region→US trail retained; comparison shows sample/effective counts and refuses unsupported cases. Annual calibration range and subgroup coverage documented separately. | Implemented; no validated monthly household interval |
+| John: side-by-side comparison | Two independent profiles, common month, linked chart, evidence trail, downloadable JSON report. | Implemented and browser checked |
+| John: reliable refresh/fallback | Source/schema checks, staged SQLite/JSON, dated hashes, atomic promotion, bundled fallback. The integration check reused the saved workbook. | Implemented manual workbook workflow; API/scheduling not implemented |
+| John: prospective user feedback | [Short study kit](usability-test.md) and [blank sheet](usability-results.csv). User confirmed no feedback yet. | Prepared; participant testing still required |
+
+## Final demonstration focus
+
+Show a renter comparing two Massachusetts apartments. Trace one estimate from state
+forecast to account average to the survey factor. Explain the regional fallback and
+show the annual apartment error. Then show why the seasonal method was selected and
+how a rejected data update preserves the previous snapshot. End with actual usability
+findings if collected, and the still-open monthly household validation question.
+
+A strong state-level score is not evidence that one apartment's monthly use is equally
+accurate. The purpose is a transparent planning comparison, not a bill guarantee.

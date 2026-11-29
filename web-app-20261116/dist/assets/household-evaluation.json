@@ -1,0 +1,1523 @@
+{
+  "protocol": {
+    "date": "2026-11-29",
+    "status": "Follow-up analysis of previously inspected historical data; not a fresh independent test",
+    "state_method": "same_month_three_year_mean",
+    "decision_basis": "Lower overall MAE on the already inspected 2024-01 to 2026-08 state test. One method for all states, not per-state selection on test outcomes.",
+    "household_target": "Annual RECS 2020 KWH, same development/calibration/evaluation IDs and support policy as November 15",
+    "baseline": "Development-only regional median annual household KWH",
+    "primary_measure": "Unweighted MAE in annual kWh, supported evaluation homes only",
+    "secondary_measures": [
+      "RMSE",
+      "R2",
+      "survey-weighted MAE",
+      "errors by home type",
+      "errors by region",
+      "errors by fallback geography",
+      "unsupported count"
+    ],
+    "usefulness_criterion": "Retain the original 15% improvement in annual MAE over the regional median as a reference. Do not redefine success after seeing scores.",
+    "uncertainty": "80% nominal annual residual range from the separate calibration sample. Report evaluation coverage, including subgroups. Do not display as a monthly household interval.",
+    "monthly_evidence": "No matched monthly household labels in the current public RECS input. Monthly household accuracy remains unestablished.",
+    "no_tuning": true
+  },
+  "selected_method": "same_month_three_year_mean",
+  "state_summary": [
+    {
+      "method": "same_month_three_year_mean",
+      "n": 1632,
+      "mae_mwh": 133306.41028594773,
+      "wape": 0.053558415115024974,
+      "r2": 0.992415697733024
+    },
+    {
+      "method": "xgboost",
+      "n": 1632,
+      "mae_mwh": 151476.96224490227,
+      "wape": 0.06085878396149901,
+      "r2": 0.9902358247446271
+    }
+  ],
+  "seasonal_state_mae_wins": 48,
+  "state_count": 51,
+  "state_errors": [
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "AK",
+      "n": 32,
+      "r2": 0.8955779398338403,
+      "mae_mwh": 6907.259020949829,
+      "rmse_mwh": 10264.915098108393,
+      "wape": 0.03985949949992554
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "AL",
+      "n": 32,
+      "r2": 0.8792253511426524,
+      "mae_mwh": 158238.4455090531,
+      "rmse_mwh": 207262.28308318605,
+      "wape": 0.056599726875307385
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "AR",
+      "n": 32,
+      "r2": 0.8974515092665177,
+      "mae_mwh": 95441.89346302825,
+      "rmse_mwh": 119563.29559926763,
+      "wape": 0.059750149267096694
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "AZ",
+      "n": 32,
+      "r2": 0.9239748730687602,
+      "mae_mwh": 262002.32287308405,
+      "rmse_mwh": 351242.59755980835,
+      "wape": 0.07682546339025546
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "CA",
+      "n": 32,
+      "r2": 0.842288557628157,
+      "mae_mwh": 448465.13215106615,
+      "rmse_mwh": 602817.8843997465,
+      "wape": 0.062423667209085994
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "CO",
+      "n": 32,
+      "r2": 0.8240352405020996,
+      "mae_mwh": 97178.83733015097,
+      "rmse_mwh": 141986.41586717623,
+      "wape": 0.05569777476196394
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "CT",
+      "n": 32,
+      "r2": 0.8019338074718526,
+      "mae_mwh": 77931.14719477939,
+      "rmse_mwh": 101858.81510959087,
+      "wape": 0.06978442608490287
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "DC",
+      "n": 32,
+      "r2": 0.7524919918941162,
+      "mae_mwh": 16409.925730947332,
+      "rmse_mwh": 21929.797989021376,
+      "wape": 0.07856411311731033
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "DE",
+      "n": 32,
+      "r2": 0.7985373904283948,
+      "mae_mwh": 33064.310162599555,
+      "rmse_mwh": 43072.274757549356,
+      "wape": 0.07415566487804626
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "FL",
+      "n": 32,
+      "r2": 0.8980309112445479,
+      "mae_mwh": 584885.8561204633,
+      "rmse_mwh": 738046.4906198985,
+      "wape": 0.04952050175954361
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "GA",
+      "n": 32,
+      "r2": 0.8265997182526394,
+      "mae_mwh": 367835.4808398559,
+      "rmse_mwh": 468584.3985243642,
+      "wape": 0.06944745970656506
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "HI",
+      "n": 32,
+      "r2": 0.6493104845128437,
+      "mae_mwh": 9862.502620752057,
+      "rmse_mwh": 11694.184857499919,
+      "wape": 0.04360353449052282
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "IA",
+      "n": 32,
+      "r2": 0.8333057070090067,
+      "mae_mwh": 64919.45666470532,
+      "rmse_mwh": 95951.45357945599,
+      "wape": 0.051891046575902995
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "ID",
+      "n": 32,
+      "r2": 0.8507709282186922,
+      "mae_mwh": 46520.299803017646,
+      "rmse_mwh": 56393.21250751805,
+      "wape": 0.056198567698165364
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "IL",
+      "n": 32,
+      "r2": 0.8697782995477813,
+      "mae_mwh": 251108.65679636667,
+      "rmse_mwh": 307356.88831525453,
+      "wape": 0.06537021876218467
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "IN",
+      "n": 32,
+      "r2": 0.8748424445444566,
+      "mae_mwh": 159244.00720914413,
+      "rmse_mwh": 208781.16267869782,
+      "wape": 0.05581625862698685
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "KS",
+      "n": 32,
+      "r2": 0.884226728959285,
+      "mae_mwh": 80882.59845310988,
+      "rmse_mwh": 107454.0283439713,
+      "wape": 0.06803942480974748
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "KY",
+      "n": 32,
+      "r2": 0.8509402939686677,
+      "mae_mwh": 146862.4953027874,
+      "rmse_mwh": 188710.88290396758,
+      "wape": 0.06492620216224289
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "LA",
+      "n": 32,
+      "r2": 0.9392896936124345,
+      "mae_mwh": 121264.86156193957,
+      "rmse_mwh": 150698.03088080554,
+      "wape": 0.04597502741140763
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "MA",
+      "n": 32,
+      "r2": 0.6759015976966622,
+      "mae_mwh": 134630.90739699893,
+      "rmse_mwh": 159271.4487743415,
+      "wape": 0.07724178678747648
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "MD",
+      "n": 32,
+      "r2": 0.8188526874713471,
+      "mae_mwh": 168108.3394766628,
+      "rmse_mwh": 223937.28467423533,
+      "wape": 0.07157323295440406
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "ME",
+      "n": 32,
+      "r2": 0.7530484464652534,
+      "mae_mwh": 19584.240608937544,
+      "rmse_mwh": 24797.63154646599,
+      "wape": 0.048309788395376946
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "MI",
+      "n": 32,
+      "r2": 0.8751841713881585,
+      "mae_mwh": 144907.3191259008,
+      "rmse_mwh": 185008.2273121638,
+      "wape": 0.05041589942028151
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "MN",
+      "n": 32,
+      "r2": 0.8029732682577102,
+      "mae_mwh": 93895.39779745316,
+      "rmse_mwh": 128982.37431352734,
+      "wape": 0.04883514362569859
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "MO",
+      "n": 32,
+      "r2": 0.910047486629928,
+      "mae_mwh": 158943.8716378655,
+      "rmse_mwh": 205468.53181146164,
+      "wape": 0.05218492617647139
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "MS",
+      "n": 32,
+      "r2": 0.9175600710585761,
+      "mae_mwh": 82916.40562848086,
+      "rmse_mwh": 100357.77383509965,
+      "wape": 0.05212430391634278
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "MT",
+      "n": 32,
+      "r2": 0.8661092526833213,
+      "mae_mwh": 26487.14418198191,
+      "rmse_mwh": 34531.07335597032,
+      "wape": 0.05513962868151407
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "NC",
+      "n": 32,
+      "r2": 0.788877940700717,
+      "mae_mwh": 427381.21450187074,
+      "rmse_mwh": 531805.3477062366,
+      "wape": 0.0793738374221091
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "ND",
+      "n": 32,
+      "r2": 0.87701500285233,
+      "mae_mwh": 29060.178791973263,
+      "rmse_mwh": 36881.497339841495,
+      "wape": 0.06867956139530483
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "NE",
+      "n": 32,
+      "r2": 0.8495106052565178,
+      "mae_mwh": 56418.17206978545,
+      "rmse_mwh": 69215.02076294927,
+      "wape": 0.06338593779783044
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "NH",
+      "n": 32,
+      "r2": 0.763923082876084,
+      "mae_mwh": 28197.335304674547,
+      "rmse_mwh": 35016.94123201517,
+      "wape": 0.06710637971867911
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "NJ",
+      "n": 32,
+      "r2": 0.8375281901780364,
+      "mae_mwh": 235322.01653257798,
+      "rmse_mwh": 303257.0927697278,
+      "wape": 0.09168735503549098
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "NM",
+      "n": 32,
+      "r2": 0.9115785371006943,
+      "mae_mwh": 28789.39905516956,
+      "rmse_mwh": 41035.36744274978,
+      "wape": 0.04669924230010051
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "NV",
+      "n": 32,
+      "r2": 0.8649768378736288,
+      "mae_mwh": 114352.04159297934,
+      "rmse_mwh": 181803.9569612965,
+      "wape": 0.09307595333811296
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "NY",
+      "n": 32,
+      "r2": 0.8515469943932992,
+      "mae_mwh": 253037.16251876697,
+      "rmse_mwh": 329923.14157967723,
+      "wape": 0.057786562244427235
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "OH",
+      "n": 32,
+      "r2": 0.8531641965716472,
+      "mae_mwh": 277242.34176810365,
+      "rmse_mwh": 343949.5116438267,
+      "wape": 0.06195154109877486
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "OK",
+      "n": 32,
+      "r2": 0.882177406190354,
+      "mae_mwh": 144528.28426268566,
+      "rmse_mwh": 189821.4188183664,
+      "wape": 0.06997201525530075
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "OR",
+      "n": 32,
+      "r2": 0.8841814976464277,
+      "mae_mwh": 76878.36137344627,
+      "rmse_mwh": 98093.81126465753,
+      "wape": 0.04696107172678496
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "PA",
+      "n": 32,
+      "r2": 0.8630826823723968,
+      "mae_mwh": 261291.88901244284,
+      "rmse_mwh": 345084.10774530907,
+      "wape": 0.05613925789422036
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "RI",
+      "n": 32,
+      "r2": 0.8178684140786998,
+      "mae_mwh": 19804.127105886968,
+      "rmse_mwh": 23868.387400668307,
+      "wape": 0.07455965663618681
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "SC",
+      "n": 32,
+      "r2": 0.8162805201228194,
+      "mae_mwh": 215769.56762354358,
+      "rmse_mwh": 275987.3907120525,
+      "wape": 0.07648436574979535
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "SD",
+      "n": 32,
+      "r2": 0.8483118777636682,
+      "mae_mwh": 21560.527476562875,
+      "rmse_mwh": 28791.560723127906,
+      "wape": 0.048963257258825395
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "TN",
+      "n": 32,
+      "r2": 0.8316439814189873,
+      "mae_mwh": 251079.43497149652,
+      "rmse_mwh": 325706.0548107379,
+      "wape": 0.06662599216402554
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "TX",
+      "n": 32,
+      "r2": 0.9226660218871285,
+      "mae_mwh": 760113.4571526222,
+      "rmse_mwh": 966520.8240867974,
+      "wape": 0.053497862611438574
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "UT",
+      "n": 32,
+      "r2": 0.8519839891334873,
+      "mae_mwh": 66666.3524856501,
+      "rmse_mwh": 100289.15236267599,
+      "wape": 0.06598497513615043
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "VA",
+      "n": 32,
+      "r2": 0.8210189451470912,
+      "mae_mwh": 286878.62860594306,
+      "rmse_mwh": 384707.4026189108,
+      "wape": 0.07307767610613512
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "VT",
+      "n": 32,
+      "r2": 0.8529924525861471,
+      "mae_mwh": 8438.101458615583,
+      "rmse_mwh": 11565.893953156541,
+      "wape": 0.04526817288228987
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "WA",
+      "n": 32,
+      "r2": 0.9272877016470698,
+      "mae_mwh": 139147.6326663023,
+      "rmse_mwh": 179427.74873887363,
+      "wape": 0.043160250247303765
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "WI",
+      "n": 32,
+      "r2": 0.8702875802570609,
+      "mae_mwh": 78293.20490371178,
+      "rmse_mwh": 108269.38575631265,
+      "wape": 0.041206549812035656
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "WV",
+      "n": 32,
+      "r2": 0.8656239708591413,
+      "mae_mwh": 70868.0044667905,
+      "rmse_mwh": 90011.07186346417,
+      "wape": 0.07718192308292618
+    },
+    {
+      "model": "xgboost",
+      "split": "test",
+      "state": "WY",
+      "n": 32,
+      "r2": 0.8433291264312679,
+      "mae_mwh": 15708.524126333166,
+      "rmse_mwh": 19518.268624703738,
+      "wape": 0.06378648687988552
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "AK",
+      "n": 32,
+      "r2": 0.8996786350465898,
+      "mae_mwh": 6171.027812500001,
+      "rmse_mwh": 10061.342872775394,
+      "wape": 0.035610953528791525
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "AL",
+      "n": 32,
+      "r2": 0.9056157698346599,
+      "mae_mwh": 133323.39583333337,
+      "rmse_mwh": 183223.89238152016,
+      "wape": 0.047687954504225964
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "AR",
+      "n": 32,
+      "r2": 0.9127913212864133,
+      "mae_mwh": 83124.48958333331,
+      "rmse_mwh": 110258.7574869805,
+      "wape": 0.05203899964829766
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "AZ",
+      "n": 32,
+      "r2": 0.9508638478504408,
+      "mae_mwh": 226337.25729166658,
+      "rmse_mwh": 282376.9059221093,
+      "wape": 0.06636759736796254
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "CA",
+      "n": 32,
+      "r2": 0.8692480578655541,
+      "mae_mwh": 434843.20104166656,
+      "rmse_mwh": 548881.5097160329,
+      "wape": 0.06052757577776415
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "CO",
+      "n": 32,
+      "r2": 0.8984940910243652,
+      "mae_mwh": 77090.96770833338,
+      "rmse_mwh": 107839.93283405092,
+      "wape": 0.04418446931005197
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "CT",
+      "n": 32,
+      "r2": 0.8662882225808817,
+      "mae_mwh": 65855.116875,
+      "rmse_mwh": 83690.90694149227,
+      "wape": 0.05897079282548969
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "DC",
+      "n": 32,
+      "r2": 0.7719809229533583,
+      "mae_mwh": 15887.572604166673,
+      "rmse_mwh": 21048.71536303522,
+      "wape": 0.07606329679355435
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "DE",
+      "n": 32,
+      "r2": 0.8185811270755932,
+      "mae_mwh": 30495.544166666652,
+      "rmse_mwh": 40873.498618198464,
+      "wape": 0.06839451185813566
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "FL",
+      "n": 32,
+      "r2": 0.9210806353513078,
+      "mae_mwh": 531835.1229166668,
+      "rmse_mwh": 649293.7770262195,
+      "wape": 0.04502885796362558
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "GA",
+      "n": 32,
+      "r2": 0.8895595080381243,
+      "mae_mwh": 281889.77916666673,
+      "rmse_mwh": 373961.6708976483,
+      "wape": 0.05322088297646474
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "HI",
+      "n": 32,
+      "r2": 0.7162811789112432,
+      "mae_mwh": 8815.613437500006,
+      "rmse_mwh": 10518.471559337248,
+      "wape": 0.038975087699174314
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "IA",
+      "n": 32,
+      "r2": 0.8691129826061017,
+      "mae_mwh": 51583.879791666666,
+      "rmse_mwh": 85023.59778087193,
+      "wape": 0.04123172999829521
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "ID",
+      "n": 32,
+      "r2": 0.8795932616465406,
+      "mae_mwh": 42065.795208333344,
+      "rmse_mwh": 50655.372419954816,
+      "wape": 0.05081733027952956
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "IL",
+      "n": 32,
+      "r2": 0.8863872562244957,
+      "mae_mwh": 228979.99166666664,
+      "rmse_mwh": 287087.83740345546,
+      "wape": 0.059609542492004605
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "IN",
+      "n": 32,
+      "r2": 0.8862210061188667,
+      "mae_mwh": 143194.77291666664,
+      "rmse_mwh": 199064.50134386594,
+      "wape": 0.05019087763002717
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "KS",
+      "n": 32,
+      "r2": 0.9144974959335139,
+      "mae_mwh": 72701.66343749998,
+      "rmse_mwh": 92343.84769389525,
+      "wape": 0.061157522849207564
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "KY",
+      "n": 32,
+      "r2": 0.8792134063870637,
+      "mae_mwh": 124239.57499999998,
+      "rmse_mwh": 169873.71444091477,
+      "wape": 0.054924872046948243
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "LA",
+      "n": 32,
+      "r2": 0.9548260056003066,
+      "mae_mwh": 97944.46562500004,
+      "rmse_mwh": 129993.19321370008,
+      "wape": 0.037133588690941695
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "MA",
+      "n": 32,
+      "r2": 0.7400806061020397,
+      "mae_mwh": 114082.0114583333,
+      "rmse_mwh": 142632.60965666312,
+      "wape": 0.06545226928736764
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "MD",
+      "n": 32,
+      "r2": 0.856161118341457,
+      "mae_mwh": 144771.29062500002,
+      "rmse_mwh": 199548.56506389088,
+      "wape": 0.06163733067181537
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "ME",
+      "n": 32,
+      "r2": 0.6339150522435815,
+      "mae_mwh": 24422.806875000002,
+      "rmse_mwh": 30192.23462237471,
+      "wape": 0.06024541138521151
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "MI",
+      "n": 32,
+      "r2": 0.9039052055984265,
+      "mae_mwh": 122007.47500000002,
+      "rmse_mwh": 162332.74808196162,
+      "wape": 0.04244862595779718
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "MN",
+      "n": 32,
+      "r2": 0.8208779802827555,
+      "mae_mwh": 85297.49479166666,
+      "rmse_mwh": 122982.20609000223,
+      "wape": 0.04436336079057865
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "MO",
+      "n": 32,
+      "r2": 0.9170714946901177,
+      "mae_mwh": 148081.784375,
+      "rmse_mwh": 197283.41877057587,
+      "wape": 0.04861865327715196
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "MS",
+      "n": 32,
+      "r2": 0.9443119681185853,
+      "mae_mwh": 63881.23645833329,
+      "rmse_mwh": 82482.75330199947,
+      "wape": 0.04015809607842171
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "MT",
+      "n": 32,
+      "r2": 0.872250252134785,
+      "mae_mwh": 26251.601458333324,
+      "rmse_mwh": 33729.88194053267,
+      "wape": 0.054649287471779176
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "NC",
+      "n": 32,
+      "r2": 0.8246465039043973,
+      "mae_mwh": 365216.23854166665,
+      "rmse_mwh": 484666.61778178526,
+      "wape": 0.06782847106583244
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "ND",
+      "n": 32,
+      "r2": 0.9099002739456935,
+      "mae_mwh": 23270.912812499984,
+      "rmse_mwh": 31567.79241635316,
+      "wape": 0.05499746222044334
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "NE",
+      "n": 32,
+      "r2": 0.8626915588536141,
+      "mae_mwh": 51467.97354166665,
+      "rmse_mwh": 66114.39438263414,
+      "wape": 0.057824379092912916
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "NH",
+      "n": 32,
+      "r2": 0.8058858780230391,
+      "mae_mwh": 25188.625416666662,
+      "rmse_mwh": 31752.652510029824,
+      "wape": 0.059945999986820896
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "NJ",
+      "n": 32,
+      "r2": 0.9119044554684652,
+      "mae_mwh": 174038.5260416666,
+      "rmse_mwh": 223305.2482683833,
+      "wape": 0.06780977131745224
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "NM",
+      "n": 32,
+      "r2": 0.9337192388223041,
+      "mae_mwh": 29287.658645833326,
+      "rmse_mwh": 35528.201417082884,
+      "wape": 0.04750746845682461
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "NV",
+      "n": 32,
+      "r2": 0.94645319181991,
+      "mae_mwh": 82357.30031250001,
+      "rmse_mwh": 114489.58690239003,
+      "wape": 0.0670340829438224
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "NY",
+      "n": 32,
+      "r2": 0.8984609717701044,
+      "mae_mwh": 200693.51458333345,
+      "rmse_mwh": 272856.8009192213,
+      "wape": 0.04583274708379059
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "OH",
+      "n": 32,
+      "r2": 0.8832124528502291,
+      "mae_mwh": 232902.3687499999,
+      "rmse_mwh": 306744.6408024949,
+      "wape": 0.05204349587295845
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "OK",
+      "n": 32,
+      "r2": 0.9038056427429417,
+      "mae_mwh": 135222.07916666672,
+      "rmse_mwh": 171516.42825197312,
+      "wape": 0.0654665032147367
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "OR",
+      "n": 32,
+      "r2": 0.8715900746897391,
+      "mae_mwh": 84619.90312500001,
+      "rmse_mwh": 103288.49107012438,
+      "wape": 0.05168998492128739
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "PA",
+      "n": 32,
+      "r2": 0.8779565248463252,
+      "mae_mwh": 246353.4479166668,
+      "rmse_mwh": 325801.4784411125,
+      "wape": 0.05292969405975532
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "RI",
+      "n": 32,
+      "r2": 0.8636172902220065,
+      "mae_mwh": 16358.359375000002,
+      "rmse_mwh": 20654.281942422855,
+      "wape": 0.06158684256115422
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "SC",
+      "n": 32,
+      "r2": 0.8617892530543007,
+      "mae_mwh": 179173.93020833333,
+      "rmse_mwh": 239377.06838387556,
+      "wape": 0.0635122207539112
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "SD",
+      "n": 32,
+      "r2": 0.9011006592810208,
+      "mae_mwh": 18071.06104166667,
+      "rmse_mwh": 23248.02790630093,
+      "wape": 0.041038792380422684
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "TN",
+      "n": 32,
+      "r2": 0.8748232135188273,
+      "mae_mwh": 214096.85833333328,
+      "rmse_mwh": 280849.34016658325,
+      "wape": 0.05681236142370043
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "TX",
+      "n": 32,
+      "r2": 0.939564555810159,
+      "mae_mwh": 730423.2989583334,
+      "rmse_mwh": 854420.9709498903,
+      "wape": 0.051408227190510865
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "UT",
+      "n": 32,
+      "r2": 0.8968466441913152,
+      "mae_mwh": 59389.18354166666,
+      "rmse_mwh": 83722.32753544152,
+      "wape": 0.05878218401399217
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "VA",
+      "n": 32,
+      "r2": 0.844564167461582,
+      "mae_mwh": 258134.43749999983,
+      "rmse_mwh": 358511.08082518325,
+      "wape": 0.06575555978893012
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "VT",
+      "n": 32,
+      "r2": 0.8867388935107183,
+      "mae_mwh": 7670.343645833334,
+      "rmse_mwh": 10151.957476228263,
+      "wape": 0.04114935615897712
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "WA",
+      "n": 32,
+      "r2": 0.9337646739172014,
+      "mae_mwh": 136506.22395833343,
+      "rmse_mwh": 171249.9728356967,
+      "wape": 0.042340948771189234
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "WI",
+      "n": 32,
+      "r2": 0.8996280332390028,
+      "mae_mwh": 68344.53229166665,
+      "rmse_mwh": 95240.3777892689,
+      "wape": 0.03597045717722722
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "WV",
+      "n": 32,
+      "r2": 0.8870283695696534,
+      "mae_mwh": 60570.36156250002,
+      "rmse_mwh": 82531.49839555827,
+      "wape": 0.06596682130950406
+    },
+    {
+      "model": "same_month_three_year_mean",
+      "split": "test",
+      "state": "WY",
+      "n": 32,
+      "r2": 0.8662979336329206,
+      "mae_mwh": 14094.852187500004,
+      "rmse_mwh": 18030.85072649135,
+      "wape": 0.057233963986772204
+    }
+  ],
+  "household_summary": {
+    "n": 3515,
+    "mae_kwh": 4263.796835705796,
+    "rmse_kwh": 5851.424788699268,
+    "r2": 0.2789955959191718,
+    "baseline_mae_kwh": 4769.658972972973,
+    "improvement_pct": 10.605834507951585,
+    "original_15pct_target_met": false,
+    "supported": 3515,
+    "unsupported": 56
+  },
+  "household_groups": [
+    {
+      "group": "overall",
+      "value": "All",
+      "method": "Seasonal household estimate",
+      "n": 3515,
+      "mae_kwh": 4263.7968357058,
+      "rmse_kwh": 5851.4247886993,
+      "r2": 0.2789955959,
+      "weighted_mae_kwh": 4089.8122922464,
+      "annual_interval_coverage": 0.8
+    },
+    {
+      "group": "overall",
+      "value": "All",
+      "method": "Regional median",
+      "n": 3515,
+      "mae_kwh": 4769.658972973,
+      "rmse_kwh": 6719.1322193701,
+      "r2": 0.049305377,
+      "weighted_mae_kwh": 4766.8291142605,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "overall",
+      "value": "All",
+      "method": "Previous XGBoost household estimate",
+      "n": 3515,
+      "mae_kwh": 4258.7551512026,
+      "rmse_kwh": 5849.4522855964,
+      "r2": 0.2794816122,
+      "weighted_mae_kwh": 4083.1801716076,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "home_type",
+      "value": "1",
+      "method": "Seasonal household estimate",
+      "n": 178,
+      "mae_kwh": 4075.9770509388,
+      "rmse_kwh": 5143.251580825,
+      "r2": 0.177652498,
+      "weighted_mae_kwh": 4113.9864107034,
+      "annual_interval_coverage": 0.797752809
+    },
+    {
+      "group": "home_type",
+      "value": "1",
+      "method": "Regional median",
+      "n": 178,
+      "mae_kwh": 4048.710505618,
+      "rmse_kwh": 5442.4025594794,
+      "r2": 0.0792087887,
+      "weighted_mae_kwh": 3973.5156701578,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "home_type",
+      "value": "1",
+      "method": "Previous XGBoost household estimate",
+      "n": 178,
+      "mae_kwh": 4068.478856619,
+      "rmse_kwh": 5127.3050376983,
+      "r2": 0.182743935,
+      "weighted_mae_kwh": 4106.6399144415,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "home_type",
+      "value": "2",
+      "method": "Seasonal household estimate",
+      "n": 2347,
+      "mae_kwh": 4821.9977036205,
+      "rmse_kwh": 6463.2185703762,
+      "r2": 0.1906369173,
+      "weighted_mae_kwh": 4757.5773747641,
+      "annual_interval_coverage": 0.7486152535
+    },
+    {
+      "group": "home_type",
+      "value": "2",
+      "method": "Regional median",
+      "n": 2347,
+      "mae_kwh": 5104.115960801,
+      "rmse_kwh": 7393.0866182781,
+      "r2": -0.059003253,
+      "weighted_mae_kwh": 5128.0360044033,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "home_type",
+      "value": "2",
+      "method": "Previous XGBoost household estimate",
+      "n": 2347,
+      "mae_kwh": 4815.265108507,
+      "rmse_kwh": 6461.7815273724,
+      "r2": 0.1909967876,
+      "weighted_mae_kwh": 4747.4846597283,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "home_type",
+      "value": "3",
+      "method": "Seasonal household estimate",
+      "n": 331,
+      "mae_kwh": 3624.1658813814,
+      "rmse_kwh": 5060.5318335142,
+      "r2": 0.0679966798,
+      "weighted_mae_kwh": 3650.4273101578,
+      "annual_interval_coverage": 0.8670694864
+    },
+    {
+      "group": "home_type",
+      "value": "3",
+      "method": "Regional median",
+      "n": 331,
+      "mae_kwh": 4030.8444712991,
+      "rmse_kwh": 5242.5745716261,
+      "r2": -0.0002633827,
+      "weighted_mae_kwh": 4130.5938772178,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "home_type",
+      "value": "3",
+      "method": "Previous XGBoost household estimate",
+      "n": 331,
+      "mae_kwh": 3621.7338367177,
+      "rmse_kwh": 5054.8422490427,
+      "r2": 0.0700912148,
+      "weighted_mae_kwh": 3647.3977919488,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "home_type",
+      "value": "4",
+      "method": "Seasonal household estimate",
+      "n": 179,
+      "mae_kwh": 3008.8558355261,
+      "rmse_kwh": 4097.4730429013,
+      "r2": 0.1815381182,
+      "weighted_mae_kwh": 3046.9842439289,
+      "annual_interval_coverage": 0.9162011173
+    },
+    {
+      "group": "home_type",
+      "value": "4",
+      "method": "Regional median",
+      "n": 179,
+      "mae_kwh": 3951.1299441341,
+      "rmse_kwh": 4733.241018428,
+      "r2": -0.0921530091,
+      "weighted_mae_kwh": 4125.2709416939,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "home_type",
+      "value": "4",
+      "method": "Previous XGBoost household estimate",
+      "n": 179,
+      "mae_kwh": 3005.8676759344,
+      "rmse_kwh": 4100.6621254056,
+      "r2": 0.180263597,
+      "weighted_mae_kwh": 3043.5183940214,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "home_type",
+      "value": "5",
+      "method": "Seasonal household estimate",
+      "n": 480,
+      "mae_kwh": 2513.1442723855,
+      "rmse_kwh": 3570.2786338528,
+      "r2": 0.1511653872,
+      "weighted_mae_kwh": 2478.1481628246,
+      "annual_interval_coverage": 0.9625
+    },
+    {
+      "group": "home_type",
+      "value": "5",
+      "method": "Regional median",
+      "n": 480,
+      "mae_kwh": 4216.3726666667,
+      "rmse_kwh": 5006.0669584711,
+      "r2": -0.668830264,
+      "weighted_mae_kwh": 4275.6104882498,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "home_type",
+      "value": "5",
+      "method": "Previous XGBoost household estimate",
+      "n": 480,
+      "mae_kwh": 2514.71603414,
+      "rmse_kwh": 3572.0256063751,
+      "r2": 0.1503344977,
+      "weighted_mae_kwh": 2480.3973662971,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "region",
+      "value": "Midwest",
+      "method": "Seasonal household estimate",
+      "n": 745,
+      "mae_kwh": 4523.3381136253,
+      "rmse_kwh": 6027.2721937244,
+      "r2": 0.2258889191,
+      "weighted_mae_kwh": 4222.420229417,
+      "annual_interval_coverage": 0.7812080537
+    },
+    {
+      "group": "region",
+      "value": "Midwest",
+      "method": "Regional median",
+      "n": 745,
+      "mae_kwh": 4908.5047919463,
+      "rmse_kwh": 6993.9060577847,
+      "r2": -0.0423204623,
+      "weighted_mae_kwh": 4678.0467107652,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "region",
+      "value": "Midwest",
+      "method": "Previous XGBoost household estimate",
+      "n": 745,
+      "mae_kwh": 4520.9030137894,
+      "rmse_kwh": 6027.1553785028,
+      "r2": 0.2259189251,
+      "weighted_mae_kwh": 4217.4842412968,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "region",
+      "value": "Northeast",
+      "method": "Seasonal household estimate",
+      "n": 684,
+      "mae_kwh": 3547.1302466122,
+      "rmse_kwh": 5312.8764910904,
+      "r2": 0.2429624358,
+      "weighted_mae_kwh": 3543.7049913542,
+      "annual_interval_coverage": 0.8874269006
+    },
+    {
+      "group": "region",
+      "value": "Northeast",
+      "method": "Regional median",
+      "n": 684,
+      "mae_kwh": 3986.086622807,
+      "rmse_kwh": 6268.8719059264,
+      "r2": -0.0539907065,
+      "weighted_mae_kwh": 4125.9203926904,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "region",
+      "value": "Northeast",
+      "method": "Previous XGBoost household estimate",
+      "n": 684,
+      "mae_kwh": 3538.5110268905,
+      "rmse_kwh": 5316.6695197262,
+      "r2": 0.2418811043,
+      "weighted_mae_kwh": 3534.7662737626,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "region",
+      "value": "South",
+      "method": "Seasonal household estimate",
+      "n": 1245,
+      "mae_kwh": 4745.8668756527,
+      "rmse_kwh": 6342.8050349143,
+      "r2": 0.1956139114,
+      "weighted_mae_kwh": 4641.5711094689,
+      "annual_interval_coverage": 0.7534136546
+    },
+    {
+      "group": "region",
+      "value": "South",
+      "method": "Regional median",
+      "n": 1245,
+      "mae_kwh": 5378.1591967871,
+      "rmse_kwh": 7136.9022210783,
+      "r2": -0.0184068695,
+      "weighted_mae_kwh": 5429.5936172726,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "region",
+      "value": "South",
+      "method": "Previous XGBoost household estimate",
+      "n": 1245,
+      "mae_kwh": 4737.9212958902,
+      "rmse_kwh": 6331.1043425089,
+      "r2": 0.1985789065,
+      "weighted_mae_kwh": 4634.6331105948,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "region",
+      "value": "West",
+      "method": "Seasonal household estimate",
+      "n": 841,
+      "mae_kwh": 3903.1125255465,
+      "rmse_kwh": 5329.954320207,
+      "r2": 0.217924446,
+      "weighted_mae_kwh": 3404.3762822053,
+      "annual_interval_coverage": 0.8145065398
+    },
+    {
+      "group": "region",
+      "value": "West",
+      "method": "Regional median",
+      "n": 841,
+      "mae_kwh": 4383.1436028537,
+      "rmse_kwh": 6164.0694199925,
+      "r2": -0.0460122708,
+      "weighted_mae_kwh": 4185.5510654709,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "region",
+      "value": "West",
+      "method": "Previous XGBoost household estimate",
+      "n": 841,
+      "mae_kwh": 3902.9703393907,
+      "rmse_kwh": 5338.5331104268,
+      "r2": 0.2154048516,
+      "weighted_mae_kwh": 3398.4243719667,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "fallback_level",
+      "value": "Region",
+      "method": "Seasonal household estimate",
+      "n": 2767,
+      "mae_kwh": 4331.1290463014,
+      "rmse_kwh": 5948.0507723708,
+      "r2": 0.2603286066,
+      "weighted_mae_kwh": 4150.6985662785,
+      "annual_interval_coverage": 0.7911095049
+    },
+    {
+      "group": "fallback_level",
+      "value": "Region",
+      "method": "Regional median",
+      "n": 2767,
+      "mae_kwh": 4791.3892952656,
+      "rmse_kwh": 6793.9879487885,
+      "r2": 0.0349739582,
+      "weighted_mae_kwh": 4797.4128792067,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "fallback_level",
+      "value": "Region",
+      "method": "Previous XGBoost household estimate",
+      "n": 2767,
+      "mae_kwh": 4327.6911433031,
+      "rmse_kwh": 5946.7516730183,
+      "r2": 0.260651671,
+      "weighted_mae_kwh": 4145.8631102078,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "fallback_level",
+      "value": "State",
+      "method": "Seasonal household estimate",
+      "n": 504,
+      "mae_kwh": 4057.8512944977,
+      "rmse_kwh": 5529.037197941,
+      "r2": 0.3893010637,
+      "weighted_mae_kwh": 3864.0212085433,
+      "annual_interval_coverage": 0.8273809524
+    },
+    {
+      "group": "fallback_level",
+      "value": "State",
+      "method": "Regional median",
+      "n": 504,
+      "mae_kwh": 4811.3754166667,
+      "rmse_kwh": 6675.4616198385,
+      "r2": 0.1097935296,
+      "weighted_mae_kwh": 4632.3185402239,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "fallback_level",
+      "value": "State",
+      "method": "Previous XGBoost household estimate",
+      "n": 504,
+      "mae_kwh": 4045.2362047387,
+      "rmse_kwh": 5524.6944975928,
+      "r2": 0.3902600158,
+      "weighted_mae_kwh": 3850.9933564837,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "fallback_level",
+      "value": "United States",
+      "method": "Seasonal household estimate",
+      "n": 244,
+      "mae_kwh": 3925.6342375539,
+      "rmse_kwh": 5374.7807410334,
+      "r2": 0.1628618784,
+      "weighted_mae_kwh": 4098.8508921629,
+      "annual_interval_coverage": 0.8442622951
+    },
+    {
+      "group": "fallback_level",
+      "value": "United States",
+      "method": "Regional median",
+      "n": 244,
+      "mae_kwh": 4437.0651639344,
+      "rmse_kwh": 5906.270258088,
+      "r2": -0.010886148,
+      "weighted_mae_kwh": 4836.8946346537,
+      "annual_interval_coverage": null
+    },
+    {
+      "group": "fallback_level",
+      "value": "United States",
+      "method": "Previous XGBoost household estimate",
+      "n": 244,
+      "mae_kwh": 3918.0488351191,
+      "rmse_kwh": 5369.3734650673,
+      "r2": 0.1645454298,
+      "weighted_mae_kwh": 4091.6559738836,
+      "annual_interval_coverage": null
+    }
+  ],
+  "annual_uncertainty": {
+    "nominal_coverage": 0.8,
+    "calibration_n": 3524,
+    "half_width_kwh": 6434.664313614527,
+    "evaluation_coverage": 0.8,
+    "monthly_interval_validated": false
+  },
+  "source_sha256": {
+    "calibration-predictions-with-labels.csv": "90e873dd60822786fd5559331503fa482561dc296a2455884b87df66501f9273",
+    "evaluation-predictions-with-labels.csv": "1991ba8eff5ee69a4ab1fd8f67b9c98cec359385651dd93b920b374eee59f8fc"
+  },
+  "limitations": [
+    "Historical follow-up on already explored 2020 records, not fresh external validation.",
+    "Annual errors and intervals do not measure monthly household accuracy.",
+    "Survey support counts measure evidence volume, not guaranteed accuracy."
+  ]
+}

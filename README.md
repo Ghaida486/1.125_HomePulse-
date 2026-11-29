@@ -1,14 +1,19 @@
 # HomePulse
 
-**Household electricity planning · Midpoint implementation progress**  
+**Household electricity planning · Final development**  
 Ghaida Aljuhani · MIT 1.125: Architecting and Engineering Software Systems  
-Updated November 18, 2026
+Updated November 29, 2026
 
 [Open the working app](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/) · [Installation and reproduction](docs/setup.md) · [Detailed architecture](docs/architecture.md) · [Supporting documents](docs/README.md)
 
-This README follows the midpoint structure provided by Abel and John: introduction,
-pitch, technology, code, demo, risks and next steps. It describes the implementation
-completed so far and the evidence supporting it.
+The current app adds **Compare two homes**, a checked data-refresh/fallback workflow,
+and annual household error evidence. It now uses the **seasonal average** for state
+forecasts, because that method beat XGBoost in the historical comparison.
+
+[Final feedback response](docs/final-feedback-response.md) · [Evaluation and graphs](reports/final-evaluation-20261129/report.md) · [User test kit](docs/usability-test.md)
+
+The [midpoint README](docs/midpoint/README-at-midpoint.md) and recording remain archived.
+No prospective-user results have been collected yet.
 
 **[Watch the midpoint check-in video (4:57)](https://www.youtube.com/watch?v=nplYGP2KTqo)**
 
@@ -53,7 +58,8 @@ household accuracy remains an open part of the project.
 | **Python** | Runs the data preparation, training, evaluation, database-building and export scripts | On the development machine when preparing a research snapshot |
 | **pandas** | Reads and checks the EIA and RECS files; creates past-sales features, size bands and survey comparison groups | In the Python data pipeline |
 | **scikit-learn** | Encodes state/month categories, combines preprocessing with XGBoost in one saved pipeline, and calculates R², MAE and RMSE | During model training and evaluation |
-| **XGBoost** | Learns relationships between historical state sales and calendar features; produces monthly **state residential sales forecasts in MWh** | During offline training and batch forecasting |
+| **XGBoost** | Trained and evaluated comparator for monthly state residential sales; the seasonal average is now selected for the public app | Offline research and evaluation |
+| **Seasonal average** | Mean of the same month in the previous three years, calculated separately for each state | Offline snapshot build and refresh |
 | **SQLite** | Stores prepared observations, saved forecast values, household profiles, evaluation results and build metadata | In the offline pipeline and local prototype; exported to aggregate JSON for the public app |
 | **JavaScript** | Validates the four user inputs, looks up a saved forecast and profile factor, calculates the home estimate and creates the downloadable JSON report | In the user's browser |
 | **Plotly** | Draws the clickable U.S. map, state electricity outlook and state-average/home-profile comparison bars | In the public browser app; also used in the local prototype and evaluation charts |
@@ -87,25 +93,25 @@ for the household scenario. Only the residential sector is used for the state fo
 
 ```mermaid
 flowchart TD
-    EIA["EIA monthly residential state data"] --> CLEAN["pandas: validate and prepare historical features"]
-    CLEAN --> TRAIN["scikit-learn pipeline + XGBoost<br/>Chronological training and evaluation<br/>Seasonal baseline comparison"]
-    TRAIN --> SAVE["Saved preprocessing + model"]
-    SAVE --> FORECAST["Batch state forecasts for supported months"]
-    CLEAN --> DB[("SQLite")]
-    FORECAST --> DB
-    TRAIN --> EVIDENCE["Evaluation reports and graphs"]
-
-    RECS["RECS 2020 household data"] --> PROFILES["pandas: survey-weighted<br/>home type and size profiles"]
-    PROFILES --> DB
-
-    DB --> MATCH["Survey matcher: validate records<br/>weighted summaries + support decision trail"]
-    MATCH --> EXPORT["Export aggregate JSON snapshot"]
-    EXPORT --> CHECK["Validate snapshot contracts<br/>cutoffs, coverage and matching evidence"]
-    CHECK --> WEB["Public HTML / CSS / JavaScript app"]
-    USER["State + month + home type + floor area"] --> WEB
-    WEB --> CALC["State forecast per account<br/>x household profile factor"]
-    CALC --> VIEW["Monthly kWh estimate<br/>Plotly charts + calculation and matching evidence"]
-    DB --> STREAMLIT["Local Streamlit development prototype"]
+  E[EIA monthly residential workbook] --> V[pandas: dates, units, complete coverage]
+  V --> EXP[Offline chronological evaluation: seasonal baseline and XGBoost]
+  EXP --> REPORT[Repository: overall and per-state errors]
+  V --> F[Chosen method: prior three-year same-month mean]
+  F --> SQL[(SQLite observations and forecasts)]
+  R[RECS 2020 household records] --> P[Weighted type and size groups; support thresholds]
+  P --> MATCH[State → region → US matching evidence]
+  MATCH --> J[Aggregate JSON candidate]
+  SQL --> J
+  J --> C[Python + JavaScript validation]
+  C --> ARCH[Timestamped snapshot and hash manifest]
+  ARCH --> A[Active snapshot + previous valid fallback]
+  A --> B[Browser validates active; falls back if necessary]
+  U[State, month, home type, unit floor area] --> UI[Estimate or Compare two homes]
+  B --> UI
+  UI --> CALC[State MWh × 1000 ÷ accounts × survey factor]
+  CALC --> VIEW[Monthly planning scenarios, Plotly charts, support trail, download]
+  HE[Annual held-out household diagnostic] --> AE[Annual error evidence by home type]
+  AE --> VIEW
 ```
 
 **Model development happens offline.** The pipeline prepares and evaluates forecasts,
@@ -140,7 +146,13 @@ and [database builder](scripts/build_monthly.py).
 
 ### B. Historical features and model training
 
-**What does the forecast depend on?** XGBoost predicts the total electricity sold
+**Current forecast:** for a state and target month, average sales in that same month
+one, two and three years earlier. For November 2026, those are November 2025, 2024
+and 2023. The residential account count is held at August 2026. This method is selected
+for users because its historical error was lower. The state and month select the
+saved forecast; home type and size select the survey factor.
+
+**XGBoost research comparator:** XGBoost predicts the total electricity sold
 to **all residential accounts in one state during one month**, measured in MWh.
 The pipeline builds its inputs automatically from the EIA historical state data:
 
@@ -166,7 +178,7 @@ g["recent_mean"] = y.shift(3).rolling(12).mean()
 
 Categorical encoding and XGBoost are fitted together in a scikit-learn pipeline.
 The selected model learns a log ratio relative to recent annual-average sales;
-predictions are converted back to MWh before evaluation and app use.
+predictions are converted back to MWh before evaluation. The current app uses the seasonal forecasts instead.
 
 | Stage | Target months | Role |
 |---|---|---|
@@ -189,7 +201,7 @@ and [independent verification](experiments/state-forecast-20261113/verify_and_re
 state forecast with a survey-based home-profile factor in four steps:
 
 1. **Look up the state forecast.** Use the selected state and month to retrieve the
-   saved XGBoost forecast of residential electricity sales in MWh.
+   saved seasonal forecast of residential electricity sales in MWh.
 2. **Calculate the state average per account.** Multiply by **1,000** to convert MWh
    to kWh, then divide by the assumed number of residential electricity accounts.
    The account count is held at the latest observation allowed by the three-month
@@ -220,9 +232,9 @@ in a building with 5+ apartments, and 1,000 sq ft:
 
 | Calculation | Value (rounded) |
 |---|---:|
-| Forecast state residential sales | 1,399,130 MWh |
+| Forecast state residential sales | 1,399,596 MWh |
 | Assumed residential accounts | 2,921,850 |
-| State average: forecast × 1,000 ÷ accounts | 478.85 kWh/account for the month |
+| State average: forecast × 1,000 ÷ accounts | 479.01 kWh/account for the month |
 | RECS home-profile factor | 0.7066 |
 | Home estimate: state average × factor | **338 kWh for the month** |
 
@@ -270,30 +282,25 @@ in the [state metrics](reports/monthly/test-state-metrics.csv).
 *The graph evaluates state electricity sales. Its score does not measure individual
 household accuracy. See the [state evaluation report](reports/monthly/accuracy-check-20261114/accuracy-review.md).*
 
-**Household investigations:** a separate annual RECS diagnostic on 3,515 supported
-evaluation homes produced R² **0.279** and MAE **4,259 kWh/year**, a **10.7%** improvement
-over a regional median. It missed the provisional 15% improvement target; 56 further
-homes lacked sufficient support. A separate apartment experiment found that adding
-bedrooms, building age and heating fuel reduced paired annual MAE from **2,640 to
-2,377 kWh**. Those extra questions have not been added to the app. Both investigations
-use previously explored 2020 records and do not validate future monthly household use.
+**Current annual household follow-up:** 3,515 supported evaluation homes, MAE
+**4,264 kWh/year** versus **4,770** for a development-only regional median: **10.6%**
+improvement. R² is **0.279**. The original 15% improvement criterion was not met;
+56 more homes lacked support. Weighted MAE is 4,090 kWh/year. This is a follow-up
+on previously explored 2020 observations, not fresh external validation.
 
-See the [household report](reports/household-validation-20261115/household-validation-report.md)
-and [apartment experiment](reports/apartment-inputs-20261116/apartment-input-report.md)
-for subgroup errors, weights, uncertainty and full results.
+![Annual household error by home type](reports/final-evaluation-20261129/household-errors.png)
 
-**Software checks completed:**
+![State forecast errors for both methods](reports/final-evaluation-20261129/state-errors.png)
 
-- **23 Python matching/monthly/map tests** passed in the existing project environment.
-- **24 deliberately corrupted snapshots** are rejected by the browser data contracts.
-- All **3,366 previous-release scenarios** are numerically unchanged; the new evidence
-  exposes existing calculations and adds integrity checks, not an accuracy claim.
-- **3,366 supported browser calculations** match saved Python reference results.
-- **408 unsupported profile groups** and invalid-input boundaries are checked.
-- All **153 exported forecasts** match the report CSV; all **1,632 exported test rows**
-  match the evaluation evidence.
-- A separate fresh-environment data/model rebuild was verified on November 14;
-  [setup evidence](docs/setup-verification-20261114.md) records its platform and limits.
+The [full report](reports/final-evaluation-20261129/report.md) includes subgroup errors,
+calibration coverage and limitations. Annual results do not establish monthly
+household accuracy. A seasonal state model does not materially improve the household
+error relative to the earlier XGBoost-based household calculation.
+
+**Software verification:** Python tests cover matching, calculations and refresh
+promotion. JavaScript checks cover 3,366 supported Python/browser scenarios, 408
+unsupported groups, 24 corrupted payloads, independent comparisons and fallback loading.
+See [verification evidence](docs/final-verification.md) for the executed checks and limits.
 
 These checks establish implementation consistency separately from predictive accuracy.
 
@@ -378,45 +385,44 @@ python3 -m http.server 8767 --directory web-app-20261116/dist
 Open `http://127.0.0.1:8767/`. The prepared web snapshot does not require an ML package
 installation. Full build and verification commands are in [setup instructions](docs/setup.md).
 
-## 6. Risks and planned responses — slide 11
+### 5.7 Compare two homes
 
-The recorded midpoint presentation highlights two external dependencies:
+Open **Compare two homes**. Each card has its own state, home type and unit floor area;
+the month is shared. With the saved November snapshot, Massachusetts apartments in
+5+ unit buildings at 1,000 and 1,800 sq ft give roughly **338 and 410 kWh/month**.
+The 72 kWh difference compares planning scenarios, not guaranteed savings. Each card
+shows its support geography; the larger profile expands to national survey support.
+Open annual accuracy evidence and download both profiles with their assumptions.
 
-| Risk | What it means | Planned response |
-|---|---|---|
-| **Data freshness** | Data releases follow EIA's schedule | Refresh when new data is published |
-| **Source availability** | EIA outages could delay future data updates | Keep the last validated dataset if an update fails |
+![Two-home comparison](docs/images/demo/07-compare-two-homes.jpg)
 
-The current public app uses a saved research snapshot. Automatic API updates and
-fallback handling are planned final-project work. Source interruption is a possible
-future risk, not a reported outage. API access will not make EIA publish data sooner.
+## 6. Risks and evidence limits
 
-The [evaluation evidence above](#d-evaluation-and-software-verification) and
-[evaluation guide](docs/evaluation.md) retain the model assumptions, baseline
-comparison and household validation limits discussed elsewhere in the presentation.
+- **Household monthly accuracy:** current labels are annual. Annual MAE is not monthly
+  error, and a state forecast score does not validate one home's result.
+- **Changing data and behavior:** the household factors come from 2020; source releases
+  are delayed. Monthly state refreshes do not update the household survey.
+- **Weak comparison support:** some profiles require broader geography; unsupported
+  cases receive no estimate. Counts alone are not proof of accuracy.
 
-## 7. Next steps — slide 12
+The [refresh workflow](docs/data-refresh.md) validates candidates before local promotion
+and preserves the last valid snapshot. It uses the public workbook, not an EIA API
+integration. Automatic scheduling/publication and monthly household intervals are not implemented.
 
-The recorded final slide identifies the following **planned final-project work**:
+## 7. Remaining final work
 
-1. **Compare two homes:** two profiles, linked charts and a downloadable comparison
-   report. Users will compare electricity planning scenarios side by side.
-2. **EIA API integration:** validate monthly updates, save dated snapshots and keep
-   a working fallback. Publish an updated snapshot only after its data checks pass.
-3. **Stronger evaluation:** test new state periods against the seasonal baseline and
-   examine household errors by type and region. Set the evaluation period, error
-   measures and useful improvement criteria before further model selection.
-4. **Tested uncertainty ranges:** check state-forecast interval coverage and assess
-   household uncertainty separately. As explained in the closing narration, prediction
-   ranges are an extension to attempt if time allows, after the first three priorities.
+1. Run the [3–5-person user test](docs/usability-test.md), document actual observations
+   and fix misunderstandings. Results are currently blank.
+2. Obtain suitable household monthly observations before claiming monthly accuracy;
+   meanwhile keep outputs explicitly framed as planning scenarios.
+3. Evaluate an untouched future state period when suitable observations are available.
+   The current method choice used an already inspected historical test.
+4. Record a focused final demo connecting a renter's comparison to the calculation,
+   method choice, evidence and limitations.
 
-These are future milestones, not completed app features. Existing software tests
-and evaluation reports remain available in the repository.
-
-**Midpoint status:** the data pipeline, modelling workflow, saved forecasts, household
-profile calculation and public prototype are implemented. Further evaluation must
-establish the reliability of individual monthly household estimates; a state-level
-R² does not validate a single home's result.
+Implemented since midpoint: two-home comparison, seasonal default, annual diagnostic
+and support evidence, plus checked workbook refresh/fallback. API integration was
+replaced by a working workbook approach; it is not reported as completed API work.
 
 ## Repository guide
 

@@ -1,3 +1,8 @@
+> **November 29 update:** see the [final feedback response](final-feedback-response.md),
+> [current annual and state evaluation](../reports/final-evaluation-20261129/report.md),
+> [refresh workflow](data-refresh.md), and [user test kit](usability-test.md).
+> Historical reports below describe earlier releases. The public default is now seasonal.
+
 # HomePulse supporting documentation
 
 The [project README](../README.md) is the main explanation of completed work,

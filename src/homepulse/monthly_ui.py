@@ -86,13 +86,13 @@ def _render_home(store, state, month, home_type, area):
                 st.metric("Estimated monthly electricity", f"{result['estimate_kwh']:,.0f} kWh")
                 if home_type in (4, 5):
                     st.caption("**Electricity estimate for your apartment only.**")
-                st.caption(f"{HOME_TYPES[home_type]} · {area:,} sq ft · XGBoost with a survey-based home adjustment")
+                st.caption(f"{HOME_TYPES[home_type]} · {area:,} sq ft · Seasonal average with a survey-based home adjustment")
             st.info("Planning estimate: household-level accuracy has not yet been validated for these future months. The state model's R² does not measure accuracy for your home.")
         section_label("THE COMPARISON", "Put your estimate in context")
         a, b = st.columns(2)
         a.metric("State average per account (estimated)", f"{result['account_kwh']:,.0f} kWh")
-        b.metric("Home estimate using seasonal benchmark", f"{result['seasonal_estimate_kwh']:,.0f} kWh")
-        st.caption("The seasonal-average method had lower errors than XGBoost in the historical state-level test. Both estimates above use the same customer-count assumption and home adjustment.")
+        b.metric("Your home planning estimate", f"{result['seasonal_estimate_kwh']:,.0f} kWh")
+        st.caption("The seasonal-average method had lower errors than XGBoost in the historical state-level test. The home estimate applies the survey factor to the state account average.")
         fig = go.Figure(go.Bar(x=["State account average", "Your home profile"],
             y=[result["account_kwh"], result["estimate_kwh"]], marker_color=["#7DB7FF", "#67E8C4"],
             text=[f"{result['account_kwh']:,.0f}", f"{result['estimate_kwh']:,.0f}"],textposition="outside",
@@ -106,8 +106,8 @@ def _render_home(store, state, month, home_type, area):
                 st.write("The state group was too small, so this estimate uses a broader geographic comparison with the same house type and size band.")
             st.write(f"State electricity estimate: **{result['state_sales_mwh']:,.0f} MWh**. Residential account count: **{result['customer_count_assumption']:,}**, held constant from **{month_label(result['latest_observation_month'])}**.")
             st.code(f"{result['state_sales_mwh']:,.0f} MWh × 1,000 ÷ {result['customer_count_assumption']:,} accounts × {result['factor']:.4f}\n≈ {result['estimate_kwh']:,.0f} kWh for the selected month",language=None)
-            st.caption("Type and size are matched jointly. Annual 2020 survey differences are assumed to apply to the selected month. Occupancy, equipment and weather for your own home are not specified. No household prediction range has been calibrated.")
-        export={**result,"household_accuracy_validated":False,"method":"State XGBoost forecast / assumed customer count × RECS profile ratio"}
+            st.caption("Type and size are matched jointly. Annual 2020 survey differences are assumed to apply to the selected month. Occupancy, equipment and weather for your own home are not specified. Monthly household intervals remain unvalidated; annual evidence is documented separately.")
+        export={**result,"household_accuracy_validated":False,"method":"State seasonal forecast / assumed customer count × RECS profile ratio"}
         st.download_button("Download this estimate",pd.DataFrame([export]).to_csv(index=False),
             file_name=f"homepulse-{state}-{month}.csv",mime="text/csv")
     section_label("THE BIGGER PICTURE", f"Electricity outlook for {STATES[state]['name']}")
@@ -166,7 +166,7 @@ def _render_results(store, meta, state):
 def _render_method(meta):
     section_label("FROM DATA TO ESTIMATE", "A transparent path to your estimate")
     st.markdown('''<div class="hp-flow">
-    <div class="hp-flow-card"><b>01 / FORECAST</b><h4>Start with the state</h4><p>XGBoost uses calendar patterns and past electricity sales to estimate monthly residential sales in MWh.</p></div>
+    <div class="hp-flow-card"><b>01 / FORECAST</b><h4>Start with the state</h4><p>The seasonal mean uses the same month in the prior three years to estimate residential sales in MWh. XGBoost remains an evaluated comparator.</p></div>
     <div class="hp-flow-card"><b>02 / CONVERT</b><h4>Find the average</h4><p>Convert MWh to kWh and divide by the last available residential account count, held constant.</p></div>
     <div class="hp-flow-card"><b>03 / PERSONALIZE</b><h4>Apply the home profile</h4><p>A survey-weighted RECS ratio adjusts for house type and size. This step is a calculation, not a second ML model.</p></div>
     </div>''', unsafe_allow_html=True)
@@ -180,4 +180,4 @@ def _render_method(meta):
         st.write("These estimates do not model a particular home's solar system, equipment, occupancy or efficiency improvements.")
     st.link_button("EIA monthly state electricity data",meta["eia_url"])
     st.link_button("RECS household survey data",meta["recs_url"])
-    st.caption("Architecture: EIA data → pandas preparation → offline XGBoost training and evaluation → saved forecasts in SQLite. RECS profiles join at the household adjustment; Streamlit and Plotly display the results.")
+    st.caption("Architecture: EIA data → pandas preparation → offline seasonal/XGBoost evaluation → chosen seasonal forecasts in SQLite. RECS profiles join at the household adjustment; Streamlit and Plotly display the results.")

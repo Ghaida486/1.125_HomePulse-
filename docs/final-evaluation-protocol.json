@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-29",
+  "status": "Follow-up analysis of previously inspected historical data; not a fresh independent test",
+  "state_method": "same_month_three_year_mean",
+  "decision_basis": "Lower overall MAE on the already inspected 2024-01 to 2026-08 state test. One method for all states, not per-state selection on test outcomes.",
+  "household_target": "Annual RECS 2020 KWH, same development/calibration/evaluation IDs and support policy as November 15",
+  "baseline": "Development-only regional median annual household KWH",
+  "primary_measure": "Unweighted MAE in annual kWh, supported evaluation homes only",
+  "secondary_measures": ["RMSE", "R2", "survey-weighted MAE", "errors by home type", "errors by region", "errors by fallback geography", "unsupported count"],
+  "usefulness_criterion": "Retain the original 15% improvement in annual MAE over the regional median as a reference. Do not redefine success after seeing scores.",
+  "uncertainty": "80% nominal annual residual range from the separate calibration sample. Report evaluation coverage, including subgroups. Do not display as a monthly household interval.",
+  "monthly_evidence": "No matched monthly household labels in the current public RECS input. Monthly household accuracy remains unestablished.",
+  "no_tuning": true
+}

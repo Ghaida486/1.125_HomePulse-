@@ -7,8 +7,8 @@ const profile = copy => copy.profiles[profileKey];
 const cases = [
   ['duplicate forecasts', copy => copy.forecasts.push({...copy.forecasts[0]})],
   ['missing forecasts', copy => copy.forecasts.pop()],
-  ['non-finite forecast', copy => copy.forecasts[0].xgboost_mwh = NaN],
-  ['negative forecast', copy => copy.forecasts[0].xgboost_mwh = -1],
+  ['non-finite forecast', copy => copy.forecasts[0].forecast_mwh = NaN],
+  ['negative forecast', copy => copy.forecasts[0].forecast_mwh = -1],
   ['zero accounts', copy => copy.forecasts[0].customer_count_assumption = 0],
   ['string accounts', copy => copy.forecasts[0].customer_count_assumption = '1000'],
   ['fractional accounts', copy => copy.forecasts[0].customer_count_assumption = 1000.5],

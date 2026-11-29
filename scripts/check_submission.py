@@ -137,7 +137,9 @@ def main():
     require(len(forecasts) == len(data["forecasts"]) == 153, "Missing production forecasts")
     for row in data["forecasts"]:
         reference = forecasts[(row["state"], row["month"])]
-        for key in ("xgboost_mwh", "seasonal_mean_mwh", "customer_count_assumption"):
+        require(row["forecast_method"] == "same_month_three_year_mean", "Wrong forecast method")
+        require(close(row["forecast_mwh"], reference["seasonal_mean_mwh"]), "Selected forecast mismatch")
+        for key in ("seasonal_mean_mwh", "customer_count_assumption"):
             require(close(row[key], reference[key]), f"Forecast export mismatch: {key}")
         for key in ("latest_observation_month", "training_target_end"):
             require(row[key] == reference[key], f"Forecast date mismatch: {key}")

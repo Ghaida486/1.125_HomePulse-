@@ -51,7 +51,8 @@ export function validateSupport(profile) {
 }
 
 function validateForecast(row) {
-  for (const key of ['xgboost_mwh', 'seasonal_mean_mwh', 'customer_count_assumption']) requirePositive(row[key], key);
+  if (row.forecast_method !== 'same_month_three_year_mean') throw new Error('Unsupported forecast method.');
+  for (const key of ['forecast_mwh', 'customer_count_assumption']) requirePositive(row[key], key);
   if (!Number.isInteger(row.customer_count_assumption)) throw new Error('Account counts must be whole numbers.');
   const validMonth = value => typeof value === 'string' && /^\d{4}-(0[1-9]|1[0-2])$/.test(value);
   const monthIndex = value => Number(value.slice(0, 4)) * 12 + Number(value.slice(5));
@@ -63,7 +64,8 @@ function validateForecast(row) {
 }
 
 export function validateSnapshot(data) {
-  if (data.schema_version !== 2 || !data.states || !data.home_types || !data.profiles || !Array.isArray(data.forecasts)) throw new Error('Unsupported data snapshot.');
+  if (data.schema_version !== 3 || !data.states || !data.home_types || !data.profiles || !Array.isArray(data.forecasts)) throw new Error('Unsupported data snapshot.');
+  if (data.metadata?.forecast_method !== 'same_month_three_year_mean') throw new Error('Snapshot method is inconsistent.');
   const months = data.metadata?.estimate_months;
   if (!Array.isArray(months) || !months.length || new Set(months).size !== months.length) throw new Error('Invalid available months.');
   const keys = new Set();
@@ -101,15 +103,15 @@ export function estimate(data, state, month, kind, area) {
   if (rows.length !== 1) throw new Error('Choose a supported estimate month with one forecast.');
   const row = rows[0];
   validateForecast(row);
-  const account = row.xgboost_mwh * 1000 / row.customer_count_assumption;
+  const account = row.forecast_mwh * 1000 / row.customer_count_assumption;
   const result = account * profile.factor;
   requirePositive(result, 'Calculated estimate');
   return {...profile, state, month, kind, area_sqft: area, account_kwh: account, estimate_kwh: result,
-    seasonal_estimate_kwh: row.seasonal_mean_mwh * 1000 / row.customer_count_assumption * profile.factor,
-    latest_observation_month: row.latest_observation_month, state_sales_mwh: row.xgboost_mwh,
+    forecast_method: row.forecast_method, seasonal_estimate_kwh: row.forecast_mwh * 1000 / row.customer_count_assumption * profile.factor,
+    latest_observation_month: row.latest_observation_month, state_sales_mwh: row.forecast_mwh,
     customer_count_assumption: row.customer_count_assumption,
     calculation: {
-      forecast_mwh: row.xgboost_mwh, kwh_per_mwh: 1000, residential_accounts: row.customer_count_assumption,
+      forecast_mwh: row.forecast_mwh, kwh_per_mwh: 1000, residential_accounts: row.customer_count_assumption,
       state_account_kwh: account, profile_factor: profile.factor, monthly_scenario_kwh: result,
       formula: 'forecast_mwh * 1000 / residential_accounts * profile_factor',
       profile_factor_formula: 'profile_mean_annual_kwh / reference_mean_annual_kwh',

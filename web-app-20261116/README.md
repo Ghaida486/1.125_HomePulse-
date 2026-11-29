@@ -9,11 +9,17 @@ Requires Python 3 to preview and Node.js 18+ for verification. No JavaScript dep
 ```sh
 python3 -m http.server 8767 --directory dist
 node scripts/verify.mjs
+node scripts/verify-contracts.mjs
+node scripts/verify-final.mjs
 ```
 
 Open `http://127.0.0.1:8767/`. Deployable static files are in `dist/`. Hosting-specific identity files are excluded from this repository; this package can be served by a static web host.
 
 ## What works
+
+- Compare two independent homes for one shared month, with linked charts and a downloadable comparison report.
+- Household annual errors by type, explicitly separate from the monthly scenario.
+- Validated active/fallback snapshot loading and a visible source/snapshot date.
 
 - Clickable U.S. state map and equivalent accessible dropdown, including Alaska, Hawaii and D.C.
 - Four inputs: state/district, saved estimate month, home type, own unit floor area.
@@ -25,7 +31,7 @@ Open `http://127.0.0.1:8767/`. Deployable static files are in `dist/`. Hosting-s
 
 ## Data and calculation
 
-Snapshot generated 2026-11-16 from the current project's `data/homepulse_monthly.sqlite`. EIA observations end August 2026. Available saved forecasts are September–November 2026. This is a frozen research snapshot; there is no automatic data refresh.
+Snapshot generated 2026-11-29 from the current project's `data/homepulse_monthly.sqlite`. EIA observations end August 2026. Available saved forecasts are September–November 2026. This is a frozen research snapshot; there is no automatic data refresh. A manual validated workbook refresh and bundled fallback are now implemented; see `../docs/data-refresh.md`.
 
 Formula: state forecast MWh × 1,000 ÷ assumed residential accounts × RECS profile factor. The factor is a survey-weighted home-type/size-band mean divided by the geographic reference mean. State support falls back to region and then nation, requiring at least 50 survey records and an effective sample of 30. Unsupported profiles return no result.
 
@@ -37,7 +43,7 @@ The export contains 153 state/month forecasts, 1,530 aggregate profile groups (1
 
 Historical state test (Jan 2024–Aug 2026): XGBoost pooled R² 0.990236 and WAPE 6.0859%; seasonal baseline R² 0.992416 and WAPE 5.3558%. The baseline is stronger overall. These aggregate scores **do not validate individual household accuracy**. Household output is an unvalidated planning scenario. Annual 2020 profile differences are assumed to apply to each forecast month; electricity accounts and RECS households are not identical populations. No household prediction interval is available. Revised EIA historical records were used rather than reconstructed publication vintages.
 
-Bedrooms, building age and heating type remain offline experiments and are not published inputs. This web work does not change model scores, training data or the Streamlit production implementation.
+Bedrooms, building age and heating type remain offline experiments and are not published inputs. The seasonal method is now the default in both the public estimate and local Streamlit calculation. XGBoost historical scores are unchanged. Annual follow-up evidence is bundled separately.
 
 ## Updating the snapshot
 
@@ -46,6 +52,8 @@ Run using the original project's Python environment, which contains pandas and P
 ```sh
 /path/to/HomePulse/.venv/bin/python scripts/export_snapshot.py --project /path/to/HomePulse
 node scripts/verify.mjs
+node scripts/verify-contracts.mjs
+node scripts/verify-final.mjs
 ```
 
 Review the app's fixed date labels and UI after any data refresh. Do not relabel state-level accuracy as household accuracy.
@@ -55,6 +63,8 @@ Review the app's fixed date labels and UI after any data refresh. Do not relabel
 - `dist/index.html` / `styles.css`: interface and responsive theme.
 - `dist/app.js`: form, map, outlook and household comparison views.
 - `dist/model.js`: pure validated estimate calculation.
+- `dist/compare.js`: independent profile comparison and report.
+- `dist/household-check.js`: snapshot fallback and annual error evidence.
 - `dist/assets/homepulse-data.json`: aggregate production snapshot with provenance hashes.
 - `scripts/export_snapshot.py`: reproducible SQLite-to-JSON export and Python parity fixtures.
 - `evidence/model-results.json`: technical model scores and 1,632 historical test records; not deployed to the app.

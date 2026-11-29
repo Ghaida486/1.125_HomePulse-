@@ -28,3 +28,7 @@ experiments/**/*.joblib
 !web-app-20261116/dist/**
 # Hosting identity and local editor state are not needed to run the project.
 web-app-20261116/.openai/
+
+# Regenerable refresh archives and household-level diagnostic extracts
+data/refresh-snapshots/
+reports/final-evaluation-20261129/*-predictions-before-labels.csv

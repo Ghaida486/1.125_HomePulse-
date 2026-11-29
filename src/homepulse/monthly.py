@@ -57,14 +57,15 @@ def estimate_home(store, state, month, home_type, area, *, matcher=None):
     if len(rows) != 1:
         raise ValueError("Choose one of the supported estimate months.")
     row = rows.iloc[0]
-    if not np.isfinite([row.xgboost_mwh, row.seasonal_mean_mwh, row.customer_count_assumption]).all() or min(row.xgboost_mwh, row.seasonal_mean_mwh, row.customer_count_assumption) <= 0:
+    if not np.isfinite([row.seasonal_mean_mwh, row.customer_count_assumption]).all() or min(row.seasonal_mean_mwh, row.customer_count_assumption) <= 0:
         raise ValueError("Forecast sales and residential customer counts must be finite and positive.")
-    account_kwh = float(row.xgboost_mwh * 1000 / row.customer_count_assumption)
+    account_kwh = float(row.seasonal_mean_mwh * 1000 / row.customer_count_assumption)
     benchmark_kwh = float(row.seasonal_mean_mwh * 1000 / row.customer_count_assumption)
     return {**adj, "state": state, "month": month, "home_type": HOME_TYPES[home_type],
             "area_sqft": float(area), "estimate_kwh": account_kwh * adj["factor"],
             "seasonal_estimate_kwh": benchmark_kwh * adj["factor"],
-            "account_kwh": account_kwh, "state_sales_mwh": float(row.xgboost_mwh),
+            "account_kwh": account_kwh, "state_sales_mwh": float(row.seasonal_mean_mwh),
+            "forecast_method": "same_month_three_year_mean",
             "customer_count_assumption": int(row.customer_count_assumption),
             "latest_observation_month": row.latest_observation_month,
             "training_target_end": row.training_target_end}
@@ -156,8 +157,8 @@ def outlook_chart(observations, forecasts, state):
     f = forecasts.loc[forecasts.state == state].sort_values("month")
     fig = go.Figure()
     fig.add_trace(go.Scatter(x=h.date, y=h.sales_mwh, name="EIA actual", mode="lines",line=dict(color="#143247",width=2.5)))
-    fig.add_trace(go.Scatter(x=f.month, y=f.xgboost_mwh, name="XGBoost estimate", mode="lines+markers",line=dict(color="#12857A",width=2.5,dash="dash")))
-    fig.add_trace(go.Scatter(x=f.month, y=f.seasonal_mean_mwh, name="Seasonal benchmark", mode="lines+markers",line=dict(color="#8B96A4",dash="dot")))
+    fig.add_trace(go.Scatter(x=f.month, y=f.xgboost_mwh, name="XGBoost comparator", mode="lines+markers",line=dict(color="#12857A",width=2.5,dash="dash")))
+    fig.add_trace(go.Scatter(x=f.month, y=f.seasonal_mean_mwh, name="Seasonal forecast (selected)", mode="lines+markers",line=dict(color="#8B96A4",dash="dot")))
     fig.update_layout(template="plotly_white", height=350, yaxis_title="State residential sales (MWh)",
         xaxis_title="Month", margin=dict(l=20,r=20,t=20,b=70),hovermode="x unified",
         legend=dict(orientation="h",y=-.24))

@@ -17,3 +17,8 @@
 .matching-table th{color:#bfd0de;background:#122333;font-weight:600}
 .matching-table tr:last-child td{border-bottom:0}
 .matching-table .selected-match td{background:#18392f;color:#90f0cd}
+
+/* Final comparison and annual evidence: comfortable type and independent profiles. */
+body{font-size:16px}label,select,input,.field-help,.estimate-note,.support>p,.context-line,details,.method-bottom p,.method-bottom li,.architecture p{font-size:14px}select{padding-right:32px}
+.household-check{margin-top:18px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;line-height:1.65;color:#bacbd8}.household-check strong{color:#e3eef5}.household-check p{margin:9px 0}.compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}.comparison-home label{display:block;margin:16px 0 8px}.comparison-home input{width:100%}.compare-month{display:block;max-width:300px}.compare-value{font-size:34px;font-weight:700;color:var(--mint);margin:25px 0 12px}.comparison-home>p:not(.compare-value):not(.eyebrow){font-size:14px;line-height:1.65}.comparison-difference{font-size:22px;color:#dcf5e9}.compare-summary>p{line-height:1.7}.compare-summary .primary{max-width:320px}#two-homes-chart{height:300px}.primary:disabled{opacity:.5;cursor:not-allowed}#snapshot-status{margin:0 0 20px;color:#a8bdcc}#fallback-status{color:#ffe1ab}.nav{font-size:14px}.comparison-home .household-check{border-top:0;margin-top:0}
+@media(max-width:700px){.compare-grid{grid-template-columns:1fr;gap:16px}.compare-value{font-size:30px}.nav{padding:9px 8px;font-size:13px}.comparison-difference{font-size:19px}}

@@ -64,6 +64,11 @@ experiments/state-forecast-20261113/saved-files-sha256.json
 experiments/state-forecast-20261113/verify_and_report.py
 legacy_app.py
 pyproject.toml
+reports/abel-household-review-20261129/annual-error-distribution.csv
+reports/abel-household-review-20261129/audit.json
+reports/abel-household-review-20261129/household-error-evidence.png
+reports/abel-household-review-20261129/report.md
+reports/abel-household-review-20261129/support-accounting.csv
 reports/apartment-inputs-20261116/apartment-input-comparison.png
 reports/apartment-inputs-20261116/apartment-input-report.md
 reports/apartment-inputs-20261116/data-audit.json
@@ -109,6 +114,7 @@ reports/monthly/test-comparison.csv
 reports/monthly/test-predictions.csv
 reports/monthly/test-state-metrics.csv
 requirements-lock.txt
+scripts/audit_annual_households.py
 scripts/build_monthly.py
 scripts/check_monthly_households.py
 scripts/check_submission.py
@@ -142,6 +148,7 @@ src/homepulse/prediction.py
 src/homepulse/refresh.py
 src/homepulse/states.json
 src/homepulse/training.py
+tests/test_annual_audit.py
 tests/test_app.py
 tests/test_eia_api.py
 tests/test_geography.py

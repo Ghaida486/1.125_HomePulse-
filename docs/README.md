@@ -38,6 +38,7 @@ implement the guide's full replicate-weight uncertainty procedure.
 
 ## Evaluation evidence
 
+- [Abel-first annual household review](../reports/abel-household-review-20261129/report.md): independent reconstruction, apartment error distribution, named baselines and all home types.
 - [State forecast report](../reports/monthly/accuracy-check-20261114/accuracy-review.md)
 - [Overall XGBoost graph](../reports/monthly/overall-xgboost-predicted-vs-actual.png)
 - [Household historical report](../reports/household-validation-20261115/household-validation-report.md)

@@ -1,0 +1,28 @@
+{
+  "status": "passed",
+  "historical_followup_not_new_external_test": true,
+  "all_factors_baselines_and_predictions_reconstructed": true,
+  "same_frozen_splits": true,
+  "fitted_on_development_only": true,
+  "heldout_target_not_passed_to_prediction": true,
+  "no_error_based_exclusions": true,
+  "raw_homes": 18496,
+  "known_solar_excluded": 645,
+  "split_counts": {
+    "development": 10710,
+    "evaluation": 3571,
+    "calibration": 3570
+  },
+  "supported_evaluation": 3515,
+  "unsupported_evaluation": 56,
+  "supported_calibration": 3524,
+  "annual_half_width_kwh": 6434.664313614527,
+  "annual_coverage": 0.8,
+  "monthly_accuracy_established": false,
+  "source_sha256": {
+    "recs": "8d5f6d3120d2cbc2535151c7d455e7a536ca9768f773e15edd45932ec38b3592",
+    "split_ids": "206da4c53db04a4c2f10d156dc36580c490594746617f4a33ef8935e85e2d0da",
+    "monthly_observations": "c7963ad7c9bd2020cc7472f100a9c5330a4dff97a62be95407137a14b9c4044e"
+  },
+  "quantiles": "Linear empirical quantiles of absolute evaluation errors; not prediction intervals"
+}

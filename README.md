@@ -6,6 +6,13 @@ Updated November 29, 2026
 
 [Open the working app](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/) · [Installation and reproduction](docs/setup.md) · [Detailed architecture](docs/architecture.md) · [Supporting documents](docs/README.md)
 
+**Household evaluation first:** [Abel's annual household review](reports/abel-household-review-20261129/report.md)
+reconstructs predictions from source data and frozen household groups. For apartments
+in buildings with 2–4 apartments, annual MAE is **3,009 kWh** versus **3,951** for a
+regional-median baseline; for buildings with 5+ apartments, it is **2,513** versus
+**4,216**. The report shows the larger misses, all home types and unsupported cases.
+These are historical annual results, not validated monthly error ranges.
+
 **New public API:** [Try a request](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/developers) · [API documentation](docs/public-api.md). Other apps can request the same estimate, with provenance and survey support; no HomePulse key is required.
 
 The current app adds **Compare two homes**, a checked data-refresh/fallback workflow,
@@ -300,6 +307,11 @@ improvement. R² is **0.279**. The original 15% improvement criterion was not me
 on previously explored 2020 observations, not fresh external validation.
 
 ![Annual household error by home type](reports/final-evaluation-20261129/household-errors.png)
+
+The [independent annual reconstruction](reports/abel-household-review-20261129/report.md)
+also reports median and 90th-percentile absolute errors, signed bias, home-type ×
+region results, and a second baseline without the household adjustment. All saved
+supported estimates and subgroup MAEs reproduce; no outcomes were trimmed to improve scores.
 
 ![State forecast errors for both methods](reports/final-evaluation-20261129/state-errors.png)
 

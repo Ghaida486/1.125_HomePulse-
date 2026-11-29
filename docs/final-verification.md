@@ -76,3 +76,25 @@ See `tests/test_refresh.py`, `web-app-20261116/scripts/verify-final.mjs` and the
 
 [Public API playground](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/developers)
 · [Contract and usage](public-api.md).
+
+## Abel-first household evaluation audit — November 29, 2026
+
+- Reconstructed annual seasonal estimates directly from the original monthly
+  workbook, raw RECS records and frozen split IDs. Independently rebuilt weighted
+  type/size factors and regional medians using 10,710 development households only.
+- All supported calibration/evaluation predictions, support decisions, factors,
+  peer counts, saved type/region/fallback MAEs, weighted MAEs and annual calibration
+  range/coverage reproduce. All 3,571 evaluation records remain accounted for:
+  3,515 supported, 56 unsupported. No error-based exclusions or tuning.
+- Added aggregate median and 90th-percentile absolute errors, signed bias, the
+  unadjusted state/account comparator and type × region breakdowns. Household-level
+  reference records are not added to the public evidence directory.
+- Four new challenge tests passed. Together with matching and the existing
+  future-input check, the focused suite passed **18 tests**. Checks cover rejection
+  of a target input, production matching parity, held-out label changes, future
+  state-record changes, unsupported cases and retention of large errors.
+- This is a follow-up audit of already explored historical observations. It adds
+  verification and clearer error evidence, not a new accuracy improvement or a
+  monthly household validation result.
+
+See the [report and reproduction instructions](../reports/abel-household-review-20261129/report.md).

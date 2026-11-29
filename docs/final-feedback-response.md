@@ -3,6 +3,14 @@
 November 29, 2026. These changes follow the midpoint feedback. They do not claim all
 remaining validation questions have been solved.
 
+**Abel-first review:** the [annual reconstruction and apartment error report](../reports/abel-household-review-20261129/report.md)
+independently rebuilds the calculation from the raw household records, monthly
+workbook and frozen IDs. It verifies development-only factors and all saved supported
+estimates, adds the unadjusted state/account baseline, and shows the spread of
+apartment errors. Annual average error is 3,009 kWh for the 2–4-apartment building
+category and 2,513 kWh for the 5+-apartment category. This addresses his request for
+annual household evidence; it does not close the monthly validation question.
+
 | Feedback | Action and evidence | Status |
 |---|---|---|
 | Abel: household evaluation first | Reused frozen development/calibration/evaluation IDs; calculated estimates before joining actual annual KWH; compared with development-only regional median. See the [report](../reports/final-evaluation-20261129/report.md). | Implemented; annual follow-up, not fresh external validation |

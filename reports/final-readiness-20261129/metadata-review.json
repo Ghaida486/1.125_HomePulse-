@@ -1,0 +1,20 @@
+{
+  "scope": "Metadata correction only; no new source, profile, forecast or accuracy result",
+  "reviewed_at": "2026-11-30T01:42:52.973061+00:00",
+  "previous_active_sha256": "1e1ca7486647904803d386e798646f5ccb5c38b1add73aecea2c61e75086a899",
+  "active_sha256": "51826c8ffa1c6e2f9c3f5db17649f97aea7b13298161d1d0509f3885fed8a954",
+  "fallback_sha256": "f347c6a1375a870697aa32ed354a80a99a753adba6a17114a0eb27ea5451b422",
+  "normalized_source_sha256": "9fdff51ed664d3a3dde4902d1d088ea8578f11c6f2ca47506db5b2183e2ab26a",
+  "workbook_sha256": "ac60d38ab6d0ab28093b123e11a696f3f62ecb8d68d3adcba000f797ef6a3ed6",
+  "historical_study_eia_source_sha256": "c7963ad7c9bd2020cc7472f100a9c5330a4dff97a62be95407137a14b9c4044e",
+  "forecast_values_unchanged": true,
+  "profiles_unchanged": true,
+  "history_unchanged": true,
+  "publication": {
+    "version": 9,
+    "source_commit": "ab49d4dadb0052d100fee927d0e2e9aa7eaa8fa5",
+    "url": "https://homepulse-energy-planner.aljuhanighaida.chatgpt.site",
+    "status": "succeeded",
+    "published_at": "2026-11-30T01:47:14.706817+00:00"
+  }
+}

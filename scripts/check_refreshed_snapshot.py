@@ -1,5 +1,6 @@
 """Reconstruct every seasonal forecast from source and create Python/browser parity cases."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 
@@ -11,6 +12,14 @@ from homepulse.refresh import validate_observations
 
 def references(snapshot, source):
     observations = validate_observations(source, snapshot["states"], snapshot["metadata"]["latest_eia_observation"])
+    # Verify active source provenance independently of the refresh writer.
+    canonical = observations[['state', 'date', 'sales_mwh', 'customers']].copy()
+    canonical['sales_mwh'] = canonical.sales_mwh.astype(float)
+    canonical['customers'] = canonical.customers.astype('int64')
+    content = canonical.sort_values(['state', 'date']).to_csv(
+        index=False, date_format='%Y-%m-%d', lineterminator='\n').encode()
+    if hashlib.sha256(content).hexdigest() != snapshot['metadata']['normalized_source_sha256']:
+        raise ValueError('Active state-source hash does not match the released source.')
     lookup = observations.set_index(["state", "date"])
     fixtures = []
     for row in snapshot["forecasts"]:

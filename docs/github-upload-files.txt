@@ -21,6 +21,7 @@ docs/feedback-response-20261114.md
 docs/final-demo.md
 docs/final-evaluation-protocol.json
 docs/final-feedback-response.md
+docs/final-readiness.md
 docs/final-verification.md
 docs/github-upload-files.txt
 docs/household-validation-plan-20261114.md
@@ -91,6 +92,8 @@ reports/final-evaluation-20261129/report.md
 reports/final-evaluation-20261129/seasonal-2020-state-months.csv
 reports/final-evaluation-20261129/state-errors.csv
 reports/final-evaluation-20261129/state-errors.png
+reports/final-readiness-20261129/metadata-review.json
+reports/final-readiness-20261129/verification.json
 reports/household-validation-20261115/README.md
 reports/household-validation-20261115/calibration-before-evaluation.json
 reports/household-validation-20261115/household-validation-report.md

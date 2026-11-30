@@ -1,4 +1,5 @@
 import json
+import hashlib
 from pathlib import Path
 import numpy as np
 import pandas as pd
@@ -58,3 +59,11 @@ def test_successful_refresh_archives_and_atomically_promotes(tmp_path,obs):
     archive=tmp_path/'snapshots'/receipt['snapshot']
     assert active.read_bytes()==(archive/'homepulse-data.json').read_bytes()
     assert (archive/'observations.sqlite').is_file()
+    # Active provenance must describe this release, not the historical workbook
+    # inherited from the template. The receipt and archived bytes must agree.
+    current=json.loads(active.read_bytes())
+    digest=hashlib.sha256((archive/'source-normalized.csv').read_bytes()).hexdigest()
+    assert current['metadata']['normalized_source_sha256']==digest==receipt['normalized_source_sha256']
+    assert 'eia_source_sha256' not in current['metadata']
+    assert current['metadata']['historical_study_eia_source_sha256']
+    assert all('production models refit' not in x for x in current['metadata']['limits'])

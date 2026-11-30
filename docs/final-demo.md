@@ -35,6 +35,27 @@ a shorter live demo. Do not rush through the supporting evidence just to add fea
 prospective-user feedback. Monthly uncertainty must be tested with monthly data;
 annual errors cannot be divided by twelve to create a monthly accuracy range.
 
+## Complete final video — about 3 minutes 30 seconds
+
+This is a recording guide, not a claim that the video has already been recorded.
+Speak naturally and keep the app open before recording. Use the actual files and
+results linked below; avoid displaying a pooled R² as household accuracy.
+
+| Time | Screen | Suggested narration |
+|---|---|---|
+| 0:00–0:10 | HomePulse title and your name | “Hi, I’m Ghaida Aljuhani. HomePulse helps U.S. renters and home seekers compare electricity-planning scenarios before they have a home’s bill history.” |
+| 0:10–0:30 | App with the two apartment profiles | “My example is a renter comparing two Massachusetts apartments. HomePulse combines monthly state electricity data with annual household survey patterns, then shows the calculation and the evidence behind each estimate. It is a planning tool, not a guaranteed future bill.” |
+| 0:30–0:55 | [Architecture](architecture.md) | “Python and pandas prepare the data. SQLite stores checked snapshots. I compared XGBoost with a seasonal baseline and selected the baseline for users. HTML, CSS and JavaScript run the public interface, Plotly draws the map and charts, and the public API uses the same calculation.” |
+| 0:55–1:35 | `src/homepulse/refresh.py`: `seasonal_rows`, then `refresh`; `peer_matching.py`: matching decision | “These are three engineering decisions. First, each state forecast uses the same month from the previous three years, with account information cut off three months before the target. Tests change later records and verify that earlier inputs stay unchanged. Second, matching expands from state to region to the nation only when survey support is insufficient. Third, a source update is validated before replacing the saved snapshot; a rejected update preserves working data.” |
+| 1:35–2:40 | Live app: compare, support trail, annual evidence, calculation, download | “For December, I compare a one-thousand-square-foot apartment with an eighteen-hundred-square-foot apartment. The scenarios are about four hundred twenty-nine and five hundred nineteen kilowatt-hours. The difference is approximately ninety-one, calculated before rounding. The smaller apartment uses one hundred forty-nine Northeast survey homes; the larger expands to ninety-one nationally. Different comparison groups mean this is not guaranteed savings from size alone. Here I can inspect the annual error evidence, trace the calculation and download the assumptions with both results.” |
+| 2:40–3:05 | [State errors](../reports/john-final-review-20261129/report.md), then [annual error table](../reports/abel-household-review-20261129/report.md) | “The seasonal method had lower historical state error, though its advantage in the new September check was small. For the five-plus-apartment category, annual average error was about two thousand five hundred thirteen kilowatt-hours, versus four thousand two hundred sixteen for the simple baseline. Overall household improvement was ten point six percent, below my original fifteen-percent goal.” |
+| 3:05–3:30 | Return to app; brief limits/conclusion | “The comparison and public API work, and the workbook refresh keeps a checked fallback. Monthly household accuracy and monthly uncertainty remain unvalidated: annual errors cannot establish them. Real prospective-user testing is also pending. The result is a transparent planning prototype that exposes its assumptions and support, with a clear path to further validation.” |
+
+If real user testing is completed before recording, replace “testing is pending”
+with a brief factual finding and the actual sample count; link the recorded results.
+Do not substitute hypothetical feedback. If demonstrating the EIA data connection,
+show the verified workbook route; authenticated API retrieval is not yet verified.
+
 ## Ready-to-send invitation for real user testing
 
 “I'm testing a student electricity-planning app for people considering a home or

@@ -142,3 +142,32 @@ See [John's report](../reports/john-final-review-20261129/report.md), the
   was 428.8151970507402 kWh from the active November 29 snapshot.
 - Final submission check: **247 selected files**, 63 Python sources, 41 JSON
   files, 236 local documentation links and all 153 refreshed forecast rows passed.
+
+
+## Final-readiness audit — November 29 (local time)
+
+- Corrected stale forecast-month/setup descriptions and active snapshot provenance.
+  The historical EIA workbook hash is now explicitly historical; the active source
+  has a separately verified canonical CSV hash. Seasonal metadata no longer claims
+  XGBoost production refits. Forecasts, profiles, history and fallback values are unchanged.
+- Python regression suite: **93 passed, 8 skipped** in the existing environment.
+  Skips are optional legacy artifacts; no new household accuracy is inferred.
+- A temporary copy containing only the **249 selected repository files** passed
+  **70 current-pipeline tests**, with **1 optional SQLite integration skipped**.
+  This reused installed dependencies; it is not a fresh dependency-install claim.
+- That isolated copy rebuilt **10,251** source rows into a staged SQLite/JSON release.
+  Independent source reconstruction checked all **153 forecasts** and generated
+  **3,366** Python/browser reference cases. The repository's active release was untouched.
+- Browser calculations passed **3,366** parity cases; **408** unsupported groups,
+  **24** corrupt snapshots, independent comparisons and fallback behavior were checked.
+  All **22 public API tests** passed. The historical exporter refused the active web
+  directory and its hash remained unchanged.
+- Official Worker build and Sites **version 9** publication succeeded. All **11 live
+  HTTPS checks** passed. The published active snapshot matches repository bytes;
+  the December Massachusetts 1,000-sq-ft apartment estimate remains **428.815 kWh**.
+- No new participant feedback, monthly household labels or authenticated EIA request
+  was available. The two predictive/user-evidence gaps remain explicit.
+
+[Machine-readable verification](../reports/final-readiness-20261129/verification.json)
+· [Metadata/publication receipt](../reports/final-readiness-20261129/metadata-review.json)
+· [Instructor request-by-request readiness](final-readiness.md).

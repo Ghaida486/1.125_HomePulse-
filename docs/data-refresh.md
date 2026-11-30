@@ -71,7 +71,9 @@ HomePulse prediction API.
 4. Write a candidate SQLite observations/forecast database and aggregate JSON.
    Run SQLite integrity checks and the same JavaScript contract the browser uses.
 5. Archive normalized source CSV, SQLite, JSON and a dated SHA-256 manifest under `data/refresh-snapshots/`.
-   Keep the previous valid JSON as `homepulse-fallback.json`, then atomically replace
+   The candidate records a hash of canonical `state,date,sales_mwh,customers` CSV
+   bytes; the earlier workbook hash is explicitly historical. Workbook provenance
+   records the downloaded file hash separately. Keep the previous valid JSON as `homepulse-fallback.json`, then atomically replace
    the active JSON. Failed checks do not replace either published asset.
 6. Run the web checks and review the candidate locally. Publishing is a separate
    deliberate deployment step; a successful local refresh does not update the live URL.

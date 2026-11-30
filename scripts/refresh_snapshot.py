@@ -1,5 +1,6 @@
 """Refresh using EIA API v2 or a workbook; preserve saved data on failure."""
 import argparse
+import hashlib
 from datetime import datetime, timezone
 import json
 from pathlib import Path
@@ -41,6 +42,7 @@ def main():
                     source.write_bytes(response.read(40_000_000))
                 provenance['endpoint']=URL
             if not args.api:
+                provenance['workbook_sha256']=hashlib.sha256(source.read_bytes()).hexdigest()
                 rows=read_workbook(source)
             def check(path):
                 subprocess.run([args.node,str(args.web_root/'scripts/validate-payload.mjs'),str(path)],check=True,capture_output=True)

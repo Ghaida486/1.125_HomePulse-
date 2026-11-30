@@ -114,12 +114,15 @@ After installing the project and building the SQLite snapshot as described in
 
 ```bash
 pytest -q tests/test_peer_matching.py tests/test_monthly.py tests/test_monthly_map.py
-python web-app-20261116/scripts/export_snapshot.py --project .
+historical_dir=$(mktemp -d)
+python web-app-20261116/scripts/export_snapshot.py --project . --output-dir "$historical_dir"
 node web-app-20261116/scripts/verify.mjs
 node web-app-20261116/scripts/verify-contracts.mjs
 ```
 
 The 13 matching tests use small constructed datasets and need no SQLite file.
 The two browser calculation scripts use the included aggregate snapshot and need
-no Python installation. Exporting from an existing database is supported with
+no Python installation. The export writes to an isolated directory and does not
+replace the current app. For production updates use the [refresh workflow](data-refresh.md).
+Exporting from an existing database is supported with
 `--database /path/to/homepulse_monthly.sqlite`.

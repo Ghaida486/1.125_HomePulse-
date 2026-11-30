@@ -53,7 +53,7 @@ historical comparison evidence, not a new independent confirmation.
 - `scripts/configure_eia_key.py`: hidden local credential setup; no browser/GitHub key.
 - `src/homepulse/peer_matching.py`: validated records, weighted groups, minimum 50
   records and effective sample size 30, cached decision trail.
-- `web-app-20261116/scripts/export_snapshot.py`: historical database → schema-3 public
+- `web-app-20261116/scripts/export_snapshot.py`: historical database → isolated schema-3 aggregate
   JSON and reference fixtures. The exporter selects the seasonal column from the
   database; XGBoost evaluation data remain in repository evidence.
 - `public/model.js`: strict snapshot/input checks and household calculation.

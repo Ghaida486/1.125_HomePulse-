@@ -253,16 +253,16 @@ Home-profile factor
   ÷ survey-weighted annual mean for all retained homes in the same geography
 ```
 
-**Worked example from the current app:** Massachusetts, November 2026, an apartment
+**Worked example from the current app:** Massachusetts, December 2026, an apartment
 in a building with 5+ apartments, and 1,000 sq ft:
 
 | Calculation | Value (rounded) |
 |---|---:|
-| Forecast state residential sales | 1,399,596 MWh |
-| Assumed residential accounts | 2,921,850 |
-| State average: forecast × 1,000 ÷ accounts | 479.01 kWh/account for the month |
+| Forecast state residential sales | 1,768,520 MWh |
+| Assumed residential accounts | 2,914,008 |
+| State average: forecast × 1,000 ÷ accounts | 606.90 kWh/account for the month |
 | RECS home-profile factor | 0.7066 |
-| Home estimate: state average × factor | **338 kWh for the month** |
+| Home estimate: state average × factor | **429 kWh for the month** |
 
 The factor uses **149 Northeast survey homes** in the selected type and size band.
 Matching tries the state, then region, then national sample. A comparison needs at
@@ -345,10 +345,16 @@ See [verification evidence](docs/final-verification.md) for the executed checks 
 
 These checks establish implementation consistency separately from predictive accuracy.
 
-## 5. Demo — what currently works
+## 5. Demo — current guide and historical screenshots
+
+**Final demonstration:** follow the [current December walkthrough](docs/final-demo.md)
+and [readiness audit](docs/final-readiness.md). Current observations end September;
+October–December are available. The images in 5.1–5.6 below are dated midpoint
+examples, retained as historical evidence. Their months and numbers are not the
+current final-demo instructions.
 
 [Open HomePulse](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/) to try
-the same walkthrough. These screenshots were captured from the published app on
+the planner. These historical screenshots were captured from the published app on
 November 17, 2026. The example uses **Massachusetts, November 2026, a 1,000 sq ft
 apartment in a building with 5+ apartments**.
 
@@ -429,9 +435,10 @@ installation. For the website plus API, follow the Node setup in [API documentat
 ### 5.7 Compare two homes
 
 Open **Compare two homes**. Each card has its own state, home type and unit floor area;
-the month is shared. With the saved November snapshot, Massachusetts apartments in
-5+ unit buildings at 1,000 and 1,800 sq ft give roughly **338 and 410 kWh/month**.
-The 72 kWh difference compares planning scenarios, not guaranteed savings. Each card
+the month is shared. For **December 2026** in the current snapshot, Massachusetts apartments in
+5+ unit buildings at 1,000 and 1,800 sq ft give roughly **429 and 519 kWh/month**.
+The approximately 91 kWh difference (calculated before rounding) compares planning
+scenarios, not guaranteed savings. The screenshot below predates this refresh. Each card
 shows its support geography; the larger profile expands to national survey support.
 Open annual accuracy evidence and download both profiles with their assumptions.
 

@@ -1,0 +1,48 @@
+{
+  "scope": "Final-readiness implementation audit; no new household validation or user-study results",
+  "python_existing_environment": {
+    "passed": 93,
+    "skipped": 8,
+    "skips": "Optional legacy saved-model artifacts"
+  },
+  "selected_repository_copy": {
+    "files_copied": 249,
+    "python_passed": 70,
+    "python_skipped": 1,
+    "skip": "Optional legacy SQLite production-data integration",
+    "environment": "Existing dependency environment with the published files in an isolated temporary directory; not a fresh pip installation",
+    "refresh_source_rows": 10251,
+    "reconstructed_forecasts": 153,
+    "python_browser_reference_cases": 3366
+  },
+  "javascript": {
+    "parity_cases": 3366,
+    "unsupported_groups": 408,
+    "corrupt_snapshots_rejected": 24,
+    "comparison_and_fallback": "passed",
+    "api_unit_tests_passed": 22
+  },
+  "historical_export_guard": {
+    "occupied_destination_rejected": true,
+    "current_snapshot_unchanged": true
+  },
+  "publication": {
+    "version": 9,
+    "source_commit": "ab49d4dadb0052d100fee927d0e2e9aa7eaa8fa5",
+    "url": "https://homepulse-energy-planner.aljuhanighaida.chatgpt.site",
+    "status": "succeeded",
+    "published_at": "2026-11-30T01:47:14.706817+00:00"
+  },
+  "public_http_checks": {
+    "passed": 11,
+    "december_ma_5plus_1000sqft_kwh": 428.8151970507402,
+    "published_snapshot_matches_repository": true,
+    "snapshot_sha256": "51826c8ffa1c6e2f9c3f5db17649f97aea7b13298161d1d0509f3885fed8a954"
+  },
+  "pending_evidence": [
+    "Observed monthly household error and validated monthly uncertainty",
+    "Actual prospective-user testing",
+    "Authenticated EIA API retrieval; workbook refresh is verified"
+  ],
+  "forecast_or_profile_values_changed": false
+}

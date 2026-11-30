@@ -30,6 +30,9 @@ Software and transparency requests are implemented. Observed monthly household
 validation and actual prospective-user findings remain pending; neither is replaced
 by the state test or automated software checks.
 
+See the [final-readiness audit](final-readiness.md) for the corrected setup, remaining
+evidence gates and safe final-demo claims.
+
 ## Final demonstration focus
 
 Show a renter comparing two Massachusetts apartments. Trace one estimate from state

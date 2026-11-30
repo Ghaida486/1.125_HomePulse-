@@ -1,4 +1,7 @@
-"""Export aggregate HomePulse data for the web UI. Never publish household records."""
+"""Export a historical SQLite study into a NEW isolated directory.
+
+Use scripts/refresh_snapshot.py for the production refresh. Never publish household records.
+"""
 import argparse
 from datetime import date
 import hashlib
@@ -9,13 +12,16 @@ from pathlib import Path
 parser = argparse.ArgumentParser()
 parser.add_argument('--project', type=Path, required=True)
 parser.add_argument('--database', type=Path, help='Existing SQLite snapshot; defaults to PROJECT/data/homepulse_monthly.sqlite')
+parser.add_argument('--output-dir', type=Path, required=True, help='New, empty historical export directory; never the active web checkout')
 args = parser.parse_args()
+root = args.output_dir.resolve()
+if root == Path(__file__).resolve().parents[1] or (root.exists() and any(root.iterdir())):
+    raise SystemExit('Refusing to replace existing files. Choose a new empty --output-dir for this historical export.')
 sys.path.insert(0, str(args.project / 'src'))
 from homepulse.monthly import load_store, profile_adjustment, estimate_home, STATES, SIZE_LABELS, HOME_TYPES
 from homepulse.peer_matching import SurveyProfileMatcher, ProfileSupportError
 from plotly.offline import get_plotlyjs
 
-root = Path(__file__).resolve().parents[1]
 database = args.database or args.project / 'data/homepulse_monthly.sqlite'
 store = load_store(database)
 matcher = SurveyProfileMatcher(store['profiles'])
@@ -53,7 +59,8 @@ evidence = {
     'selected_model': store['metadata']['selected_model'],
     'source_db_sha256': payload['source_db_sha256'],
 }
-(root/'evidence').mkdir(exist_ok=True)
+for directory in ('evidence', 'public/assets', 'scripts'):
+    (root/directory).mkdir(parents=True, exist_ok=True)
 (root/'evidence/model-results.json').write_text(json.dumps(evidence, allow_nan=False, separators=(',',':')))
 (root/'public/assets/homepulse-data.json').write_text(json.dumps(payload, allow_nan=False, separators=(',',':')))
 (root/'public/assets/plotly.min.js').write_text(get_plotlyjs())

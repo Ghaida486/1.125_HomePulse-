@@ -50,8 +50,8 @@ The selected seasonal baseline averages same-month state sales from the previous
 three years. RECS factors use weighted annual home-type/size groups with state →
 region → national fallback, minimum 50 records and effective count 30.
 
-The bundled snapshot is dated November 29, 2026; EIA observations end August 2026,
-and saved estimate months are September–November 2026. API requests do not retrieve
+The bundled snapshot is dated November 29, 2026; EIA observations end September 2026,
+and saved estimate months are October–December 2026. API requests do not retrieve
 fresh EIA data or retrain models. Updating and redeploying a checked snapshot updates
 both API and planner. Invalid active data falls back to the previous valid snapshot;
 the response identifies which source was used. No raw survey records are exposed.
@@ -75,7 +75,7 @@ the seasonal baseline performed better in the historical state comparison.
 - `worker/`, `scripts/vite/`, `scripts/run-framework.mjs`: hosting/build adapter.
 - `tests/api.test.mjs`: 22 API tests including parity, invalid input and fallback.
 - `scripts/verify*.mjs`: Python/browser parity, corrupt payloads and live HTTP checks.
-- `scripts/export_snapshot.py`: SQLite-to-public JSON exporter.
+- `scripts/export_snapshot.py`: historical SQLite exporter; requires a new empty `--output-dir`. Current releases use the validated refresh.
 - `evidence/model-results.json`: historical state evaluation, excluded from public assets.
 
 The supplied framework adapter retains its Sites build integration. It does not add

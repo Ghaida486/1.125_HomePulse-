@@ -15,6 +15,36 @@ import pandas as pd
 
 METHOD = 'same_month_three_year_mean'
 
+def normalized_source_bytes(obs):
+    """Stable, documented bytes for the active state-data provenance hash."""
+    table = obs[['state', 'date', 'sales_mwh', 'customers']].copy()
+    table['sales_mwh'] = table.sales_mwh.astype(float)
+    table['customers'] = table.customers.astype('int64')
+    return table.sort_values(['state', 'date']).to_csv(
+        index=False, date_format='%Y-%m-%d', lineterminator='\n').encode()
+
+def seasonal_metadata(metadata, obs):
+    """Replace obsolete model/source descriptions without changing profile data."""
+    result = copy.deepcopy(metadata)
+    old_hash = result.pop('eia_source_sha256', None)
+    if old_hash:
+        result.setdefault('historical_study_eia_source_sha256', old_hash)
+    result.update(
+        forecast_method=METHOD,
+        normalized_source_sha256=hashlib.sha256(normalized_source_bytes(obs)).hexdigest(),
+        normalized_source_format='CSV: state,date,sales_mwh,customers; sorted state/date; ISO date; LF; UTF-8',
+        method_decision='Seasonal mean selected using the documented historical comparison. Refreshing data is not predictive validation; evaluation reports describe separate checks.',
+        limits=[
+            'Home output is a planning scenario; state R2 does not measure household accuracy.',
+            'Annual 2020 profile differences are assumed to hold in every target month.',
+            'RECS primary residences and electricity customer accounts are different populations.',
+            'Known on-site PV homes excluded; apartment solar not measured and RECS imputation remains.',
+            'Latest revised EIA data used. Historical publication vintages not reconstructed.',
+            'Seasonal forecasts average the prior three same-month sales values; accounts use target minus three months. XGBoost is an offline comparator.',
+            'Annual household error evidence exists; monthly household accuracy and prediction intervals remain unvalidated.'
+        ])
+    return result
+
 def read_workbook(path):
     raw = pd.read_excel(path, sheet_name='Monthly-States', header=None)
     if [str(raw.iloc[2,i]).strip() for i in (5,6)] != ['Megawatthours','Count'] or str(raw.iloc[0,4]).strip()!='RESIDENTIAL':
@@ -65,10 +95,10 @@ def build_snapshot(template, source):
     history=obs.groupby('state',group_keys=False).tail(24)[['state','date','sales_mwh']].copy()
     history['date']=history.date.dt.strftime('%Y-%m-%d')
     data['history']=history.to_dict('records')
+    data['metadata']=seasonal_metadata(data['metadata'],obs)
     data['metadata'].update(forecast_method=METHOD,latest_eia_observation=latest.strftime('%Y-%m'),
         estimate_months=[d.strftime('%Y-%m') for d in targets],state_month_records=len(obs),forecast_rows=len(data['forecasts']),
         household_accuracy_validated=False,
-        method_decision='Seasonal mean chosen after reviewing the 2024–2026 comparison; not independently retested on new months.',
         refresh_mode='Manually triggered, validated snapshot; last valid snapshot retained on failure')
     return data,obs
 
@@ -95,7 +125,7 @@ def refresh(template_path, source, snapshots_dir, validator, *, provenance=None)
         archive=snapshots/f'{run}-{digest[:10]}'
         archive.mkdir(); (archive/'homepulse-data.json').write_bytes(payload)
         (archive/'observations.sqlite').write_bytes(db.read_bytes())
-        source_csv=source.to_csv(index=False).encode()
+        source_csv=normalized_source_bytes(obs)
         (archive/'source-normalized.csv').write_bytes(source_csv)
         receipt=dict(status='validated',snapshot=archive.name,sha256=digest,
             latest_observation=candidate['metadata']['latest_eia_observation'],method=METHOD,

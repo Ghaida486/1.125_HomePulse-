@@ -11,7 +11,7 @@ technologies, architecture, code, demo, risks and next steps.
 | Document | Purpose |
 |---|---|
 | [Midpoint presentation and video script](midpoint/video-script.md) | Deck and notes aligned with the 4:57 recording; slide 11 risks and slide 12 final-project plan |
-| [Visual app walkthrough](../README.md#5-demo--what-currently-works) | Five current app screenshots with explanations of the inputs, estimate, forecast chart and calculation |
+| [Visual app walkthrough](../README.md#5-demo--what-currently-works) | Dated midpoint screenshots and a link to the current December walkthrough, with explanations of the inputs, estimate, forecast chart and calculation |
 | [Code walkthrough](code-walkthrough.md) | Forecast feature safeguards, survey matching, browser contracts and their challenge tests |
 | [System architecture](architecture.md) | Offline model development, SQLite storage, export and public/local app execution |
 | [Data sources and cleaning](data-and-cleaning.md) | Variables, cleaning checks, exclusions, units, survey weights and source hashes |
@@ -37,6 +37,8 @@ The project uses final survey weights for profile means. It does not claim to
 implement the guide's full replicate-weight uncertainty procedure.
 
 ## Current final demonstration
+
+- [Final-readiness audit](final-readiness.md): each instructor request, evidence and remaining gates.
 
 - [One renter’s decision: click-by-click demo](final-demo.md).
 - [John’s review: model choice, all-state errors and a new September check](../reports/john-final-review-20261129/report.md).

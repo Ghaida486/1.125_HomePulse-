@@ -1,0 +1,21 @@
+{
+  "frozen_at": "2026-11-30T04:04:08.730147+00:00",
+  "method": "same_month_three_year_mean_plus_RECS_profile",
+  "database_sha256": "27c55b2ff85a37b629e6889197f9b4b6650f7ede226d055f73638c3eb7342a1f",
+  "protocol_sha256": "8bbc87606a6f7f7344deab09cff073cdd0c213dcb07afd2d70bd5c7271e29fad",
+  "implementation_sha256": {
+    "monthly.py": "578e1bee7676a1213eb2085aa6d8296883a4d6bca60f11a333573221d19383e5",
+    "peer_matching.py": "d70957851020865986658aabc4116a8e4c93d69aa68559db3256b180e8903c45",
+    "refresh.py": "08e44df8d239273709d9e9d35d3a2f515738794e14c3567f513a54cdc55e12b1",
+    "billing_evaluation.py": "6a360804ff07d7c22bb2577561907f920dbe2121e610d6f77ba8768a5d961583"
+  },
+  "runner_sha256": "2aae61e5801326769ddff380d0ac8492452d0ac4f6ca77b13f8137eb2398dbe9",
+  "source_manifest_sha256": "5f997924e20ac91c5798a715d4c92ddcd89a39fdf7ac13652a36792c54915acf",
+  "private_mapping_sha256": "7ebe3ae6116c6d0a6e7ab30c0f514c0c78cf09f1569bbc97ffd4c69fc404ed1c",
+  "private_periods_sha256": "52702c17876fbc1f30b49e5a661af669f1f81551296a62c1dc86ca28c72c00f5",
+  "predictions_sha256": "af57c753a3e485509f00216e6c0e3f598cdccc4c077ff52f65954b1068bbde23",
+  "contributions_sha256": "0c8da08c0371e61548ae142d2b592f54a865a7a2c5f3047caaba1cff0d7902af",
+  "household_consumption_used_as_input": false,
+  "model_tuned_on_source": false,
+  "earlier_source_inspection_exposed_example_labels": true
+}

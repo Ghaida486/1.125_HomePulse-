@@ -1,3 +1,19 @@
+# Current verification — November 30, 2026
+
+The dated sections below are the development history, not the latest status.
+See the [final audit](final-audit-20261130.md) and
+[machine-readable receipt](../reports/final-audit-20261130/verification.json)
+for current coverage. The Raleigh study now includes 135 real bills from 27 homes;
+the heating/monthly experiment is a development retest, not independent validation.
+The 540 saved variant predictions were reproduced exactly. Individual monthly
+accuracy and monthly interval coverage remain unestablished; real-user feedback
+has not been collected.
+
+The website audit fixes were published as Sites version 10 from source revision
+`2f021d09457363ef0f3b9b7a2373a1bd4147af50`. The production estimator is unchanged.
+
+---
+
 # November 29 verification
 
 - Python suite in the existing HomePulse environment: **45 passed, 8 skipped**.

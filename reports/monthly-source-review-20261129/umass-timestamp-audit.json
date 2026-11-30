@@ -1,0 +1,20 @@
+{
+  "provider": "UMass Smart*",
+  "source_url": "https://traces.cs.umass.edu/docs/traces/smartstar/",
+  "archive_url": "https://lass.cs.umass.edu/smarttraces/homeB-all.tar.gz",
+  "archive_sha256": "2a9cf561ca4201319cab400343ccd69ae7bf7b833819c0323d9b9e70fc7b8b86",
+  "metadata_period": "May 2012",
+  "files": 31,
+  "timestamp_field": "TimestampLocal",
+  "expected_seconds": 2678400,
+  "unique_observed_seconds": 2627988,
+  "duplicate_timestamps": 0,
+  "missing_seconds": 50412,
+  "timestamp_coverage_fraction": 0.9811783154121864,
+  "largest_timestamp_gap_seconds": 9655,
+  "gaps_above_one_second": 6378,
+  "usage_values_parsed": false,
+  "accuracy_evaluated": false,
+  "eligible_for_existing_protocol": false,
+  "reason": "Missing timestamps; no complete calendar-month energy total is established. This is a timestamp-completeness audit, not measured electricity or an accuracy result."
+}

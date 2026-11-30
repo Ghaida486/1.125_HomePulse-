@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-30",
+  "python_suite": {
+    "passed": 98,
+    "skipped": 8,
+    "skip_reason": "optional legacy artifacts not present"
+  },
+  "web_parity_cases": 3366,
+  "corrupt_payload_rejections": 24,
+  "unsupported_profile_groups": 408,
+  "historical_state_rows_checked": 1632,
+  "public_api_tests": 22,
+  "annual_evidence_failure_tests": 4,
+  "billing_evidence": {
+    "original_bills": 135,
+    "homes": 27,
+    "variants_replayed": 4,
+    "predictions_reproduced": 540,
+    "independent_validation": false
+  },
+  "browser_preview": {
+    "estimate": true,
+    "two_home_comparison": true,
+    "invalid_input_suppresses_difference": true,
+    "other_profile_unchanged": true,
+    "annual_error_display": true,
+    "monthly_case_study": true
+  },
+  "eia_personal_key_configured": false,
+  "prospective_user_participants": 0,
+  "production_estimator_changed": false,
+  "monthly_household_accuracy_established": false,
+  "monthly_prediction_interval_validated": false,
+  "deployment": {
+    "status": "succeeded",
+    "version": 10,
+    "source_commit": "2f021d09457363ef0f3b9b7a2373a1bd4147af50",
+    "url": "https://homepulse-energy-planner.aljuhanighaida.chatgpt.site",
+    "public_http_checks": 11
+  },
+  "submission_check": {
+    "selected_files": 305,
+    "python_sources": 74,
+    "json_files": 56,
+    "local_document_links": 306,
+    "passed": true
+  }
+}

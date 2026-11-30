@@ -1,0 +1,15 @@
+{
+  "study": "https://data.openei.org/submissions/5262",
+  "audit_date": "2026-11-29",
+  "workbook_sheets": 38,
+  "unit_sheets_with_recognized_J_K_L_bills": 27,
+  "recognized_electricity_bill_rows": 782,
+  "date_start_min": "2009-05-28T00:00:00",
+  "date_end_max": "2013-05-30T00:00:00",
+  "billing_days_min": 27,
+  "billing_days_median": 30.0,
+  "billing_days_max": 60,
+  "exact_calendar_month_rows": 27,
+  "negative_kwh_rows": 0,
+  "note": "Structural scan only; does not assert all bill rows identified, verified, eligible, or independent. No prediction or accuracy score produced. Nonstandard sheet layouts require separate parsing; direct cell dates must be reconciled with the provider. Raw actuals were not calendarized."
+}

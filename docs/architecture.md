@@ -114,3 +114,13 @@ occur in the estimate route. App-level per-client quotas are not implemented.
 and static build output. Vinext/Vite supplies routing and Cloudflare Worker packaging.
 The Sites build adapter is retained. The [API guide](public-api.md) documents usage,
 verification and the distinction between the HomePulse API and the EIA source API.
+
+## Supporting evidence availability
+
+The annual evaluation file is independent of the validated forecast snapshot. If
+that evidence file is missing, malformed, or lacks a matched baseline, the website
+continues using its checked snapshot and displays an evidence-unavailable notice.
+It never substitutes zeros or a state score for household evidence. The published
+monthly case-study summary is generated and checked against saved bill-level
+results by `scripts/check_household_evidence.py`; it does not change the estimator.
+The heating-fuel/monthly-shape experiment stays outside the production pipeline.

@@ -1,6 +1,6 @@
 # Response to Abel and John — final development
 
-November 29, 2026. These changes follow the midpoint feedback. They do not claim all
+Updated November 30, 2026. These changes follow the midpoint feedback. They do not claim all
 remaining validation questions have been solved.
 
 **Abel-first review:** the [annual reconstruction and apartment error report](../reports/abel-household-review-20261129/report.md)
@@ -18,7 +18,7 @@ annual household evidence; it does not close the monthly validation question.
 | Abel: keep annual checks annual | Annual MAE 4,264 kWh versus 4,770 baseline; no conversion into a monthly accuracy claim. 56 unsupported evaluation homes retained in the accounting. | Implemented; monthly validation remains open |
 | John: baseline central; choose method for users | Seasonal mean chosen consistently for all states: MAE 133,306 vs 151,477 MWh, better in 48/51 series. Both methods and all state errors remain visible in repository evidence. | Implemented; an additional September check uses unchanged saved forecasts. Seasonal WAPE 11.17% vs 11.26%, 26/51 wins; only one new month |
 | John: planning estimate and weak support | Existing state→region→US trail retained; comparison shows sample/effective counts and refuses unsupported cases. Annual calibration range and subgroup coverage documented separately. | Implemented; no validated monthly household interval |
-| Both: establish individual monthly reliability | [External monthly check](monthly-household-validation.md): predictions frozen before actuals, state-account baseline, 15% MAE target, home-type/geography errors and separate-cluster interval calibration/coverage. NEEA RBSA monthly bills identified as a candidate. | Code and protocol prepared; external data/access and meter-scope checks pending. Monthly accuracy still unestablished |
+| Both: establish individual monthly reliability | [Observed billing-period check](../reports/raleigh-billing-evaluation-20261129/report.md): 27 attached Raleigh homes, 135 actual bills, exact dates; MAE 265.7 vs 451.4 kWh/bill for the state-account baseline; R² −0.609. [Heating/monthly experiment](../reports/heating-monthly-20261129/report.md): MAE 220.3, R² −0.311 on the same inspected bills. | Tested in a narrow historical cohort; individual monthly reliability and monthly interval coverage remain unestablished. Research variant not deployed |
 | John: side-by-side comparison | Two independent profiles, common month, linked chart, evidence trail, downloadable JSON report. | Implemented and browser checked |
 | John: reliable refresh/fallback | API/workbook source checks, staged SQLite/JSON, dated hashes, atomic promotion, bundled fallback. API tests replay saved data through mocked HTTP responses. | Real EIA workbook download checked through September; saved fallback retained. API live verification pending personal key; no scheduling |
 | John: prospective user feedback | [Short study kit](usability-test.md) and [blank sheet](usability-results.csv). User confirmed no feedback yet. | Prepared; participant testing still required |
@@ -26,9 +26,10 @@ annual household evidence; it does not close the monthly validation question.
 **John-focused evidence:** [detailed response with all state errors](../reports/john-final-review-20261129/report.md),
 [new source/refresh receipt](../reports/john-final-review-20261129/refresh-receipt.json),
 and [one renter’s final demonstration](final-demo.md).
-Software and transparency requests are implemented. Observed monthly household
-validation and actual prospective-user findings remain pending; neither is replaced
-by the state test or automated software checks.
+Software and transparency requests are implemented. Observed household bills have now
+been tested, with unfavorable accuracy results reported. General monthly reliability,
+monthly interval coverage and actual prospective-user findings remain unresolved.
+The heating experiment is a development retest, not a new independent validation.
 
 See the [final-readiness audit](final-readiness.md) for the corrected setup, remaining
 evidence gates and safe final-demo claims.

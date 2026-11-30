@@ -1,0 +1,16 @@
+{
+  "production_unchanged": true,
+  "production_files_checked": 55,
+  "same_135_bills": true,
+  "same_27_homes": true,
+  "original_predictions_reproduced": true,
+  "labels_sha256": "60a7642c39743655e31c97151bb8f7bba91de84c5eceea9376b9af204f76d4e4",
+  "control_metrics_reproduced": true,
+  "no_outlier_removal": true,
+  "no_training_on_raleigh_labels": true,
+  "is_new_independent_validation": false,
+  "independent_saved_metric_checks": true,
+  "bill_contributions_verified": true,
+  "production_still_unchanged_after_reporting": true,
+  "tests_passed": 10
+}

@@ -1,6 +1,6 @@
 # Final-readiness audit — HomePulse
 
-Reviewed November 29, 2026 (America/New_York). This audit distinguishes working
+Updated November 30, 2026 (America/New_York). This audit distinguishes working
 software, predictive evidence and feedback that still needs observations. It is
 not a grade prediction or a statement that every instructor request is complete.
 
@@ -47,20 +47,24 @@ not beat the simple baselines. No subgroup is hidden to improve the narrative.
 1. **Real user test:** run the prepared tasks with 3–5 prospective users. Record
    their actual unprompted understanding, difficulties, help given and quotes.
    Fix important misunderstandings and recheck. Do not invent participants or results.
-2. **Monthly household validation:** obtain suitable observed unit-level monthly
-   consumption with compatible home details, permissions and meter scope. Use the
-   [freeze-then-score protocol](monthly-household-validation.md). Report monthly
-   errors against the baseline, unsupported cases, subgroup errors and independently
-   calibrated coverage. A protocol or annual check does not close this evidence gap.
+2. **Monthly household reliability:** actual bills have now been tested. The
+   [Raleigh case study](../reports/raleigh-billing-evaluation-20261129/report.md)
+   contains 135 bills from 27 attached homes: MAE 265.7 kWh/bill and R² −0.609.
+   The [fuel/monthly-shape retest](../reports/heating-monthly-20261129/report.md)
+   reduced MAE to 220.3, but R² remained negative and later periods worsened.
+   Keep that candidate out of production. It needs independent, broader evidence
+   before replacing the current method. No individual monthly prediction range
+   has validated coverage; these gas-heated Raleigh homes do not establish
+   accuracy for Massachusetts apartments or other populations.
 3. **Live EIA API, if claimed in the final video:** configure the personal key locally,
    complete an authenticated retrieval and candidate checks, and retain the safe
    receipt. Until then describe it as an implemented, fixture-tested adapter. The
    separately deployed public HomePulse API is already live and verified.
 
-The first two gaps cannot be resolved by changing the displayed score or by adding
-features. If monthly observations are unavailable by submission, retain the planning
-scope and explicitly report this limitation. That is a scope decision, not evidence
-that monthly accuracy has been established.
+The first two gaps cannot be resolved by changing the displayed score or adding
+features. Retain the planning scope and report both annual and observed billing-period
+results. Having tested real bills is progress; the results do not establish reliable
+monthly predictions for an individual home.
 
 ## Corrections made during this audit
 
@@ -84,11 +88,18 @@ scope; neither test counts nor pooled state R² establish household accuracy.
 - “HomePulse is a working planning tool with a transparent data-to-estimate calculation.”
 - “I compared XGBoost with a seasonal baseline and deployed the baseline because it
   had lower historical error. I also report the new-month check and state variation.”
-- “I evaluated household estimates annually on held-out records, separately from
-  the state test. Monthly household accuracy remains a validation task.”
+- “I evaluated household estimates annually on held-out records and separately
+  tested real household bills. The bill-level errors remained large, so I retain
+  the planning scope and do not claim validated individual monthly accuracy.”
 - “The app reveals weak survey support instead of hiding it.”
 
-Do not claim: 99% household accuracy, measured monthly bills, guaranteed savings,
+Do not claim: 99% household accuracy, that app outputs are measured bills, guaranteed savings,
 completed user research, automatic/live EIA refresh, or that every feedback item is
 100% complete. A final recording should show the current release and the evidence
 above, with remaining limitations stated briefly and clearly.
+
+## November 30 audit and corrections
+
+See the [final code/app audit](final-audit-20261130.md) for the supporting-evidence
+load failure fix, current billing evidence, portable experiment replay, tests and
+remaining boundaries. Earlier November 29 corrections above remain historical.

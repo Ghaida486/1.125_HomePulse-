@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "scope": "Raleigh historical billing-period case study",
+  "state": "NC",
+  "home_type": 3,
+  "heating_fuel": "natural gas",
+  "homes": 27,
+  "bills": 135,
+  "period_start": "2013-01-02",
+  "period_end": "2013-05-30",
+  "billing_days": [
+    27,
+    28,
+    29,
+    30,
+    34
+  ],
+  "production_method": {
+    "mae_kwh": 265.705619848826,
+    "rmse_kwh": 322.48855360948414,
+    "bias_kwh": 65.22973477247108,
+    "r2": -0.6085231586326252
+  },
+  "state_account_baseline": {
+    "mae_kwh": 451.437100683697,
+    "rmse_kwh": 528.7896642157054,
+    "bias_kwh": 390.6434997547534,
+    "r2": -3.324786022662792
+  },
+  "research_variant": {
+    "mae_kwh": 220.34170026642852,
+    "rmse_kwh": 291.1135594713079,
+    "bias_kwh": -124.79594210186055,
+    "r2": -0.3107612023709503
+  },
+  "research_deployed": false,
+  "independent_retest": false,
+  "monthly_accuracy_established": false,
+  "monthly_prediction_interval": null,
+  "source_url": "https://data.openei.org/submissions/5262",
+  "limitations": [
+    "27 attached homes in one city; not an apartment-building validation.",
+    "Exact billing periods of 27\u201334 days, not calendar months.",
+    "2020 reference profiles applied retrospectively to 2013 bills.",
+    "Heating/monthly-shape experiment reused previously inspected outcomes.",
+    "Lower error than a baseline does not establish reliable individual monthly estimates."
+  ],
+  "source_sha256": {
+    "reports/raleigh-billing-evaluation-20261129/bill-comparisons.csv": "60a7642c39743655e31c97151bb8f7bba91de84c5eceea9376b9af204f76d4e4",
+    "reports/raleigh-billing-evaluation-20261129/metrics.json": "0f008fbab2a869ec686d6db89ecbf43429eb467ee36aa95b038a1e42347a8439",
+    "reports/heating-monthly-20261129/bill-comparisons.csv": "16feb00b61e79d45ee8d64ba3909da8f89575c1aba5de2191b2e1d8d04b21fd0",
+    "reports/heating-monthly-20261129/metrics.csv": "a2fa7b1c557155d832240c50ccf6ddb502c52af27dd71344ee108fed66001716"
+  }
+}

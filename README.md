@@ -2,7 +2,7 @@
 
 **Household electricity planning · Final development**  
 Ghaida Aljuhani · MIT 1.125: Architecting and Engineering Software Systems  
-Updated November 29, 2026
+Updated November 30, 2026
 
 [Open the working app](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/) · [Installation and reproduction](docs/setup.md) · [Detailed architecture](docs/architecture.md) · [Supporting documents](docs/README.md)
 
@@ -20,6 +20,8 @@ WAPE **11.17% seasonal vs 11.26% XGBoost**, with seasonal winning in 26/51 serie
 One new month is useful monitoring evidence, not a household accuracy result.
 The app now uses state data through **September 2026**, with October–December scenarios
 and the prior snapshot as fallback. [Focused final demo](docs/final-demo.md).
+
+**Monthly household evidence:** the [real-bill case study](reports/raleigh-billing-evaluation-20261129/report.md) tested 135 bills from 27 attached Raleigh homes. The current method had **265.7 kWh/bill MAE** versus **451.4** for the state-account baseline, but **R² −0.609** and substantial individual errors. A [heating/monthly-shape experiment](reports/heating-monthly-20261129/report.md) reduced MAE to **220.3**, with R² still negative; it is research, not the deployed calculation. These exact billing periods are not a nationwide calendar-month validation. [Final audit and remaining gaps](docs/final-audit-20261130.md) · [Reproduce the household evidence](docs/reproduce-household-evidence.md).
 
 **New public API:** [Try a request](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/developers) · [API documentation](docs/public-api.md). Other apps can request the same estimate, with provenance and survey support; no HomePulse key is required.
 

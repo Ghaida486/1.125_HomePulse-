@@ -10,9 +10,10 @@
     "build": "node scripts/run-framework.mjs build",
     "start": "node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js dev --config dist/server/wrangler.json --local --persist-to .wrangler/state --ip 127.0.0.1 --inspector-port 0",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
-    "test": "node scripts/verify.mjs && node scripts/verify-contracts.mjs && node scripts/verify-final.mjs && node --test tests/api.test.mjs",
+    "test": "node scripts/verify.mjs && node scripts/verify-contracts.mjs && node scripts/verify-final.mjs && node --test tests/api.test.mjs && node --test tests/household-evidence.test.mjs",
     "setup:local": "node scripts/setup-local.mjs",
-    "test:http": "node scripts/verify-http.mjs"
+    "test:http": "node scripts/verify-http.mjs",
+    "test:evidence": "node --test tests/household-evidence.test.mjs"
   },
   "dependencies": {
     "next": "16.3.4",

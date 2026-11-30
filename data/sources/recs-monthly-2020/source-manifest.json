@@ -1,0 +1,12 @@
+[
+  {
+    "file": "CE8.2.M.2020.TotalSpaceHeatingElectricityConsumption.xlsx",
+    "url": "https://www.eia.gov/consumption/residential/data/2020/c%26e/xls/CE8.2.M.2020.TotalSpaceHeatingElectricityConsumption.xlsx",
+    "sha256": "2a47649ab67a43be1b8f552d666a0bfa4174d3892c403d1b1f392685244d4673"
+  },
+  {
+    "file": "CE8.3.M.2020.TotalSpaceCoolingElectricityConsumption.xlsx",
+    "url": "https://www.eia.gov/consumption/residential/data/2020/c%26e/xls/CE8.3.M.2020.TotalSpaceCoolingElectricityConsumption.xlsx",
+    "sha256": "7179b380e5c97b117a5823623ce164d300eaa902a83de088344f3a4319cd45cd"
+  }
+]

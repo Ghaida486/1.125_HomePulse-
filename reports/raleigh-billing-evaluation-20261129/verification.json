@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "database_unchanged": true,
+    "production_implementation_unchanged": true,
+    "frozen_predictions_unchanged": true,
+    "original_source_hashes_match": true,
+    "all_eligible_bills_and_homes_retained": true,
+    "contributions_cover_every_bill_day": true,
+    "contributions_sum_to_predictions": true,
+    "independent_daily_alignment_and_profile_math": true,
+    "actuals_equal_original_numeric_cells": true,
+    "source_daily_usage_uses_end_minus_start": true,
+    "homepulse_metrics_independently_recomputed": true,
+    "state_account_baseline_metrics_independently_recomputed": true
+  },
+  "unit_tests": "tests/test_billing_evaluation.py: 5 passed",
+  "manual_verification": "135 predictions independently rebuilt day by day from SQL state observations and weighted South-region peer means; all 135 labels checked against original raw workbook cells.",
+  "actuals_modified": false,
+  "predictions_refitted": false
+}

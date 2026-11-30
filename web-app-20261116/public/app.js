@@ -1,6 +1,6 @@
 import {estimate, validateSnapshot} from './model.js';
 import {setupComparison} from './compare.js';
-import {renderHouseholdCheck, loadSnapshot} from './household-check.js';
+import {renderHouseholdCheck, loadSnapshot, loadAnnualEvidence} from './household-check.js';
 import {renderEvidence, clearEvidence} from './evidence-view.js';
 const $ = id => document.getElementById(id);
 const nf = new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
@@ -54,7 +54,7 @@ function update(){const state=$('state').value,kind=Number($('home-type').value)
 function go(next){if(!['estimate','compare','method'].includes(next))next='estimate';page=next;document.querySelectorAll('.page').forEach(x=>x.hidden=x.id!=='page-'+next);document.querySelectorAll('.nav').forEach(x=>{x.classList.toggle('active',x.dataset.page===next);if(x.dataset.page===next)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});history.replaceState(null,'','#'+next);if(next==='estimate'){update();renderMap()}requestAnimationFrame(()=>{document.querySelectorAll('.page:not([hidden]) .js-plotly-plot').forEach(el=>Plotly.Plots.resize(el))})}
 function download(){if(!current)return;const report={project:'HomePulse',description:'Unvalidated monthly household planning scenario, not a utility bill',state_name:data.states[current.state].name,home_type:data.home_types[current.kind],...current,snapshot_date:data.snapshot_date,source_db_sha256:data.source_db_sha256,schema_version:data.schema_version,sources:[data.metadata.eia_url,data.metadata.recs_url]};const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.href=url;a.download=`HomePulse-${current.state}-${current.month}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('toast').textContent='Estimate report downloaded';$('toast').hidden=false;setTimeout(()=>$('toast').hidden=true,3000)}
 try{const loaded=await loadSnapshot(fetch,validateSnapshot);data=loaded.data; if(loaded.fallback){$('fallback-status').hidden=false;}
- const check=await fetch('assets/household-evaluation.json');if(!check.ok)throw new Error('Evaluation evidence is unavailable.');evaluation=await check.json();stateOptions($('state'));data.metadata.estimate_months.forEach(x=>$('month').add(new Option(monthName(x),x)));$('month').value=data.metadata.estimate_months.at(-1);
+ evaluation=await loadAnnualEvidence(fetch);stateOptions($('state'));data.metadata.estimate_months.forEach(x=>$('month').add(new Option(monthName(x),x)));$('month').value=data.metadata.estimate_months.at(-1);
  setupComparison(data,evaluation,chart);
  $('snapshot-status').textContent=`Data through ${monthName(data.metadata.latest_eia_observation)} · Snapshot ${data.snapshot_date} · Seasonal-average method`;
  $('source-row-count').textContent=nf.format(data.metadata.state_month_records);

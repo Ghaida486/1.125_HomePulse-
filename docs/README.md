@@ -1,3 +1,4 @@
+> **November 30 audit:** [code/app audit](final-audit-20261130.md) and [reproduce the household evidence](reproduce-household-evidence.md).
 > **November 29 update:** see the [final feedback response](final-feedback-response.md),
 > [current annual and state evaluation](../reports/final-evaluation-20261129/report.md),
 > [refresh workflow](data-refresh.md), and [user test kit](usability-test.md).
@@ -16,7 +17,8 @@ technologies, architecture, code, demo, risks and next steps.
 | [System architecture](architecture.md) | Offline model development, SQLite storage, export and public/local app execution |
 | [Data sources and cleaning](data-and-cleaning.md) | Variables, cleaning checks, exclusions, units, survey weights and source hashes |
 | [Model evaluation](evaluation.md) | XGBoost graph, baseline comparisons, test periods, subgroup errors and household limitations |
-| [External monthly household check](monthly-household-validation.md) | Candidate observed data, frozen protocol, blank templates and two-step runner; monthly results pending |
+| [External monthly household check](monthly-household-validation.md) | Strict calendar-month protocol and templates; separate completed Raleigh billing-period case study with remaining limits |
+| [Raleigh billing-period protocol](raleigh-billing-evaluation.md) | Fixed methods, matched home details, bill-date alignment and eligibility chosen before scoring |
 | [Course alignment](course-alignment.md) | Relevant lecture concepts demonstrated by the implementation and remaining priorities |
 | [Installation and reproduction](setup.md) | Run the public app, rebuild data/models and execute checks |
 | [Response to instructor feedback](feedback-response-20261114.md) | How baseline, leakage, tuning, weights and uncertainty suggestions were addressed |
@@ -47,6 +49,8 @@ implement the guide's full replicate-weight uncertainty procedure.
 
 ## Evaluation evidence
 
+- [External household bills: results and graphs](../reports/raleigh-billing-evaluation-20261129/report.md): 27 Raleigh attached homes, 135 bills, HomePulse MAE 265.7 kWh versus baseline 451.4 kWh; conditional historical case study, not national monthly validation.
+- [Monthly household source review](../reports/monthly-source-review-20261129/report.md): inspected candidates, missing-data audit and a link to the completed billing-period evaluation.
 - [Abel-first annual household review](../reports/abel-household-review-20261129/report.md): independent reconstruction, apartment error distribution, named baselines and all home types.
 - [State forecast report](../reports/monthly/accuracy-check-20261114/accuracy-review.md)
 - [Overall XGBoost graph](../reports/monthly/overall-xgboost-predicted-vs-actual.png)
@@ -57,3 +61,5 @@ The current midpoint presentation and recording guide are included under `docs/m
 Older recording drafts, the course handout and duplicate figure formats are excluded.
 
 - [Public HomePulse API](public-api.md): endpoints, input contract, examples, fallback and verification.
+
+- [Heating fuel and monthly calculation experiment](../reports/heating-monthly-20261129/report.md): four fixed variants, all cases retained, development retest only; no production method change.

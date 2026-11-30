@@ -35,10 +35,11 @@ root for Python commands. [API details](public-api.md).
 
 ```bash
 python3 scripts/check_submission.py
+python3 scripts/check_household_evidence.py
 node web-app-20261116/scripts/verify.mjs
 node web-app-20261116/scripts/verify-contracts.mjs
 node web-app-20261116/scripts/verify-final.mjs
-node --test web-app-20261116/tests/api.test.mjs
+node --test web-app-20261116/tests/api.test.mjs web-app-20261116/tests/household-evidence.test.mjs
 ```
 
 These inspect selected files, source hashes, saved scores, Python/browser reference
@@ -131,3 +132,10 @@ It refuses an occupied destination or the active web root. An optional
 `--database /path/to/homepulse_monthly.sqlite` chooses the historical source.
 It exports aggregate evidence only. Use the refresh workflow in section 5 for the
 current release; do not copy historical output over it.
+
+## Reproduce the final household investigations
+
+See [the portable replay instructions](reproduce-household-evidence.md). The reported
+monthly comparisons can be checked with the standard library alone, and the four
+variants can be recalculated from public RECS data without a local database or
+private unit/address mapping. The frozen original run remains unchanged.

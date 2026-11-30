@@ -1,8 +1,18 @@
 # Individual monthly household check
 
-**Status, November 29, 2026: test implementation prepared; external data not yet
-obtained or scored. Monthly household accuracy remains unestablished.** Software
-tests use explicitly synthetic fixtures and do not measure prediction accuracy.
+**Status, November 29, 2026: a separate Raleigh billing-period case study is
+complete: 27 homes, 135 bills; HomePulse MAE 265.7 kWh versus baseline 451.4 kWh,
+R² −0.609.** See the [results and graphs](../reports/raleigh-billing-evaluation-20261129/report.md).
+This is real external error evidence, but does not establish general monthly
+household accuracy or validated monthly prediction ranges. Software tests use
+explicitly synthetic fixtures and are separate from these observed-bill results.
+
+The [source review](../reports/monthly-source-review-20261129/report.md) records
+the access and measurement gaps found during the search. Its timestamp-completeness
+audit is a data-quality check, not a household prediction result. Raleigh profiles
+and dates are now matched under a [separate billing-period protocol](raleigh-billing-evaluation.md).
+The app and estimator remain unchanged. Unconfirmed solar/occupancy fields,
+retrospective inputs and limited sample coverage still constrain the conclusion.
 
 ## What this check will answer
 
@@ -16,7 +26,22 @@ summary tables describe groups, not individual-home observations.
 
 ## Candidate data and access
 
-The strongest candidate identified is NEEA's
+### Direct public download found
+
+The [DOE Raleigh study](https://data.openei.org/submissions/5262) provides measured
+individual electricity bills in an Excel workbook and home descriptions in its
+report and HPXML files. This is the current priority because it requires neither
+volunteers nor an account. The [source review](../reports/monthly-source-review-20261129/report.md)
+records the verified downloads. The completed test uses field-report floor areas
+and preserves actual billing totals, aligning predictions to those dates under
+the separate protocol established before scoring. The frozen calendar-month
+protocol below has **not** been changed to accept these billing cycles or assume
+confirmed solar status. A small retrofit study cannot validate every home type
+or establish national monthly accuracy.
+
+### Previously considered, access-controlled source
+
+Another candidate is NEEA's
 [2022 Residential Building Stock Assessment datasets](https://neea.org/resource/2022-residential-building-stock-assessment-datasets/).
 Its [methods report](https://neea.org/img/documents/2022-Residential-Building-Stock-Assessment-Methods-Report.pdf)
 describes utility billing data requested for 2020–2021, home characteristics and
@@ -135,4 +160,6 @@ prediction/evaluation-code hashes, joins actual values and writes a report plus
 private row accounting. Existing freezes and scored reports are not overwritten.
 Hashes document the run; they are not a substitute for an independent data custodian.
 
-No monthly household scores or validated ranges have been produced by this workflow yet.
+No scores or validated ranges have been produced by this strict calendar-month
+workflow yet. The completed Raleigh billing-period test is a separate conditional
+case study with its own protocol, eligibility ledger and frozen prediction receipt.

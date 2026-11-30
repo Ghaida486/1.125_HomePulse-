@@ -43,5 +43,5 @@
       "sharp": "0.35.4"
     }
   },
-  "packageManager": "pnpm@10.11.0"
+  "packageManager": "pnpm@11.25.0"
 }

@@ -1,7 +1,12 @@
 # HomePulse data included in the repository
 
 The U.S. residential electricity-sales data used by the state model are included.
-These are the frozen study files, not forecasts or illustrative sample data.
+The original files below remain the frozen study input. The newer
+[November 29 archive](sources/refresh-20261129/manifest.json) contains the official
+workbook and normalized residential CSV through **September 2026** (10,251 rows,
+including `customers`). That archive drives the current public app and provides
+September observations for checking previously saved forecasts. It does not rewrite
+the original study scores. Source hashes distinguish the releases.
 
 | File | Contents |
 |---|---|

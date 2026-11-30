@@ -4,8 +4,11 @@ Updated November 29, 2026. The workflow supports **EIA API v2 and workbook input
 The API client is implemented and tested with mocked HTTP responses; a personal
 EIA key and a successful live retrieval are still required to verify the live
 connection. This remains manually triggered. It does not run on a schedule or
-publish a release automatically. The deployed snapshot still contains observations
-through August 2026. Fixture tests reused saved data; they are not a newer release.
+publish a release automatically. The November 29 workbook download contains observations through September 2026.
+It passed validation for 10,251 rows and creates October–December forecasts.
+The previous through-August snapshot is retained as fallback. This verifies the
+workbook route; it is not a live authenticated EIA API test.
+[Download provenance and refresh receipt](../reports/john-final-review-20261129/refresh-receipt.json).
 
 ## Run
 
@@ -17,7 +20,7 @@ python scripts/configure_eia_key.py
 # Preferred source after configuring the EIA key:
 PYTHONPATH=src python scripts/refresh_snapshot.py --api
 # Retained source options:
-PYTHONPATH=src python scripts/refresh_snapshot.py --workbook data/sources/eia_monthly_state_sales.xlsx
+PYTHONPATH=src python scripts/refresh_snapshot.py --workbook data/sources/refresh-20261129/eia_monthly_state_sales.xlsx
 # Or retrieve the official source before validating:
 PYTHONPATH=src python scripts/refresh_snapshot.py --download
 ```
@@ -92,3 +95,23 @@ safe errors, local key loading and a saved-data replay through the API boundary.
 On API failure, retain the existing active snapshot; do not silently claim a fresh
 API result from saved data. A partial latest month is rejected. The browser's
 separate fallback still handles an unavailable or invalid active JSON asset.
+
+## Verify a refreshed snapshot before publishing
+
+The historical study files and predictions remain frozen. Use the current source
+archive for production checks rather than overwriting the study evidence:
+
+```bash
+PYTHONPATH=src python scripts/check_refreshed_snapshot.py \
+  --snapshot web-app-20261116/public/assets/homepulse-data.json \
+  --source data/sources/refresh-20261129/monthly_residential_sales_2010_2026.csv \
+  --fixtures web-app-20261116/scripts/parity-fixtures.json
+cd web-app-20261116
+pnpm test
+```
+
+This independently reconstructs 153 state forecasts from the source rows and makes
+3,366 Python/browser arithmetic cases using the retained, previously audited RECS
+factors. It is implementation verification, not new household accuracy evidence.
+A fallback may offer fewer months than the newest snapshot; an unavailable month
+must be rejected rather than silently using another month's forecast.

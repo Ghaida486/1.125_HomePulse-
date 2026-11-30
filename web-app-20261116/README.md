@@ -10,7 +10,7 @@ provide the existing browser planner. Python/SQLite preparation remains offline.
 
 ## Run locally
 
-Use Node.js 22.13+ and pnpm 10.11.0. From this directory:
+Use Node.js 22.13+ and pnpm 11.25.0. From this directory:
 
 ```sh
 pnpm install --frozen-lockfile

@@ -8,14 +8,21 @@ export function compareProfiles(data, month, a, b) {
   const first=calculate(a),second=calculate(b);
   return {a:first,b:second,difference_kwh:first.result&&second.result?second.result.estimate_kwh-first.result.estimate_kwh:null};
 }
+export function supportComparison(result) {
+  if(!result.a.result||!result.b.result)return null;
+  const a=result.a.result,b=result.b.result;
+  return {same_geography:a.level===b.level&&a.geography===b.geography,home_a_geography:a.geography,home_b_geography:b.geography};
+}
 export function comparisonReport(data, month, result) {
   if(!result.a.result||!result.b.result)throw new Error('Both profiles need supported estimates.');
   return {project:'HomePulse',purpose:'Monthly planning comparison; not measured consumption or guaranteed savings',
     month,snapshot_date:data.snapshot_date,source_db_sha256:data.source_db_sha256,
     method:data.metadata.forecast_method,latest_observation:data.metadata.latest_eia_observation,
     home_a:result.a.result,home_b:result.b.result,difference_b_minus_a_kwh:result.difference_kwh,
+    survey_comparability:supportComparison(result),
     limitations:['Annual survey factors are assumed to apply month to month.',
-      'Monthly household prediction errors and intervals have not been validated.',
+      'Monthly household prediction errors, intervals and uncertainty in the difference have not been validated.',
+      ...(!supportComparison(result).same_geography?['Profiles use different survey geographies; the difference is not an isolated effect of home size or type.']:[]),
       'Homes within the same type and size band share a factor; exact size is not continuously modelled.']};
 }
 
@@ -49,6 +56,8 @@ export function setupComparison(data,evidence,chart) {
     const valid=current.difference_kwh!==null;
     $('compare-download').disabled=!valid;
     $('compare-difference').textContent=valid?(Math.abs(current.difference_kwh)<.5?'The two profiles have the same planning estimate.':`Home B is estimated at ${number(Math.abs(current.difference_kwh))} kWh ${current.difference_kwh>=0?'more':'less'} than Home A for this month.`):'Choose two supported profiles to compare. No difference is calculated when either estimate is unavailable.';
+    const support=supportComparison(current);
+    $('compare-support-note').textContent=support&&!support.same_geography?`These profiles use different survey groups: ${support.home_a_geography} and ${support.home_b_geography}. The difference is an approximate planning comparison, not the measured effect of changing home size.`:'';
     chart('two-homes-chart',valid?[{type:'bar',x:['Home A','Home B'],y:[current.a.result.estimate_kwh,current.b.result.estimate_kwh],text:[number(current.a.result.estimate_kwh),number(current.b.result.estimate_kwh)],textposition:'outside',cliponaxis:false,marker:{color:['#82b6ff','#69e7c0']},hovertemplate:'%{x}: %{y:,.0f} kWh<extra></extra>'}]:[],{showlegend:false,margin:{t:40,b:45,l:60,r:30},yaxis:{title:'Estimated monthly kWh',gridcolor:'#29384a',rangemode:'tozero'}});
   }
   month.addEventListener('change',update);

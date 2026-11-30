@@ -1,0 +1,23 @@
+{
+  "source": "EIA-861M monthly state workbook",
+  "download_url": "https://www.eia.gov/electricity/data/state/xls/861m/HS861M%202010-.xlsx",
+  "retrieved_on": "2026-11-29",
+  "first_month": "2010-01",
+  "last_month": "2026-09",
+  "rows": 10251,
+  "states_and_dc": 51,
+  "units": "MWh and residential account count",
+  "purpose": "Current public snapshot; frozen historical study source remains separately retained",
+  "files": [
+    {
+      "path": "data/sources/refresh-20261129/eia_monthly_state_sales.xlsx",
+      "sha256": "ac60d38ab6d0ab28093b123e11a696f3f62ecb8d68d3adcba000f797ef6a3ed6",
+      "bytes": 2290692
+    },
+    {
+      "path": "data/sources/refresh-20261129/monthly_residential_sales_2010_2026.csv",
+      "sha256": "934d4e64709b36114eac929245a9ea81954097e876ec55c33ae7cd01d1bfccee",
+      "bytes": 462990
+    }
+  ]
+}

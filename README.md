@@ -13,6 +13,14 @@ regional-median baseline; for buildings with 5+ apartments, it is **2,513** vers
 **4,216**. The report shows the larger misses, all home types and unsupported cases.
 These are historical annual results, not validated monthly error ranges.
 
+**John's final review:** [method decision, state errors and new-month check](reports/john-final-review-20261129/report.md).
+Users receive the seasonal average: it beat XGBoost in 48/51 historical state/DC series.
+Unchanged September forecasts were also checked against the newly downloaded observations:
+WAPE **11.17% seasonal vs 11.26% XGBoost**, with seasonal winning in 26/51 series.
+One new month is useful monitoring evidence, not a household accuracy result.
+The app now uses state data through **September 2026**, with October–December scenarios
+and the prior snapshot as fallback. [Focused final demo](docs/final-demo.md).
+
 **New public API:** [Try a request](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/developers) · [API documentation](docs/public-api.md). Other apps can request the same estimate, with provenance and survey support; no HomePulse key is required.
 
 The current app adds **Compare two homes**, a checked data-refresh/fallback workflow,
@@ -87,12 +95,12 @@ local prototype, while HTML, CSS and JavaScript power the shareable website.
 
 | Dataset | Data in the project | Purpose |
 |---|---|---|
-| [EIA monthly state electricity data](https://www.eia.gov/electricity/data/state/) | 10,200 observations, January 2010–August 2026; 50 states plus Washington, D.C.; residential sales and account counts | Train and test state forecasts and calculate the average per residential account |
+| [EIA monthly state electricity data](https://www.eia.gov/electricity/data/state/) | Frozen study: 10,200 observations through August 2026. Refreshed public snapshot: 10,251 through September 2026. Both cover 50 states plus D.C., residential sales and accounts | Evaluate state forecasts; refresh the current seasonal forecast and average per account |
 | [RECS 2020 public microdata](https://www.eia.gov/consumption/residential/data/2020/index.php?view=microdata) | 18,496 surveyed households with home characteristics, annual electricity use and survey weights | Build home-type/size comparison factors and investigate household prediction errors |
 
 **Included data files:** [original EIA Excel workbook](data/sources/eia_monthly_state_sales.xlsx)
 and [cleaned residential sales CSV](data/sources/monthly_residential_sales_2010_2026.csv).
-The CSV contains all 10,200 historical observations used by the state study. See the
+The CSV contains all 10,200 historical observations used by the state study. The [November 29 source archive](data/sources/refresh-20261129/manifest.json) preserves the newer workbook/CSV used by the public app. See the
 [data guide](data/README.md) for fields, coverage and checksums. The RECS household
 CSV is downloaded separately by the supplied source script.
 
@@ -285,15 +293,25 @@ and [public interface](web-app-20261116/public/app.js).
 
 | Metric | XGBoost | Prior three-year same-month mean |
 |---|---:|---:|
-| Pooled R² | 0.9902 | 0.9924 |
 | MAE, MWh per state-month | 151,477 | 133,306 |
 | WAPE | 6.09% | 5.36% |
+| Pooled R² (secondary) | 0.9902 | 0.9924 |
 
 R² measures how well predictions explain variation in the actual values. MAE is the
 average absolute error; WAPE is total absolute error divided by total actual sales.
 The seasonal baseline performs better overall. Pooled R² also reflects differences
 in state size; median within-state XGBoost R² is 0.852. All per-state results are kept
 in the [state metrics](reports/monthly/test-state-metrics.csv).
+
+**State-by-state evidence:** the seasonal method wins in 48/51 historical series;
+Maine, New Mexico and Oregon favour XGBoost. The same method is used for all users.
+
+![Historical errors by state](reports/final-evaluation-20261129/state-errors.png)
+
+**New-month check:** September 2026 was not in that historical test. Saved forecasts,
+without retraining, have MAE 317,248 MWh for seasonal versus 319,997 for XGBoost.
+Both underpredict substantially; the seasonal method wins in 26/51 series.
+[All September state results, source hashes and limitations](reports/john-final-review-20261129/report.md).
 
 ![Predicted and actual state electricity sales](reports/monthly/overall-xgboost-predicted-vs-actual.png)
 

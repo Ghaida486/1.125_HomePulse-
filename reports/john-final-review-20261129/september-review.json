@@ -1,0 +1,28 @@
+{
+  "target_month": "2026-09",
+  "metrics": [
+    {
+      "method": "Seasonal average",
+      "n": 51,
+      "mae_mwh": 317247.6567320262,
+      "wape": 0.11168216170988773,
+      "bias_mwh": -311050.98209150333
+    },
+    {
+      "method": "XGBoost",
+      "n": 51,
+      "mae_mwh": 319996.9066842554,
+      "wape": 0.11264999290179821,
+      "bias_mwh": -306931.0912652604
+    }
+  ],
+  "wins": {
+    "Seasonal average": 26,
+    "XGBoost": 25
+  },
+  "saved_forecasts_sha256": "e35e38de325324a8be4fcb6cc8e009f3dea5cbc3dda29ff493f581c95ddeaa6c",
+  "observations_sha256": "934d4e64709b36114eac929245a9ea81954097e876ec55c33ae7cd01d1bfccee",
+  "rows_excluded": 0,
+  "retrained": false,
+  "limits": "One new target month, 51 related state/DC observations; not 51 independent time periods. No per-state R2 from one observation. Not household validation."
+}

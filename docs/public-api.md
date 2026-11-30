@@ -116,7 +116,7 @@ for temporary 429/5xx responses. Do not put sensitive information in requests.
 
 ## Local setup and verification
 
-From the repository root, with Node 22.13+ and pnpm 10.11.0:
+From the repository root, with Node 22.13+ and pnpm 11.25.0:
 
 ```bash
 cd web-app-20261116

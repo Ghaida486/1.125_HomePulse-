@@ -98,3 +98,47 @@ See `tests/test_refresh.py`, `web-app-20261116/scripts/verify-final.mjs` and the
   monthly household validation result.
 
 See the [report and reproduction instructions](../reports/abel-household-review-20261129/report.md).
+
+## John-focused review, real source refresh and comparison — November 29, 2026
+
+- Full Python suite: **93 passed, 8 skipped** in the existing environment. The eight
+  optional legacy-artifact checks remain skips, not passing model validation.
+- Scored unchanged saved September 2026 forecasts against the newly downloaded EIA
+  workbook. All 51 state/DC series retained, no refitting or retuning. Seasonal
+  WAPE 11.17%, XGBoost 11.26%; seasonal wins in 26/51 series for this one month.
+  Historical and new-period results are both reported, including weaker cases.
+- A real public-workbook download contains **10,251** monthly observations through
+  September. Validated staged SQLite/JSON, independently recomputed all **153**
+  October–December forecast rows from their eligible prior-year observations, and
+  retained the unchanged RECS profile factors. Workbook and normalized-source hashes
+  are archived in `data/sources/refresh-20261129/manifest.json`.
+- Refreshed **3,366** Python/browser parity cases; **408** unsupported groups, **24**
+  corrupt payload cases, independent profiles, comparison-report geography labels,
+  rejected invalid inputs and missing/corrupt snapshot fallback checks all passed.
+  The previous actual snapshot is now the bundled fallback; requests for a month
+  absent from it are rejected rather than substituted with another month.
+- **22 public-API unit tests passed** after the refresh. Local browser checks
+  confirmed December apartment estimates of **429 and 519 kWh**, different
+  Northeast/U.S. support groups, annual error evidence and disabled downloads for
+  invalid profiles. Browser checks are not prospective-user research.
+- Official publishing build passed. Updated the pnpm pin to 11.25.0 and regenerated
+  its frozen lockfile with older allowed cross-spawn/baseline-browser-mapping
+  versions. Reviewed native build steps are allowlisted; supply-chain policies
+  remain enabled. Direct Node test commands passed after the dependency repair.
+- Published **Sites version 8**, source `7c2ffb7cd063636ffb7e235a704f7934c28f6881`.
+  Live browser confirmed the September source date, October–December choices and
+  the same December comparison values and evidence message.
+- The EIA API adapter still needs a personal key and live verification. This release
+  uses the verified workbook route; it is not an automatic scheduled refresh.
+- Monthly household validation and actual prospective-user testing remain pending.
+  No monthly household error range or participant findings are invented.
+
+See [John's report](../reports/john-final-review-20261129/report.md), the
+[refresh receipt](../reports/john-final-review-20261129/refresh-receipt.json), and the
+[focused final demonstration](final-demo.md).
+
+- Post-publication: **11 live HTTP checks passed**, including GET/POST estimation,
+  CORS, validation, health, OpenAPI and homepage. December MA apartment result
+  was 428.8151970507402 kWh from the active November 29 snapshot.
+- Final submission check: **247 selected files**, 63 Python sources, 41 JSON
+  files, 236 local documentation links and all 153 refreshed forecast rows passed.

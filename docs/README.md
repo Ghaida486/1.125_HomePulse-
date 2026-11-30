@@ -36,6 +36,13 @@ technologies, architecture, code, demo, risks and next steps.
 The project uses final survey weights for profile means. It does not claim to
 implement the guide's full replicate-weight uncertainty procedure.
 
+## Current final demonstration
+
+- [One renter’s decision: click-by-click demo](final-demo.md).
+- [John’s review: model choice, all-state errors and a new September check](../reports/john-final-review-20261129/report.md).
+- [Live workbook refresh provenance](../reports/john-final-review-20261129/refresh-receipt.json).
+- [Real-user test instructions](usability-test.md); no participant results yet.
+
 ## Evaluation evidence
 
 - [Abel-first annual household review](../reports/abel-household-review-20261129/report.md): independent reconstruction, apartment error distribution, named baselines and all home types.

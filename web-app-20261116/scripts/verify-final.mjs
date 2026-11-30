@@ -5,6 +5,12 @@ import {validateSnapshot,estimate} from '../public/model.js';
 import {loadSnapshot} from '../public/household-check.js';
 const data=JSON.parse(fs.readFileSync(new URL('../public/assets/homepulse-data.json',import.meta.url)));
 const month=data.metadata.estimate_months.at(-1);
+// Test the genuinely different saved snapshots, including a newly unsupported month on fallback.
+const savedFallback=JSON.parse(fs.readFileSync(new URL('../public/assets/homepulse-fallback.json',import.meta.url)));
+validateSnapshot(savedFallback);
+const fromFallback=await loadSnapshot(async path=>path.includes('fallback')?{ok:true,json:async()=>structuredClone(savedFallback)}:{ok:false},validateSnapshot);
+assert.equal(fromFallback.data.metadata.latest_eia_observation,savedFallback.metadata.latest_eia_observation);
+for(const m of data.metadata.estimate_months.filter(m=>!savedFallback.metadata.estimate_months.includes(m)))assert.throws(()=>estimate(savedFallback,'MA',m,5,1000));
 const a={state:'MA',kind:5,area:1000},b={state:'MA',kind:5,area:1800};
 const saved=JSON.stringify(data),both=compareProfiles(data,month,a,b);
 assert.equal(both.a.result.estimate_kwh,estimate(data,'MA',month,5,1000).estimate_kwh);
@@ -17,6 +23,14 @@ assert.throws(()=>comparisonReport(data,month,compareProfiles(data,month,{...a,a
 const report=comparisonReport(data,month,both);
 assert.equal(report.difference_b_minus_a_kwh,both.b.result.estimate_kwh-both.a.result.estimate_kwh);
 assert.equal(report.home_a.forecast_method,'same_month_three_year_mean');
+assert.equal(report.survey_comparability.same_geography,false);
+assert(report.limitations.some(x=>x.includes('different survey geographies')));
+assert.equal(comparisonReport(data,month,compareProfiles(data,month,a,a)).survey_comparability.same_geography,true);
+const [unsupportedKey]=Object.entries(data.profiles).find(([,p])=>p.unavailable);
+const [unsupportedState,unsupportedKind,unsupportedBand]=unsupportedKey.split('|');
+const unsupportedProfile={state:unsupportedState,kind:Number(unsupportedKind),area:[500,1000,1800,2200,3000,4000][data.size_bands.indexOf(unsupportedBand)]};
+assert.equal(compareProfiles(data,month,a,unsupportedProfile).difference_kwh,null);
+assert.throws(()=>comparisonReport(data,month,compareProfiles(data,month,a,unsupportedProfile)));
 let calls=[];
 const fallback=await loadSnapshot(async path=>{calls.push(path);return path.includes('fallback')?{ok:true,json:async()=>structuredClone(data)}:{ok:false};},validateSnapshot);
 assert.equal(fallback.fallback,true);assert.equal(calls.length,2);

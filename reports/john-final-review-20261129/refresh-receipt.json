@@ -1,0 +1,28 @@
+{
+  "status": "validated",
+  "snapshot": "20261129T232518720363Z-1e1ca74866",
+  "sha256": "1e1ca7486647904803d386e798646f5ccb5c38b1add73aecea2c61e75086a899",
+  "latest_observation": "2026-09",
+  "method": "same_month_three_year_mean",
+  "source_rows": 10251,
+  "forecast_rows": 153,
+  "source": {
+    "provider": "EIA",
+    "mode": "workbook",
+    "retrieved_at": "2026-11-29T23:25:17.712283+00:00"
+  },
+  "normalized_source_sha256": "18a32c107960ea603223371f6b275aa7547eac5b95c325260baa713a7603f0e0",
+  "completed_at": "2026-11-29T23:25:18.998757+00:00",
+  "download_url": "https://www.eia.gov/electricity/data/state/xls/861m/HS861M%202010-.xlsx",
+  "downloaded_workbook_sha256": "ac60d38ab6d0ab28093b123e11a696f3f62ecb8d68d3adcba000f797ef6a3ed6",
+  "previous_active_sha256": "f347c6a1375a870697aa32ed354a80a99a753adba6a17114a0eb27ea5451b422",
+  "recs_profiles_unchanged": true,
+  "promotion_scope": "Published Sites version 8; prior active snapshot bundled as fallback",
+  "publication": {
+    "version": 8,
+    "source_commit": "7c2ffb7cd063636ffb7e235a704f7934c28f6881",
+    "url": "https://homepulse-energy-planner.aljuhanighaida.chatgpt.site",
+    "status": "succeeded",
+    "published_at": "2026-11-30T00:23:22.735352+00:00"
+  }
+}

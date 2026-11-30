@@ -14,7 +14,7 @@ and covers September–November 2026.
 
 ## Run the website and public API together
 
-The static preview above does not serve API routes. Use Node 22.13+ and pnpm 10.11.0:
+The static preview above does not serve API routes. Use Node 22.13+ and pnpm 11.25.0:
 
 ```bash
 cd web-app-20261116

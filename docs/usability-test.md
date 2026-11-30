@@ -16,7 +16,7 @@ Do not explain the calculation before the tasks. Observe first; record any help 
 
 ## Tasks and neutral questions
 
-1. **Find an apartment estimate.** Choose Massachusetts, November 2026, an apartment
+1. **Find an apartment estimate.** Choose Massachusetts, December 2026, an apartment
    in a building with 5+ apartments, and 1,000 sq ft. Ask: “What does the result mean?
    What period and unit does it use? Is it a measurement, a bill, or an estimate?”
 2. **Find its evidence.** Ask: “Where does this estimate come from? Why did it use
@@ -38,7 +38,7 @@ Do not explain the calculation before the tasks. Observe first; record any help 
 - State residential forecasts and a survey-weighted annual household factor are combined.
 - The Massachusetts comparison has 17 matching records, below the support threshold;
   149 Northeast records support the selected profile. Count is evidence volume, not accuracy.
-- In the dated November snapshot, A is approximately 338 kWh and B 410 kWh. Values
+- In the November 29 snapshot for December, A is approximately 429 kWh and B 519 kWh. A uses Northeast records, while B expands to U.S. records. Values
   may change with later snapshots. The difference is not guaranteed savings.
 - Error evidence is annual and national by home type. It does not establish monthly
   error, apartment-specific accuracy or uncertainty in the difference between two homes.

@@ -7,6 +7,9 @@ data/README.md
 data/source-manifest.json
 data/sources/eia_monthly_state_sales.xlsx
 data/sources/monthly_residential_sales_2010_2026.csv
+data/sources/refresh-20261129/eia_monthly_state_sales.xlsx
+data/sources/refresh-20261129/manifest.json
+data/sources/refresh-20261129/monthly_residential_sales_2010_2026.csv
 docs/README.md
 docs/architecture.md
 docs/code-walkthrough.md
@@ -15,6 +18,7 @@ docs/data-and-cleaning.md
 docs/data-refresh.md
 docs/evaluation.md
 docs/feedback-response-20261114.md
+docs/final-demo.md
 docs/final-evaluation-protocol.json
 docs/final-feedback-response.md
 docs/final-verification.md
@@ -98,6 +102,12 @@ reports/household-validation-20261115/run-manifest-before-results.json
 reports/household-validation-20261115/split-audit.json
 reports/household-validation-20261115/subgroup-household-metrics.csv
 reports/household-validation-20261115/summary.json
+reports/john-final-review-20261129/refresh-receipt.json
+reports/john-final-review-20261129/refreshed-forecasts.csv
+reports/john-final-review-20261129/report.md
+reports/john-final-review-20261129/september-review.json
+reports/john-final-review-20261129/september-state-errors.csv
+reports/john-final-review-20261129/september-state-errors.png
 reports/monthly/accuracy-check-20261114/accuracy-results.json
 reports/monthly/accuracy-check-20261114/accuracy-review.md
 reports/monthly/accuracy-check-20261114/actual-versus-predicted.png
@@ -117,13 +127,16 @@ requirements-lock.txt
 scripts/audit_annual_households.py
 scripts/build_monthly.py
 scripts/check_monthly_households.py
+scripts/check_refreshed_snapshot.py
 scripts/check_submission.py
 scripts/configure_eia_key.py
 scripts/download_monthly_sources.py
 scripts/evaluate_final.py
 scripts/make_final_evidence.py
+scripts/make_john_review.py
 scripts/make_overall_graph.py
 scripts/refresh_snapshot.py
+scripts/review_saved_state_forecasts.py
 src/homepulse/__init__.py
 src/homepulse/cli.py
 src/homepulse/config.py
@@ -161,6 +174,7 @@ tests/test_peer_matching.py
 tests/test_pipeline.py
 tests/test_practical.py
 tests/test_refresh.py
+tests/test_saved_forecast_review.py
 web-app-20261116/.gitignore
 web-app-20261116/.npmrc
 web-app-20261116/README.md
@@ -182,6 +196,7 @@ web-app-20261116/lib/vite-raw.d.ts
 web-app-20261116/next.config.ts
 web-app-20261116/package.json
 web-app-20261116/pnpm-lock.yaml
+web-app-20261116/pnpm-workspace.yaml
 web-app-20261116/public/app.js
 web-app-20261116/public/assets/homepulse-data.json
 web-app-20261116/public/assets/homepulse-fallback.json

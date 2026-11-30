@@ -133,7 +133,14 @@ def main():
             "Unexpected snapshot coverage")
     require(not any(k in data for k in ("households", "raw_recs", "DOEID")),
             "Unexpected household-level export")
-    forecasts = {(r["state"], r["month"]): r for r in read_csv("reports/monthly/state-forecasts.csv")}
+    # Historical comparison stays frozen. Current production comes from a separately
+    # archived, checked refresh, which may include newer observed months.
+    refresh_manifest = load_json("data/sources/refresh-20261129/manifest.json")
+    for entry in refresh_manifest["files"]:
+        require(entry["path"] in listed, "Refresh source omitted from upload")
+        require(hashlib.sha256((ROOT/entry["path"]).read_bytes()).hexdigest() == entry["sha256"],
+                "Refresh source hash mismatch")
+    forecasts = {(r["state"], r["month"]): r for r in read_csv("reports/john-final-review-20261129/refreshed-forecasts.csv")}
     require(len(forecasts) == len(data["forecasts"]) == 153, "Missing production forecasts")
     for row in data["forecasts"]:
         reference = forecasts[(row["state"], row["month"])]

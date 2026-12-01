@@ -8,6 +8,13 @@ provide the existing browser planner. Python/SQLite preparation remains offline.
 · [API playground](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/developers)
 · [OpenAPI contract](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/api/openapi.json)
 
+## Optional local property photos
+
+`public/home-photo.js` provides file selection, mobile camera capture, local resizing,
+preview and removal. Estimate and comparison controllers keep separate in-memory
+photo references. Images are never sent to the API or saved in browser storage; reload
+clears them. Home type is selected manually and all calculation inputs remain unchanged.
+
 ## Run locally
 
 Use Node.js 22.13+ and pnpm 11.25.0. From this directory:

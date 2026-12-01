@@ -1,3 +1,4 @@
+import {mountHomePhoto, renderHomeReference} from './home-photo.js';
 import {homeArt, mountHomeChoices, selectHomeChoice} from './home-visuals.js';
 import {estimate, validateSnapshot} from './model.js';
 import {setupComparison} from './compare.js';
@@ -8,7 +9,7 @@ const nf = new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
 const monthName = value => new Date(value.slice(0,7)+'-15T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'});
 const shortMonth = value => new Date(value.slice(0,7)+'-15T12:00:00').toLocaleDateString('en-US',{month:'short',year:'numeric'});
 const mint='#69e7c0',blue='#82b6ff',orange='#efa87c',muted='#9bb1c4';
-let evaluation,data,current,comparison,page='estimate',mapReady=false;
+let evaluation,data,current,comparison,homePhoto,page='estimate',mapReady=false;
 const config={responsive:true,displaylogo:false,displayModeBar:false,scrollZoom:false,topojsonURL:new URL('./assets/',location.href).href};
 const layout={paper_bgcolor:'transparent',plot_bgcolor:'transparent',font:{family:'Arial, sans-serif',color:muted,size:13},margin:{t:18,b:52,l:60,r:18},xaxis:{gridcolor:'#29384a',zeroline:false},yaxis:{gridcolor:'#29384a',zeroline:false},legend:{orientation:'h',y:-.25,x:0,font:{size:12}},hoverlabel:{bgcolor:'#203449',font:{color:'#edf4fb'}},autosize:true};
 function chart(id,traces,overrides={}){return Plotly.react($(id),traces,structuredClone({...layout,...overrides}),{...config})}
@@ -44,7 +45,7 @@ function renderOutlook(state){
  });
 }
 function update(){const state=$('state').value,kind=Number($('home-type').value),area=Number($('area').value),month=$('month').value;
- selectHomeChoice($('home-type-cards'),kind);$('result-home-art').innerHTML=homeArt(kind);$('home-help').textContent=descriptions[kind];$('state-chip').textContent=state;$('area-metric').textContent=Number.isFinite(area)&&area>0?'≈ '+nf.format(area*.092903)+' m²':'';
+ selectHomeChoice($('home-type-cards'),kind);renderHomeReference($('result-home-art'),kind,homePhoto?.get());$('home-help').textContent=descriptions[kind];$('state-chip').textContent=state;$('area-metric').textContent=Number.isFinite(area)&&area>0?'≈ '+nf.format(area*.092903)+' m²':'';
  $('result-month').textContent=shortMonth(month);$('result-location').textContent=data.states[state].name;$('result-profile').textContent=data.home_types[kind]+' · '+nf.format(area)+' sq ft';
  $('form-error').hidden=true;$('area').removeAttribute('aria-invalid');renderOutlook(state);
  try{current=estimate(data,state,month,kind,area);$('result-kwh').textContent=nf.format(current.estimate_kwh);$('download').disabled=false;$('compare-current').disabled=false;
@@ -57,6 +58,7 @@ function download(){if(!current)return;const report={project:'HomePulse',descrip
 try{const loaded=await loadSnapshot(fetch,validateSnapshot);data=loaded.data; if(loaded.fallback){$('fallback-status').hidden=false;}
  evaluation=await loadAnnualEvidence(fetch);stateOptions($('state'));data.metadata.estimate_months.forEach(x=>$('month').add(new Option(monthName(x),x)));$('month').value=data.metadata.estimate_months.at(-1);
  comparison=setupComparison(data,evaluation,chart);
+ homePhoto=mountHomePhoto($('home-photo'),{onChange:photo=>renderHomeReference($('result-home-art'),Number($('home-type').value),photo)});
  mountHomeChoices($('home-type-cards'),kind=>{$('home-type').value=String(kind);update()});
  $('intro-home-a').innerHTML=homeArt(2);$('intro-home-b').innerHTML=homeArt(5);$('intro-home-c').innerHTML=homeArt(3);
  document.querySelectorAll('[data-preset]').forEach(button=>button.addEventListener('click',()=>{
@@ -65,7 +67,7 @@ try{const loaded=await loadSnapshot(fetch,validateSnapshot);data=loaded.data; if
  }));
  $('compare-current').addEventListener('click',()=>{
    if(!current)return;
-   comparison.setHomeA({state:current.state,kind:current.kind,area:current.area_sqft},current.month);
+   comparison.setHomeA({state:current.state,kind:current.kind,area:current.area_sqft},current.month,homePhoto.get());
    go('compare');window.scrollTo({top:0,behavior:'auto'});
  });
  $('snapshot-status').textContent=`Data through ${monthName(data.metadata.latest_eia_observation)} · Snapshot ${data.snapshot_date} · Seasonal-average method`;

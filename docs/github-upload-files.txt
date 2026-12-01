@@ -48,6 +48,7 @@ docs/midpoint/recording-checklist.txt
 docs/midpoint/video-script.md
 docs/midpoint/video-timing.json
 docs/monthly-household-validation.md
+docs/property-photos.md
 docs/public-api.md
 docs/raleigh-billing-evaluation.md
 docs/references/recs2020_codebook_v7.xlsx
@@ -272,6 +273,7 @@ web-app-20261116/public/developers.html
 web-app-20261116/public/developers.js
 web-app-20261116/public/evidence-view.js
 web-app-20261116/public/favicon.svg
+web-app-20261116/public/home-photo.js
 web-app-20261116/public/home-visuals.js
 web-app-20261116/public/household-check.js
 web-app-20261116/public/index.html

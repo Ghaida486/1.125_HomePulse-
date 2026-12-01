@@ -462,25 +462,15 @@ Open annual accuracy evidence and download both profiles with their assumptions.
 
 ![Two-home comparison](docs/images/demo/07-compare-two-homes.jpg)
 
-### Photo-assisted home selection
+### Visual home-type selection
 
-Buyers and renters can upload an exterior photo in Estimate or either comparison card.
-The server-side recognition implementation suggests detached, attached/townhouse,
-mobile/manufactured, apartment, or unknown. The visitor confirms a suggestion before
-it changes the calculation. Apartment buildings need the visitor to choose **2–4** or
-**5+ apartments**; the system does not guess a building’s exact unit count.
-
-The photo follows **Compare this home** into Home A. Each card can independently
-change/remove its photo. HomePulse keeps previews only in tab memory and excludes
-photos from JSON downloads. When connected, recognition sends a resized image to
-OpenAI through the server; the UI explains this before upload. It does not infer
-location, size or electricity use, or improve the validation of the numeric estimate.
-
-**Activation status:** the code and automated checks are ready. Hosted recognition
-still requires a server secret and available API credits; a successful live classification
-has not yet been verified. When the key is absent the published form clearly reports
-that recognition is not connected, while manual selection and photo previews work.
-See [photo implementation, setup and checks](docs/property-photos.md).
+Choose an illustrated button for a detached house, townhouse, apartment or
+manufactured/mobile home. The apartment options distinguish buildings containing
+**2–4** and **5+ apartments**; enter the floor area of your own unit. The selected
+type updates the illustration and planning estimate. **Compare this home** carries
+the state, month, home type and size into Home A, and both comparison cards retain
+their home-type selectors and illustrations. Photo uploads and automatic image
+recognition have been removed from the app.
 
 ### 5.8 Use the public API from another application
 

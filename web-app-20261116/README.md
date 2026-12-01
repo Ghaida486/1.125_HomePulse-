@@ -96,37 +96,13 @@ bundled saved data. EIA live retrieval still requires the owner's personal key.
 Plotly.js retains its MIT license header. U.S. boundary data are bundled from Plotly.
 HomePulse is Ghaida Aljuhani's MIT 1.125 project, not an EIA product.
 
-## Photo-assisted home selection
+## Visual home selection
 
-The Estimate form and both comparison cards accept an exterior photo. The server-only
-`POST /api/home-type` route uses OpenAI Responses with `gpt-4.1-mini` and a strict
-category schema. A suggestion needs the visitor’s confirmation before changing the
-home-type input. Apartment photos require a separate choice of 2–4 or 5+ apartments
-in the building. Interiors and unclear photos leave selection manual. Classification
-does not infer size, state or electricity use, and does not validate the energy estimate.
+The Estimate form uses illustrated buttons for detached houses, townhouses,
+apartments in buildings with 2–4 or 5+ units, and manufactured/mobile homes.
+Selecting a button updates the home type, illustration and planning estimate.
+Apartment counts describe the building; visitors enter their own unit’s floor area.
+**Compare this home** carries the state, month, home type and size into Home A.
+Both comparison cards retain their home-type selectors and matching illustrations.
 
-`GET /api/home-type` returns only whether the service has a configured key. If it is
-not connected, the UI keeps reference-photo uploads and manual type selection usable.
-The deployed recognition service needs `OPENAI_API_KEY` configured as a **server
-secret** and an API account with available credits. Adding a local file does not
-configure production. A real successful classification remains to be verified after
-hosted configuration and credit activation; automated tests use mocked provider responses.
-
-For local development, put `OPENAI_API_KEY` in the ignored `.env.local`, protect it
-with file permissions `600`, and run `pnpm dev`. Do not prefix it with `VITE_` or
-`NEXT_PUBLIC_`. For hosting, configure the same key through the hosting platform’s
-secret settings and redeploy. Never upload `.env.local` to GitHub or public assets.
-
-The browser resizes and re-encodes uploads before sending them; HomePulse does not
-persist the images. The upstream request uses `store: false`; this does not override
-the provider’s abuse-monitoring/data-retention policy. The UI discloses the upload.
-The handler rejects cross-origin requests, remote image URLs, oversized images and
-invalid image signatures; bounds request time/output; and returns safe errors.
-Its 6-per-client / 60-total-per-hour limiter is **per Worker isolate**, so it is a
-best-effort abuse control, not a global cost cap. Configure provider project limits
-and monitoring before broad use. No photos are included in JSON reports.
-
-Code: `public/home-photo.js`, `lib/home-type-recognition.mjs`,
-`app/api/home-type/route.ts`. Tests: `tests/home-type-recognition.test.mjs` and
-`tests/home-photo.test.mjs` (19 checks including confirmation, unit-band selection,
-unknown results, validation, throttling and failure fallback).
+There is no photo upload or image-recognition service in the app.

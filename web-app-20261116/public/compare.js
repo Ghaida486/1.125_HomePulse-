@@ -1,4 +1,4 @@
-import {mountHomePhoto, renderHomeReference} from './home-photo.js';
+import {homeArt} from './home-visuals.js';
 import {estimate} from './model.js';
 import {renderHouseholdCheck} from './household-check.js';
 const $=id=>document.getElementById(id);
@@ -31,12 +31,10 @@ export function setupComparison(data,evidence,chart) {
   const month=$('compare-month');
   data.metadata.estimate_months.forEach(m=>month.add(new Option(new Date(m+'-15T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'}),m)));
   month.value=data.metadata.estimate_months.at(-1);
-  const photos={};
   for(const id of ['a','b']){
     const card=document.createElement('article');card.className='panel comparison-home';
-    card.innerHTML=`<div class="compare-card-heading"><div><p class="eyebrow">HOME ${id.toUpperCase()}</p><h2>${id==='a'?'Your first option':'Your second option'}</h2></div><div class="compare-home-art" id="${id}-art" aria-hidden="true"></div></div><label>State or district<select id="${id}-state"></select></label><div id="${id}-photo"></div><label>Home type<select id="${id}-kind"></select></label><p class="field-help">Apartment counts describe the building, not the number of bedrooms.</p><label>Your unit’s floor area (sq ft)<input id="${id}-area" type="number" min="200" max="15000" step="1" value="${id==='a'?1000:1800}"></label><p class="compare-value" id="${id}-value" aria-live="polite"></p><p id="${id}-profile" class="compare-profile-summary"></p><p id="${id}-support"></p><p class="field-help" id="${id}-match"></p><details><summary>Annual accuracy evidence</summary><div id="${id}-evidence" class="household-check"></div></details>`;
+    card.innerHTML=`<div class="compare-card-heading"><div><p class="eyebrow">HOME ${id.toUpperCase()}</p><h2>${id==='a'?'Your first option':'Your second option'}</h2></div><div class="compare-home-art" id="${id}-art" aria-hidden="true"></div></div><label>State or district<select id="${id}-state"></select></label><label>Home type<select id="${id}-kind"></select></label><p class="field-help">Apartment counts describe the building, not the number of bedrooms.</p><label>Your unit’s floor area (sq ft)<input id="${id}-area" type="number" min="200" max="15000" step="1" value="${id==='a'?1000:1800}"></label><p class="compare-value" id="${id}-value" aria-live="polite"></p><p id="${id}-profile" class="compare-profile-summary"></p><p id="${id}-support"></p><p class="field-help" id="${id}-match"></p><details><summary>Annual accuracy evidence</summary><div id="${id}-evidence" class="household-check"></div></details>`;
     $('compare-profiles').append(card);
-    photos[id]=mountHomePhoto($(id+'-photo'),{label:'Home '+id.toUpperCase(),onConfirm:kind=>{$(id+'-kind').value=String(kind);update()},onChange:photo=>renderHomeReference($(id+'-art'),Number($(id+'-kind').value),photo,'Home '+id.toUpperCase())});
     Object.entries(data.states).sort((a,b)=>a[1].name.localeCompare(b[1].name)).forEach(([key,info])=>$(id+'-state').add(new Option(info.name,key)));
     Object.entries(data.home_types).forEach(([key,label])=>$(id+'-kind').add(new Option(label,key)));
     $(id+'-state').value='MA';$(id+'-kind').value='5';
@@ -50,7 +48,7 @@ export function setupComparison(data,evidence,chart) {
     $('compare-period').textContent=`${month.selectedOptions[0].textContent} · Data snapshot: ${data.snapshot_date} · HomePulse planning comparison`; 
     for(const id of ['a','b']){
       const r=current[id].result;
-      const selected=profile(id);renderHomeReference($(id+'-art'),selected.kind,photos[id].get(),'Home '+id.toUpperCase());
+      const selected=profile(id);$(id+'-art').innerHTML=homeArt(selected.kind);
       $(id+'-profile').textContent=`${data.states[selected.state].name} · ${data.home_types[selected.kind]} · ${number(selected.area)} sq ft`; 
       $(id+'-area').removeAttribute('aria-invalid');
       $(id+'-value').textContent=r?`${number(r.estimate_kwh)} kWh / month`:'Estimate unavailable';
@@ -75,11 +73,10 @@ export function setupComparison(data,evidence,chart) {
   $('compare-print').addEventListener('click',()=>{if(current && current.difference_kwh!==null)window.print()});
   update();
   return {
-    setHomeA(profile,selectedMonth,photo=null){
+    setHomeA(profile,selectedMonth){
       if(!data.metadata.estimate_months.includes(selectedMonth))throw new Error('Choose an available comparison month.');
       month.value=selectedMonth;
       $('a-state').value=profile.state;$('a-kind').value=String(profile.kind);$('a-area').value=String(profile.area);
-      photos.a.set(photo);
       update();
     }
   };

@@ -6,8 +6,8 @@ Updated December 1, 2026
 
 [Open the working app](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/) · [Installation and reproduction](docs/setup.md) · [Detailed architecture](docs/architecture.md) · [Supporting documents](docs/README.md)
 
-**Final presentation:** [PowerPoint with speaker notes](docs/final/HomePulse_Deliverable_3_Final.pptx) · [Slides-only PDF](docs/final/HomePulse_Deliverable_3_Final.pdf) · [Timed narration and demo clicks](docs/final/HomePulse_Final_5_Minute_Script.txt).
-The recording plan is **5:20 total, including a 70-second live app demo from 3:35 to 4:45**. The final video has not yet been recorded; the midpoint recording below is historical.
+**Final presentation:** [PowerPoint with speaker notes](docs/final/HomePulse_Deliverable_3_Final.pptx) · [Slides-only PDF](docs/final/HomePulse_Deliverable_3_Final.pdf) · [Timed narration and demo clicks](docs/final/HomePulse_Final_5_Minute_Script.txt) · [Narration only for Google Vids](docs/final/HomePulse_Google_Vids_Narration.txt).
+The recording plan is **5:25 total, including a 70-second live app demo from 3:40 to 4:50**. The final video has not yet been recorded; the midpoint recording below is historical.
 
 ### What improved since the midpoint
 
@@ -545,9 +545,9 @@ connect those changes to a renter's decision and include a one-minute live demo.
 - No prospective-user study was conducted; it was omitted from the final scope at
   the project owner's request. No participant findings are claimed.
 
-**Recording handoff:** the [5:20 script](docs/final/HomePulse_Final_5_Minute_Script.txt)
-reserves 3:35–4:45 for the app. Record that segment separately if preferred, then
-merge it at the slide 9 cue. Add the final video link after recording; the existing
+**Recording handoff:** the [5:25 script](docs/final/HomePulse_Final_5_Minute_Script.txt)
+reserves 3:40–4:50 for the app. Record that segment separately if preferred, then
+merge it at the slide 10 cue. Add the final video link after recording; the existing
 YouTube link is the midpoint video.
 
 Further development would test untouched state periods and broader monthly household

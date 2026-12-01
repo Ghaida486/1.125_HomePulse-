@@ -1,0 +1,35 @@
+SLIDE 1
+Hi, I’m Ghaida Aljuhani. HomePulse helps U.S. renters and home seekers explore electricity use before they have a home’s bills.
+
+SLIDE 2
+Imagine comparing apartments without access to electricity bills. HomePulse uses location, month, home type and size to create a planning estimate. It shows the supporting survey homes and lets you compare options. Here is what improved since the midpoint.
+
+SLIDE 3
+Since the midpoint, I selected the forecast with lower overall error and strengthened the household evaluation. The website now compares two homes and exports results. I also implemented checked data refresh and a public API. Here is the data supporting those changes.
+
+SLIDE 4
+Monthly EIA data gives residential electricity sales and account counts by state. RECS twenty-twenty provides home characteristics, annual electricity use and survey weights. Pandas checks dates, units and coverage. Monthly data supplies the state pattern, while survey profiles provide the household adjustment.
+
+SLIDE 5
+Python and pandas prepare the data, with SQLite storing observations and forecasts. Scikit-learn and XGBoost support evaluation, while the selected seasonal method supplies public forecasts. Validated snapshots feed the website and API. Both share one JavaScript calculation and saved fallback data. HTML, CSS and Plotly provide the interface and charts. Streamlit is the earlier local prototype. These are the code decisions behind it.
+
+SLIDE 6
+First, the seasonal forecast averages the same month in the previous three years. A test changes later records and confirms that earlier inputs stay unchanged. Second, the survey matcher expands from state to region to the U.S. until it has enough support. Third, the calculation converts forecast state sales into kilowatt-hours per residential account, then applies the survey profile factor. The website and API use the same function, so the calculation stays consistent across both.
+
+SLIDE 7
+The README explains the project, data, architecture and results. The Python folder contains preparation and matching. The web-app folder contains the interface and shared calculation. Tests check behavior, reports show measured errors, and the setup guide explains how to run HomePulse.
+
+SLIDE 8
+The seasonal method had lower historical error: five point three six percent, compared with six point zero nine for XGBoost. It performed better in forty-eight of fifty-one state-level areas. But September’s follow-up errors increased for both methods, and results vary by state. That is why I choose the simpler method for users and show these comparisons. A strong state score does not establish accuracy for an individual home.
+
+SLIDE 9
+I checked annual household answers kept out of the calculation. For buildings with five or more apartments, the average annual miss was two thousand five hundred thirteen kilowatt-hours, versus four thousand two hundred sixteen for the regional baseline. Overall improvement missed the fifteen-percent goal. A separate check of one hundred thirty-five bills found average error of about two hundred sixty-six kilowatt-hours per bill and a negative R-squared. Monthly household accuracy remains uncertain. Now I’ll show the app.
+
+SLIDE 10
+Here is HomePulse. I’ll choose Massachusetts and December, then an apartment in a building with five or more apartments. The size is for my own unit. At one thousand square feet, the estimate is about four hundred twenty-nine kilowatt-hours. The evidence shows that seventeen Massachusetts homes were too few, so the comparison expanded to one hundred forty-nine across the Northeast. Now I’ll compare an eighteen-hundred-square-foot apartment. Its estimate is about five hundred nineteen. This profile uses a national group of ninety-one homes. The different groups make this an approximate planning comparison. I can open the annual error evidence, then print or download the comparison. Let’s return to how updates work.
+
+SLIDE 11
+Data updates are checked and archived before local promotion. Publishing is a separate step, and the app can use saved fallback data. The workbook refresh is verified. The EIA API adapter is tested, but live retrieval still needs a personal key. Separately, the public HomePulse API is live, allowing other applications to request the same estimates.
+
+SLIDE 12
+HomePulse connects a renter’s decision to a working comparison tool, a traceable calculation and visible evidence. Thank you.

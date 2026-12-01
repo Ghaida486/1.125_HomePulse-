@@ -2,13 +2,17 @@ HOMEPULSE FINAL PROJECT — RECORDING SCRIPT
 Ghaida Aljuhani / MIT 1.125
 Updated December 1, 2026
 
-Target 5:20 INCLUDING the 70-second live demo on slide 9. Maximum requested length: 5:30. Rehearse once and leave room for clicks. The PDF contains slides only. PowerPoint includes all narration, actions and sources in speaker notes.
+Target: 5:25 INCLUDING the 70-second app demo. Maximum requested length: 5:30.
+12 slides. Slide 10 is replaced by the live app recording from 3:40 to 4:50.
 
 Website: https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/
 Repository: https://github.com/Ghaida486/1.125_HomePulse-
 
 RECORDING SETUP
-Record slides 1–8, then a separate 70-second app screen recording, then slides 10–11. Replace slide 9’s timed segment with the app clip when merging. Do not add the demo after the full slide recording. Read only SAY. SHOW / ACTIONS and sources are private recording guidance.
+Record slides 1–9, the separate 70-second app demonstration, then slides 11–12. Replace slide 10 with the app clip when assembling the video. Do not add the demo after a full-length slide recording. Read only SAY. Rehearse once and check the final length.
+
+GOOGLE VIDS OPTION
+The separate narration-only file contains just the spoken text, grouped by slide. Paste one slide’s paragraph at a time into your chosen narration or script tool. Keep the app demonstration visible during its narration. If your Google account has AI avatars, a small avatar can introduce and close the video; keep it away from diagrams, code and charts. Use your own recording or voiceover for the app demo. Google’s documented AI-avatar clip limit is 60 seconds, so the 70-second demo should use voiceover or two clips. Feature availability depends on the account. See https://support.google.com/docs/answer/16334946?hl=en .
 
 SLIDE 1 / 0:00–0:10 / 10 sec
 SAY
@@ -24,49 +28,56 @@ Imagine comparing apartments without access to electricity bills. HomePulse uses
 SHOW / ACTIONS
 Point to the four inputs. The photograph is a conceptual illustration, not a study participant. Transition: “Here is what changed since the midpoint.”
 
-SLIDE 3 / 0:30–0:55 / 25 sec
+SLIDE 3 / 0:30–0:50 / 20 sec
 SAY
-I made the forecast comparison central and selected the method with lower overall error. I added stronger household evaluation, including actual bills. The website now compares two homes and exports the results. I also implemented a checked data-refresh workflow and a public API. These are working features. Household accuracy remains a separate question, which I’ll show shortly.
+Since the midpoint, I selected the forecast with lower overall error and strengthened the household evaluation. The website now compares two homes and exports results. I also implemented checked data refresh and a public API. Here is the data supporting those changes.
 
 SHOW / ACTIONS
 Read across the before-and-after rows. The annual diagnostic and support trail existed at midpoint; the independent reconstruction and billing-period study extend them. No prospective-user study was conducted. Transition: “Here is the data behind those changes.”
 
-SLIDE 4 / 0:55–1:15 / 20 sec
+SLIDE 4 / 0:50–1:10 / 20 sec
 SAY
 Monthly EIA data gives residential electricity sales and account counts by state. RECS twenty-twenty provides home characteristics, annual electricity use and survey weights. Pandas checks dates, units and coverage. Monthly data supplies the state pattern, while survey profiles provide the household adjustment.
 
 SHOW / ACTIONS
 Point left, then right. Do not describe annual survey observations as monthly bills.
 
-SLIDE 5 / 1:15–1:50 / 35 sec
+SLIDE 5 / 1:10–1:40 / 30 sec
 SAY
-This is the implemented architecture. Python and pandas prepare the data, with SQLite storing observations and forecasts. Scikit-learn and XGBoost support the comparison, but the selected seasonal method supplies the public forecasts. Validated, dated snapshots feed the website and API. Both share the same JavaScript calculation, with a saved fallback if the active data fails checks. HTML, CSS and Plotly provide the interface and charts. Streamlit remains the earlier local prototype. Next are the code decisions that make this work.
+Python and pandas prepare the data, with SQLite storing observations and forecasts. Scikit-learn and XGBoost support evaluation, while the selected seasonal method supplies public forecasts. Validated snapshots feed the website and API. Both share one JavaScript calculation and saved fallback data. HTML, CSS and Plotly provide the interface and charts. Streamlit is the earlier local prototype. These are the code decisions behind it.
 
 SHOW / ACTIONS
 Trace the offline row, then the published snapshot and shared model.js. The browser calculates locally. Other applications call the Worker API. XGBoost is an evaluated comparator, not the production method. The compact diagram groups the same components as the README. Do not imply that the browser calls the Worker for every estimate.
 
-SLIDE 6 / 1:50–2:25 / 35 sec
+SLIDE 6 / 1:40–2:15 / 35 sec
 SAY
 First, the seasonal forecast averages the same month in the previous three years. A test changes later records and confirms that earlier inputs stay unchanged. Second, the survey matcher expands from state to region to the U.S. until it has enough support. Third, the calculation converts forecast state sales into kilowatt-hours per residential account, then applies the survey profile factor. The website and API use the same function, so the calculation stays consistent across both.
 
 SHOW / ACTIONS
-Left and right are exact core excerpts with line breaks adjusted. Middle summarizes the matching policy, not verbatim Python. Transition: “Evaluation changed which method I chose for users.”
+Left and right are exact core excerpts with line breaks adjusted. Middle summarizes the matching policy, not verbatim Python. Transition: “Here is where that implementation lives in GitHub.”
 
-SLIDE 7 / 2:25–2:55 / 30 sec
+SLIDE 7 / 2:15–2:35 / 20 sec
+SAY
+The README explains the project, data, architecture and results. The Python folder contains preparation and matching. The web-app folder contains the interface and shared calculation. Tests check behavior, reports show measured errors, and the setup guide explains how to run HomePulse.
+
+SHOW / ACTIONS
+Use this slide to point to the real repository folders. No separate browser walkthrough is needed in the timed video. Transition: “Those reports explain my choice of forecasting method.”
+
+SLIDE 8 / 2:35–3:05 / 30 sec
 SAY
 The seasonal method had lower historical error: five point three six percent, compared with six point zero nine for XGBoost. It performed better in forty-eight of fifty-one state-level areas. But September’s follow-up errors increased for both methods, and results vary by state. That is why I choose the simpler method for users and show these comparisons. A strong state score does not establish accuracy for an individual home.
 
 SHOW / ACTIONS
 Mint is the production method. WAPE = sum of absolute errors divided by sum of actual sales. Historical method selection followed review of that period; September is a one-month follow-up, not a universal win. Transition: “Households need their own evaluation.”
 
-SLIDE 8 / 2:55–3:35 / 40 sec
+SLIDE 9 / 3:05–3:40 / 35 sec
 SAY
-For households, I checked annual answers kept out of the calculation. For buildings with five or more apartments, the average annual miss was two thousand five hundred thirteen kilowatt-hours, versus four thousand two hundred sixteen for the regional baseline. Overall improvement was ten point six percent, below the fifteen-percent goal. I also checked one hundred thirty-five bills from twenty-seven Raleigh homes. Average error was about two hundred sixty-six kilowatt-hours per bill, and R-squared was negative. Monthly household accuracy remains uncertain. Here is how the app communicates the estimate.
+I checked annual household answers kept out of the calculation. For buildings with five or more apartments, the average annual miss was two thousand five hundred thirteen kilowatt-hours, versus four thousand two hundred sixteen for the regional baseline. Overall improvement missed the fifteen-percent goal. A separate check of one hundred thirty-five bills found average error of about two hundred sixty-six kilowatt-hours per bill and a negative R-squared. Monthly household accuracy remains uncertain. Now I’ll show the app.
 
 SHOW / ACTIONS
 Annual results are a retrospective frozen-split diagnostic, not a newly untouched confirmation. Chart includes mobile homes, which did not beat the regional baseline. Raleigh evidence is 2013 attached gas-heated homes and exact billing periods. Do not divide annual MAE by 12. Transition: “Now I’ll show how a renter uses this evidence.”
 
-SLIDE 9 / 3:35–4:45 / 70 sec
+SLIDE 10 / 3:40–4:50 / 70 sec
 SAY
 Here is HomePulse. I’ll choose Massachusetts and December, then an apartment in a building with five or more apartments. The size is for my own unit. At one thousand square feet, the estimate is about four hundred twenty-nine kilowatt-hours. The evidence shows that seventeen Massachusetts homes were too few, so the comparison expanded to one hundred forty-nine across the Northeast. Now I’ll compare an eighteen-hundred-square-foot apartment. Its estimate is about five hundred nineteen. This profile uses a national group of ninety-one homes. The different groups make this an approximate planning comparison. I can open the annual error evidence, then print or download the comparison. Let’s return to how updates work.
 
@@ -77,27 +88,27 @@ Before recording: open https://homepulse-energy-planner.aljuhanighaida.chatgpt.s
 12–27 sec: point to 429 kWh and 149 Northeast comparison homes. Open the calculation/matching evidence to show 17 Massachusetts homes was too little support.
 27–43 sec: click Compare this home. Set Home B to Massachusetts, apartment 5+, 1800 sq ft. Show 519 kWh and the U.S. group of 91 homes.
 43–57 sec: explain the different comparison groups. Open Annual accuracy evidence for Home A.
-57–70 sec: point to Print comparison and Download comparison data, then return to slide 10. Avoid opening a print dialog on camera.
+57–70 sec: point to Print comparison and Download comparison data, then return to slide 11. Avoid opening a print dialog on camera.
 Leave roughly 10–12 seconds for clicking within the narration. Values were verified December 1 using the November 29 snapshot. Use the current page, with visual home type buttons and no photo-upload section. The app rounds a full-precision difference to 91 kWh, while its displayed home estimates round separately. Avoid subtracting rounded bars aloud.
 
-SLIDE 10 / 4:45–5:10 / 25 sec
+SLIDE 11 / 4:50–5:15 / 25 sec
 SAY
 Data updates are checked and archived before local promotion. Publishing is a separate step, and the app can use saved fallback data. The workbook refresh is verified. The EIA API adapter is tested, but live retrieval still needs a personal key. Separately, the public HomePulse API is live, allowing other applications to request the same estimates.
 
 SHOW / ACTIONS
 Trace the four update stages. Local atomic promotion does not publish the website automatically. Distinguish the implemented and tested EIA adapter (authenticated live retrieval pending) from the deployed HomePulse API. Updates are manually triggered. Transition: “To close, here is what HomePulse contributes.”
 
-SLIDE 11 / 5:10–5:20 / 10 sec
+SLIDE 12 / 5:15–5:25 / 10 sec
 SAY
 HomePulse connects a renter’s decision to a working comparison tool, a traceable calculation and visible evidence. Thank you.
 
 SHOW / ACTIONS
-Close on the app’s practical purpose. No extra demo after this slide. The complete target is 5:20, leaving a 10-second buffer below 5:30. No prospective-user study was performed.
+Close on the app’s practical purpose. No extra demo after this slide. Total planned duration is 5:25, leaving five seconds below 5:30. No prospective-user study was performed.
 
-PRESENTATION CHECK
+PRESENTATION REMINDERS
 • Seasonal average is the production state forecast. XGBoost is an evaluated comparator.
 • Annual errors stay annual. Bill-study errors use actual billing periods. Neither establishes nationwide monthly household accuracy.
-• The current home outputs are planning scenarios, not measured bills or guaranteed savings.
+• Home outputs are planning scenarios, not measured bills or guaranteed savings.
 • No prospective-user study was performed.
-• Workbook refresh and fallback are verified. EIA authenticated live retrieval remains pending. Public HomePulse API is a separate live service.
+• Workbook refresh and fallback are verified. Live authenticated EIA retrieval remains pending. The public HomePulse API is separate and live.
 • This is the user-requested extended final presentation. The instructors’ earlier email suggested approximately 3.5 minutes.

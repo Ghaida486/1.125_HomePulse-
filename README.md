@@ -2,7 +2,7 @@
 
 **Household electricity planning · Final project**  
 Ghaida Aljuhani · MIT 1.125: Architecting and Engineering Software Systems  
-Updated November 30, 2026
+Updated December 1, 2026
 
 [Open the working app](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/) · [Installation and reproduction](docs/setup.md) · [Detailed architecture](docs/architecture.md) · [Supporting documents](docs/README.md)
 
@@ -39,14 +39,20 @@ and the prior snapshot as fallback. [Focused final demo](docs/final-demo.md).
 
 **New public API:** [Try a request](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/developers) · [API documentation](docs/public-api.md). Other apps can request the same estimate, with provenance and survey support; no HomePulse key is required.
 
-The current app adds **Compare two homes**, a checked data-refresh/fallback workflow,
-and annual household error evidence. It now uses the **seasonal average** for state
-forecasts, because that method beat XGBoost in the historical comparison.
+### Instructor feedback status
 
-[Final feedback response](docs/final-feedback-response.md) · [Evaluation and graphs](reports/final-evaluation-20261129/report.md) · [User test kit](docs/usability-test.md)
+| Request | Current evidence and status |
+|---|---|
+| Abel: household errors, simple comparison and annual scope | Annual errors by home type/region, named baselines and unsupported-case counts are reported. Annual evidence remains annual. |
+| John: justify the method and show state errors | Seasonal average selected for users; XGBoost comparison, all-state errors and a separate new-month check are published. |
+| John: comparison and reliable refresh/fallback | Two-home comparison and the workbook refresh/fallback route are implemented and checked. The EIA API adapter is fixture-tested; authenticated live retrieval is pending. |
+| Individual monthly household reliability | Real bills were tested, but individual errors remain large. Reliable monthly accuracy and monthly interval coverage are **not established**. |
+| Prospective-user feedback | **Not performed; omitted from the final scope at the project owner's request.** The prepared test kit is retained without any claimed participant findings. |
+
+[Full feedback response](docs/final-feedback-response.md) · [Current readiness](docs/final-readiness.md) · [Evaluation and graphs](reports/final-evaluation-20261129/report.md)
 
 The [midpoint README](docs/midpoint/README-at-midpoint.md) and recording remain archived.
-No prospective-user study was conducted. Automated checks and demonstration scenarios are not user feedback.
+Automated checks and demonstration scenarios are software evidence, not user feedback.
 
 **[Watch the midpoint check-in video (4:57)](https://www.youtube.com/watch?v=nplYGP2KTqo)**
 
@@ -101,11 +107,12 @@ household accuracy remains an open part of the project.
 | **HTML + CSS** | Define the form, navigation, explanatory panels and responsive dark-theme layout | In the public browser app |
 | **Streamlit** | Provides the local Python development interface for inspecting estimates and charts | In the local prototype launched with `app.py` |
 
-**Two different stages:** Python, pandas, scikit-learn and XGBoost prepare the
-forecasts before publication. The published website uses JavaScript to retrieve
-those saved values and apply the household adjustment. Changing the form updates
-the calculation; it does not train or run XGBoost in the browser. Streamlit is the
-local prototype, while HTML, CSS and JavaScript power the shareable website.
+**Two different stages:** Python and pandas build the selected seasonal forecasts
+and survey summaries before publication. Scikit-learn and XGBoost support the offline
+comparison and evaluation; XGBoost is not the deployed forecasting method. The
+published website uses JavaScript to look up saved values and apply the household
+adjustment. The public API reuses the same calculation in its Worker. Streamlit is
+the local prototype; HTML, CSS and JavaScript power the shareable website.
 
 ### Data used
 
@@ -128,32 +135,38 @@ for the household scenario. Only the residential sector is used for the state fo
 
 ```mermaid
 flowchart TD
-  API[EIA API v2: residential sales and accounts] --> CLIENT[Python client: pagination, units, bounded retries]
-  CLIENT --> V[pandas: dates, units, complete coverage]
-  E[EIA workbook: retained source option] --> V
-  CLIENT -->|request fails| KEEP[Keep last valid saved snapshot]
-  V --> EXP[Offline chronological evaluation: seasonal baseline and XGBoost]
-  EXP --> REPORT[Repository: overall and per-state errors]
-  V --> F[Chosen method: prior three-year same-month mean]
-  F --> SQL[(SQLite observations and forecasts)]
-  R[RECS 2020 household records] --> P[Weighted type and size groups; support thresholds]
-  P --> MATCH[State → region → US matching evidence]
-  MATCH --> J[Aggregate JSON candidate]
-  SQL --> J
-  J --> C[Python + JavaScript validation]
-  C --> ARCH[Timestamped snapshot and hash manifest]
-  ARCH --> A[Active snapshot + previous valid fallback]
-  A --> B[Browser validates active; falls back if necessary]
-  A --> W[Worker validates active; falls back if necessary]
-  EXT[Other apps: GET or POST /api/v1/estimate] --> W
-  W --> CALC
-  CALC --> JSON[API response: estimate, support, provenance and limitations]
-  U[State, month, home type, unit floor area] --> UI[Estimate or Compare two homes]
-  B --> UI
-  UI --> CALC[State MWh × 1000 ÷ accounts × survey factor]
-  CALC --> VIEW[Monthly planning scenarios, Plotly charts, support trail, download]
-  HE[Annual held-out household diagnostic] --> AE[Annual error evidence by home type]
-  AE --> VIEW
+  subgraph OFFLINE["Offline preparation and evaluation"]
+    E["EIA workbook: verified current refresh source"] --> V["pandas: dates, units and monthly coverage"]
+    API["EIA API adapter: fixture-tested; live key pending"] -. "alternative source" .-> V
+    V --> F["Selected forecast: three-year same-month mean"]
+    F --> SQL[("SQLite observations and forecasts")]
+    R["RECS 2020 household records"] --> P["Survey-weighted type and size groups"]
+    P --> MATCH["Support checks: state, region, then US"]
+    SQL --> J["Aggregate JSON candidate"]
+    MATCH --> J
+    V -. "historical research" .-> EVAL["Seasonal vs XGBoost: overall and per-state errors"]
+    R -. "frozen household partitions" .-> HE["Annual household evaluation vs simple baselines"]
+  end
+  subgraph RELEASE["Checked release"]
+    J --> C["Python and JavaScript candidate validation"]
+    C -->|"pass"| A["Dated archive and hashes; atomic local promotion"]
+    C -->|"fail"| KEEP["Retain last valid saved data"]
+    A --> DEPLOY["Separate publish step"]
+    DEPLOY --> ASSETS["Published active snapshot and previous fallback"]
+  end
+  subgraph PUBLIC["Public app and API"]
+    ASSETS --> B["Browser: validate snapshot or load fallback"]
+    ASSETS --> W["Worker: validate snapshot or load fallback"]
+    U["State, month, visual home type, unit floor area"] --> B
+    B --> BC["Local home calculation and two-home comparison"]
+    EXT["Other apps: GET or POST /api/v1/estimate"] --> W
+    W --> WC["Server-side home calculation"]
+    SHARED["Shared model.js: state MWh x 1000 / accounts x survey factor"] -. "used in browser" .-> BC
+    SHARED -. "used in Worker" .-> WC
+    BC --> VIEW["Planning estimates, Plotly charts, support trail and downloads"]
+    WC --> RESP["JSON estimate, support, provenance and limits"]
+    HE -. "annual error evidence" .-> VIEW
+  end
 ```
 
 **Model development happens offline.** The pipeline prepares and evaluates forecasts,
@@ -162,9 +175,15 @@ used by the public app. The browser looks up a forecast and applies the househol
 factor when inputs change. Individual survey records and fitted models are not loaded
 into the public interface. Technical XGBoost evaluation charts stay in the repository.
 
-The original proposal's data preparation, storage, training, saved-model and user
-interface stages are all represented. The published interface now uses JavaScript;
-Streamlit remains available as the local development prototype.
+**How this evolved from the proposal:** data preparation and SQLite storage remain.
+Model training is now an offline comparison step; the deployed seasonal method serves
+saved forecasts instead of a fitted XGBoost model. The public interface uses JavaScript
+and shares its calculation with the HomePulse API. Streamlit remains the local prototype.
+
+The diagram distinguishes the verified workbook refresh from the fixture-tested EIA
+API adapter. Updates are manually triggered; local promotion and website publication
+are separate steps. A rejected source or candidate keeps the previous data available.
+The browser planner calculates locally; it does not call the public API to estimate.
 
 ## 4. Code — what has been implemented
 
@@ -523,7 +542,8 @@ connect those changes to a renter's decision and include a one-minute live demo.
   is implemented and fixture-tested, but authenticated live EIA retrieval awaits a
   personal key. Automatic scheduling/publication is not implemented. This is
   separate from the working public HomePulse API.
-- No prospective-user study was conducted. No participant findings are claimed.
+- No prospective-user study was conducted; it was omitted from the final scope at
+  the project owner's request. No participant findings are claimed.
 
 **Recording handoff:** the [five-minute script](docs/final/HomePulse_Final_5_Minute_Script.txt)
 reserves 3:20–4:20 for the app. Record that segment separately if preferred, then
@@ -550,5 +570,5 @@ opportunities, not completed results or prerequisites claimed to be finished.
 
 The [file manifest](docs/github-upload-files.txt) lists the selected repository contents.
 The complete [architecture description](docs/architecture.md) explains storage,
-execution paths, units and model artifacts. [Instructor feedback responses](docs/feedback-response-20261114.md)
+execution paths, units and model artifacts. [Final instructor feedback response](docs/final-feedback-response.md)
 connect the implementation evidence to Abel and John's suggestions.

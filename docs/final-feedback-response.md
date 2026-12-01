@@ -1,6 +1,6 @@
 # Response to Abel and John — final development
 
-Updated November 30, 2026. These changes follow the midpoint feedback. They do not claim all
+Updated December 1, 2026. These changes follow the midpoint feedback. They do not claim all
 remaining validation questions have been solved.
 
 **Abel-first review:** the [annual reconstruction and apartment error report](../reports/abel-household-review-20261129/report.md)
@@ -21,14 +21,15 @@ annual household evidence; it does not close the monthly validation question.
 | Both: establish individual monthly reliability | [Observed billing-period check](../reports/raleigh-billing-evaluation-20261129/report.md): 27 attached Raleigh homes, 135 actual bills, exact dates; MAE 265.7 vs 451.4 kWh/bill for the state-account baseline; R² −0.609. [Heating/monthly experiment](../reports/heating-monthly-20261129/report.md): MAE 220.3, R² −0.311 on the same inspected bills. | Tested in a narrow historical cohort; individual monthly reliability and monthly interval coverage remain unestablished. Research variant not deployed |
 | John: side-by-side comparison | Two independent profiles, common month, linked chart, evidence trail, downloadable JSON report. | Implemented and browser checked |
 | John: reliable refresh/fallback | API/workbook source checks, staged SQLite/JSON, dated hashes, atomic promotion, bundled fallback. API tests replay saved data through mocked HTTP responses. | Real EIA workbook download checked through September; saved fallback retained. API live verification pending personal key; no scheduling |
-| John: prospective user feedback | [Short study kit](usability-test.md) and [blank sheet](usability-results.csv). User confirmed no feedback yet. | Prepared; participant testing still required |
+| John: prospective user feedback | [Short study kit](usability-test.md) and [blank sheet](usability-results.csv) retained. No participants or responses recorded. | **Not performed; omitted from the final scope at the project owner's request.** No user findings claimed |
 
 **John-focused evidence:** [detailed response with all state errors](../reports/john-final-review-20261129/report.md),
 [new source/refresh receipt](../reports/john-final-review-20261129/refresh-receipt.json),
 and [one renter’s final demonstration](final-demo.md).
 Software and transparency requests are implemented. Observed household bills have now
-been tested, with unfavorable accuracy results reported. General monthly reliability,
-monthly interval coverage and actual prospective-user findings remain unresolved.
+been tested, with unfavorable accuracy results reported. General monthly reliability
+and monthly interval coverage remain unresolved. Prospective-user testing was omitted
+from the final scope; it is an unfulfilled feedback item, not a completed study.
 The heating experiment is a development retest, not a new independent validation.
 
 See the [final-readiness audit](final-readiness.md) for the corrected setup, remaining
@@ -39,8 +40,18 @@ evidence gates and safe final-demo claims.
 Show a renter comparing two Massachusetts apartments. Trace one estimate from state
 forecast to account average to the survey factor. Explain the regional fallback and
 show the annual apartment error. Then show why the seasonal method was selected and
-how a rejected data update preserves the previous snapshot. End with actual usability
-findings if collected, and the still-open monthly household validation question.
+how a rejected data update preserves the previous snapshot. End with the still-open
+monthly household validation question. No prospective-user findings are part of this
+demonstration.
 
 A strong state-level score is not evidence that one apartment's monthly use is equally
 accurate. The purpose is a transparent planning comparison, not a bill guarantee.
+
+## December 1 documentation reconciliation
+
+The README and architecture now show the deployed seasonal method, verified workbook
+refresh, fixture-tested EIA API alternative, shared browser/Worker calculation and
+separate publish step. The app keeps visual home-type buttons; photo upload was removed.
+Annual error evidence remains available in the app. The monthly real-bill card was
+removed from the customer interface, while its results remain in the repository.
+These interface and documentation changes do not change the evaluation results.

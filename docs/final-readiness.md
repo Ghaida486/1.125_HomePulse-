@@ -1,6 +1,6 @@
 # Final-readiness audit — HomePulse
 
-Updated November 30, 2026 (America/New_York). This audit distinguishes working
+Updated December 1, 2026 (America/New_York). This audit distinguishes working
 software, predictive evidence and feedback that still needs observations. It is
 not a grade prediction or a statement that every instructor request is complete.
 
@@ -9,8 +9,11 @@ not a grade prediction or a statement that every instructor request is complete.
 The current release can demonstrate a working **electricity-planning prototype**:
 a selected seasonal state forecast, transparent household adjustment, two-home
 comparison, public API, annual error evidence and validated refresh/fallback.
-It cannot yet demonstrate validated **individual monthly household accuracy** or
-completed **prospective-user research**. These are the two remaining evidence gaps.
+It cannot yet demonstrate validated **individual monthly household accuracy**.
+Prospective-user research was **not performed and is omitted from the final scope**
+at the project owner's request. This remains an unfulfilled suggestion, with no
+participant findings claimed. Further features are not needed to describe the work
+accurately; the final demonstration must preserve these distinctions.
 
 ## Abel: request-by-request
 
@@ -39,15 +42,12 @@ not beat the simple baselines. No subgroup is hidden to improve the narrative.
 | Handle uncertainty and weak support | State → region → national trail; minimum 50 records and effective count 30; unsupported cases withheld; different-geography comparison notice | Implemented. Annual calibrated coverage is separate; no monthly uncertainty claim |
 | Compare two homes | Independent profiles, shared month, linked chart, support evidence and downloadable JSON report | Implemented and checked |
 | Reliable data refresh and fallback | Real EIA workbook download, full source checks, staged SQLite/JSON, atomic promotion, dated hashes, retained fallback | Implemented and tested. Authenticated EIA API retrieval is still pending a personal key; the working workbook route requires none |
-| Ask prospective users whether they understand the estimate | [Neutral test kit](usability-test.md), [blank results sheet](usability-results.csv) | **Not completed. Zero observed participants.** Automated checks and rehearsal do not substitute |
+| Ask prospective users whether they understand the estimate | [Neutral test kit](usability-test.md), [blank results sheet](usability-results.csv) | **Not performed; omitted from final scope by the project owner. Zero observed participants.** Automated checks and rehearsal do not substitute |
 | Connect one decision to the calculation and limits | [Final demonstration guide](final-demo.md): renter comparing two Massachusetts apartments | Prepared and matched to the current release |
 
-## What still requires evidence
+## Remaining evidence limits
 
-1. **Real user test:** run the prepared tasks with 3–5 prospective users. Record
-   their actual unprompted understanding, difficulties, help given and quotes.
-   Fix important misunderstandings and recheck. Do not invent participants or results.
-2. **Monthly household reliability:** actual bills have now been tested. The
+1. **Monthly household reliability:** actual bills have now been tested. The
    [Raleigh case study](../reports/raleigh-billing-evaluation-20261129/report.md)
    contains 135 bills from 27 attached homes: MAE 265.7 kWh/bill and R² −0.609.
    The [fuel/monthly-shape retest](../reports/heating-monthly-20261129/report.md)
@@ -56,15 +56,16 @@ not beat the simple baselines. No subgroup is hidden to improve the narrative.
    before replacing the current method. No individual monthly prediction range
    has validated coverage; these gas-heated Raleigh homes do not establish
    accuracy for Massachusetts apartments or other populations.
-3. **Live EIA API, if claimed in the final video:** configure the personal key locally,
+2. **Live EIA API, if claimed in the final video:** configure the personal key locally,
    complete an authenticated retrieval and candidate checks, and retain the safe
    receipt. Until then describe it as an implemented, fixture-tested adapter. The
    separately deployed public HomePulse API is already live and verified.
 
-The first two gaps cannot be resolved by changing the displayed score or adding
+Monthly reliability cannot be established by changing the displayed score or adding
 features. Retain the planning scope and report both annual and observed billing-period
 results. Having tested real bills is progress; the results do not establish reliable
-monthly predictions for an individual home.
+monthly predictions for an individual home. No additional user-study task is included
+in the final scope; the prepared kit remains archived without results.
 
 ## Corrections made during this audit
 
@@ -103,3 +104,14 @@ above, with remaining limitations stated briefly and clearly.
 See the [final code/app audit](final-audit-20261130.md) for the supporting-evidence
 load failure fix, current billing evidence, portable experiment replay, tests and
 remaining boundaries. Earlier November 29 corrections above remain historical.
+
+## December 1 documentation and interface status
+
+The [README](../README.md) and [architecture](architecture.md) use the same current
+diagram. It separates the selected seasonal forecast from XGBoost research, manual
+workbook refresh from the fixture-tested EIA API route, and the browser calculation
+from the public API Worker. The public UI retains manual visual home-type selection;
+photo upload is removed. Annual error evidence stays in the app, while monthly
+real-bill results remain in the repository after the customer-facing card was removed.
+Historical audit reports and presentation materials retain their dates; this review
+does not claim they were regenerated or that predictive accuracy has improved.

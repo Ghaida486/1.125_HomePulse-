@@ -1,3 +1,8 @@
+> **December 1 feedback review:** [request-by-request response](final-feedback-response.md),
+> [current readiness](final-readiness.md), and [updated implemented architecture](architecture.md).
+> Monthly household reliability is still unestablished; prospective-user testing was omitted.
+> The current app uses visual home-type selection without photo upload.
+
 > **Customer interface update:** [illustrated home selection and comparison flow](customer-experience-20261130.md).
 
 > **November 30 audit:** [code/app audit](final-audit-20261130.md) and [reproduce the household evidence](reproduce-household-evidence.md).
@@ -24,7 +29,8 @@ technologies, architecture, code, demo, risks and next steps.
 | [Raleigh billing-period protocol](raleigh-billing-evaluation.md) | Fixed methods, matched home details, bill-date alignment and eligibility chosen before scoring |
 | [Course alignment](course-alignment.md) | Relevant lecture concepts demonstrated by the implementation and remaining priorities |
 | [Installation and reproduction](setup.md) | Run the public app, rebuild data/models and execute checks |
-| [Response to instructor feedback](feedback-response-20261114.md) | How baseline, leakage, tuning, weights and uncertainty suggestions were addressed |
+| [Final response to instructor feedback](final-feedback-response.md) | Current evidence for each Abel/John request, unresolved monthly reliability and omitted user study |
+| [Historical midpoint feedback response](feedback-response-20261114.md) | November 14 baseline, leakage, tuning, weights and uncertainty work |
 | [Household validation protocol](household-validation-plan-20261114.md) | Preserved design required to reproduce the historical household investigation |
 | [Fresh-build evidence, November 14](setup-verification-20261114.md) | Historical verification of installation and full model/data rebuilding |
 | [Selected file manifest](github-upload-files.txt) | Exact files prepared for the implementation repository |
@@ -48,7 +54,7 @@ implement the guide's full replicate-weight uncertainty procedure.
 - [One renter’s decision: click-by-click demo](final-demo.md).
 - [John’s review: model choice, all-state errors and a new September check](../reports/john-final-review-20261129/report.md).
 - [Live workbook refresh provenance](../reports/john-final-review-20261129/refresh-receipt.json).
-- [Prepared user-test instructions](usability-test.md); no prospective-user study was conducted.
+- [Prepared user-test instructions](usability-test.md); no prospective-user study was conducted, and it is omitted from final scope at the project owner's request.
 
 ## Evaluation evidence
 

@@ -1,37 +1,50 @@
 # HomePulse implemented architecture
 
-Updated November 29, 2026. The public interface is HTML/CSS/JavaScript; Streamlit
+Updated December 1, 2026. The public interface is HTML/CSS/JavaScript; Streamlit
 remains a local development prototype. Python prepares forecasts and survey groups
-before publication. No model is fitted in the browser.
+before publication. No model is fitted in the browser. This diagram matches the
+[main README](../README.md#implemented-architecture); arrows describe data flow,
+while dashed lines distinguish research, an unverified live source route, and shared code.
+
+The current production refresh was verified using an EIA workbook. The EIA API adapter
+is implemented and fixture-tested, but an authenticated live retrieval is still pending.
+A manual publish step follows a successful local refresh; no scheduled deployment is
+implied. The public HomePulse estimate API is a separate, deployed service.
 
 ```mermaid
 flowchart TD
-  API[EIA API v2: residential sales and accounts] --> CLIENT[Python client: pagination, units, bounded retries]
-  CLIENT --> V[pandas: dates, units, complete coverage]
-  E[EIA workbook: retained source option] --> V
-  CLIENT -->|request fails| KEEP[Keep last valid saved snapshot]
-  V --> EXP[Offline chronological evaluation: seasonal baseline and XGBoost]
-  EXP --> REPORT[Repository: overall and per-state errors]
-  V --> F[Chosen method: prior three-year same-month mean]
-  F --> SQL[(SQLite observations and forecasts)]
-  R[RECS 2020 household records] --> P[Weighted type and size groups; support thresholds]
-  P --> MATCH[State → region → US matching evidence]
-  MATCH --> J[Aggregate JSON candidate]
-  SQL --> J
-  J --> C[Python + JavaScript validation]
-  C --> ARCH[Timestamped snapshot and hash manifest]
-  ARCH --> A[Active snapshot + previous valid fallback]
-  A --> B[Browser validates active; falls back if necessary]
-  A --> W[Worker validates active; falls back if necessary]
-  EXT[Other apps: GET or POST /api/v1/estimate] --> W
-  W --> CALC
-  CALC --> JSON[API response: estimate, support, provenance and limitations]
-  U[State, month, home type, unit floor area] --> UI[Estimate or Compare two homes]
-  B --> UI
-  UI --> CALC[State MWh × 1000 ÷ accounts × survey factor]
-  CALC --> VIEW[Monthly planning scenarios, Plotly charts, support trail, download]
-  HE[Annual held-out household diagnostic] --> AE[Annual error evidence by home type]
-  AE --> VIEW
+  subgraph OFFLINE["Offline preparation and evaluation"]
+    E["EIA workbook: verified current refresh source"] --> V["pandas: dates, units and monthly coverage"]
+    API["EIA API adapter: fixture-tested; live key pending"] -. "alternative source" .-> V
+    V --> F["Selected forecast: three-year same-month mean"]
+    F --> SQL[("SQLite observations and forecasts")]
+    R["RECS 2020 household records"] --> P["Survey-weighted type and size groups"]
+    P --> MATCH["Support checks: state, region, then US"]
+    SQL --> J["Aggregate JSON candidate"]
+    MATCH --> J
+    V -. "historical research" .-> EVAL["Seasonal vs XGBoost: overall and per-state errors"]
+    R -. "frozen household partitions" .-> HE["Annual household evaluation vs simple baselines"]
+  end
+  subgraph RELEASE["Checked release"]
+    J --> C["Python and JavaScript candidate validation"]
+    C -->|"pass"| A["Dated archive and hashes; atomic local promotion"]
+    C -->|"fail"| KEEP["Retain last valid saved data"]
+    A --> DEPLOY["Separate publish step"]
+    DEPLOY --> ASSETS["Published active snapshot and previous fallback"]
+  end
+  subgraph PUBLIC["Public app and API"]
+    ASSETS --> B["Browser: validate snapshot or load fallback"]
+    ASSETS --> W["Worker: validate snapshot or load fallback"]
+    U["State, month, visual home type, unit floor area"] --> B
+    B --> BC["Local home calculation and two-home comparison"]
+    EXT["Other apps: GET or POST /api/v1/estimate"] --> W
+    W --> WC["Server-side home calculation"]
+    SHARED["Shared model.js: state MWh x 1000 / accounts x survey factor"] -. "used in browser" .-> BC
+    SHARED -. "used in Worker" .-> WC
+    BC --> VIEW["Planning estimates, Plotly charts, support trail and downloads"]
+    WC --> RESP["JSON estimate, support, provenance and limits"]
+    HE -. "annual error evidence" .-> VIEW
+  end
 ```
 
 ## Method selection and execution boundaries
@@ -66,10 +79,12 @@ historical comparison evidence, not a new independent confirmation.
 
 ## Data and units
 
-The historical app database contains 10,200 monthly state records (2010-01 to 2026-08),
-153 forecast rows, 17,851 retained household profiles and state-test evidence. Fresh
-refresh archives contain observations and forecast tables; the aggregate profile
-summaries are retained in JSON. SQLite is an offline artifact, not a browser dependency.
+The current published snapshot uses **10,251 monthly state observations through
+September 2026**, with 153 October–December forecast rows across 50 states and D.C.
+The historical research database contains 10,200 observations through August 2026,
+153 earlier forecast rows, 17,851 retained household profiles and state-test evidence.
+Refresh archives contain observations and forecast tables; aggregate profile summaries
+are retained in JSON. SQLite is an offline artifact, not a browser dependency.
 
 State sales are MWh for all residential accounts. Divide by the held account count
 and multiply by 1,000 for kWh per account. Multiply that by the weighted household
@@ -78,7 +93,9 @@ one occupied home. The factor uses annual survey patterns and assumes those rela
 differences transfer to a month; that assumption remains unvalidated at household level.
 
 The public JSON includes aggregate counts and factors, not individual RECS records.
-Planner inputs remain in the browser; downloads are generated locally. API requests
+Users select a home type with visual buttons and enter their own unit's floor area;
+there is no photo upload or image-recognition service. Planner inputs remain in the
+browser; downloads are generated locally. API requests
 (including the developer playground) send the four fields to the public Worker; the
 application does not persist profiles. Hosting request logs may contain metadata. The shared month
 updates both comparison homes; each home's location, type and size remain independent.
@@ -120,7 +137,8 @@ verification and the distinction between the HomePulse API and the EIA source AP
 The annual evaluation file is independent of the validated forecast snapshot. If
 that evidence file is missing, malformed, or lacks a matched baseline, the website
 continues using its checked snapshot and displays an evidence-unavailable notice.
-It never substitutes zeros or a state score for household evidence. The published
-monthly case-study summary is generated and checked against saved bill-level
-results by `scripts/check_household_evidence.py`; it does not change the estimator.
+It never substitutes zeros or a state score for household evidence. The monthly
+real-bill case-study card was removed from the customer interface on December 1;
+its results, graphs and reproduction instructions remain in the repository. The
+current method's bill-level errors do not establish individual monthly reliability.
 The heating-fuel/monthly-shape experiment stays outside the production pipeline.

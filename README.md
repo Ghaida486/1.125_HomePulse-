@@ -7,7 +7,7 @@ Updated December 1, 2026
 [Open the working app](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/) · [Installation and reproduction](docs/setup.md) · [Detailed architecture](docs/architecture.md) · [Supporting documents](docs/README.md)
 
 **Final presentation:** [PowerPoint with speaker notes](docs/final/HomePulse_Deliverable_3_Final.pptx) · [Slides-only PDF](docs/final/HomePulse_Deliverable_3_Final.pdf) · [Timed narration and demo clicks](docs/final/HomePulse_Final_5_Minute_Script.txt).
-The recording plan is **5:00 total, including a 60-second live app demo from 3:20 to 4:20**. The final video has not yet been recorded; the midpoint recording below is historical.
+The recording plan is **5:20 total, including a 70-second live app demo from 3:35 to 4:45**. The final video has not yet been recorded; the midpoint recording below is historical.
 
 ### What improved since the midpoint
 
@@ -545,8 +545,8 @@ connect those changes to a renter's decision and include a one-minute live demo.
 - No prospective-user study was conducted; it was omitted from the final scope at
   the project owner's request. No participant findings are claimed.
 
-**Recording handoff:** the [five-minute script](docs/final/HomePulse_Final_5_Minute_Script.txt)
-reserves 3:20–4:20 for the app. Record that segment separately if preferred, then
+**Recording handoff:** the [5:20 script](docs/final/HomePulse_Final_5_Minute_Script.txt)
+reserves 3:35–4:45 for the app. Record that segment separately if preferred, then
 merge it at the slide 9 cue. Add the final video link after recording; the existing
 YouTube link is the midpoint video.
 

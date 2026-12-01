@@ -17,6 +17,7 @@ docs/README.md
 docs/architecture.md
 docs/code-walkthrough.md
 docs/course-alignment.md
+docs/customer-experience-20261130.md
 docs/data-and-cleaning.md
 docs/data-refresh.md
 docs/evaluation.md
@@ -267,6 +268,7 @@ web-app-20261116/public/developers.html
 web-app-20261116/public/developers.js
 web-app-20261116/public/evidence-view.js
 web-app-20261116/public/favicon.svg
+web-app-20261116/public/home-visuals.js
 web-app-20261116/public/household-check.js
 web-app-20261116/public/index.html
 web-app-20261116/public/model.js

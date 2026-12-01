@@ -1,3 +1,5 @@
+> **Customer interface update:** [illustrated home selection and comparison flow](customer-experience-20261130.md).
+
 > **November 30 audit:** [code/app audit](final-audit-20261130.md) and [reproduce the household evidence](reproduce-household-evidence.md).
 > **November 29 update:** see the [final feedback response](final-feedback-response.md),
 > [current annual and state evaluation](../reports/final-evaluation-20261129/report.md),

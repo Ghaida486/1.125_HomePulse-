@@ -1,3 +1,4 @@
+import {homeArt} from './home-visuals.js';
 import {estimate} from './model.js';
 import {renderHouseholdCheck} from './household-check.js';
 const $=id=>document.getElementById(id);
@@ -32,7 +33,7 @@ export function setupComparison(data,evidence,chart) {
   month.value=data.metadata.estimate_months.at(-1);
   for(const id of ['a','b']){
     const card=document.createElement('article');card.className='panel comparison-home';
-    card.innerHTML=`<p class="eyebrow">HOME ${id.toUpperCase()}</p><label>State or district<select id="${id}-state"></select></label><label>Home type<select id="${id}-kind"></select></label><p class="field-help">Apartment counts describe the building, not the number of bedrooms.</p><label>Your unit’s floor area (sq ft)<input id="${id}-area" type="number" min="200" max="15000" step="1" value="${id==='a'?1000:1800}"></label><p class="compare-value" id="${id}-value" aria-live="polite"></p><p id="${id}-support"></p><p class="field-help" id="${id}-match"></p><details><summary>Annual accuracy evidence</summary><div id="${id}-evidence" class="household-check"></div></details>`;
+    card.innerHTML=`<div class="compare-card-heading"><div><p class="eyebrow">HOME ${id.toUpperCase()}</p><h2>${id==='a'?'Your first option':'Your second option'}</h2></div><div class="compare-home-art" id="${id}-art" aria-hidden="true"></div></div><label>State or district<select id="${id}-state"></select></label><label>Home type<select id="${id}-kind"></select></label><p class="field-help">Apartment counts describe the building, not the number of bedrooms.</p><label>Your unit’s floor area (sq ft)<input id="${id}-area" type="number" min="200" max="15000" step="1" value="${id==='a'?1000:1800}"></label><p class="compare-value" id="${id}-value" aria-live="polite"></p><p id="${id}-profile" class="compare-profile-summary"></p><p id="${id}-support"></p><p class="field-help" id="${id}-match"></p><details><summary>Annual accuracy evidence</summary><div id="${id}-evidence" class="household-check"></div></details>`;
     $('compare-profiles').append(card);
     Object.entries(data.states).sort((a,b)=>a[1].name.localeCompare(b[1].name)).forEach(([key,info])=>$(id+'-state').add(new Option(info.name,key)));
     Object.entries(data.home_types).forEach(([key,label])=>$(id+'-kind').add(new Option(label,key)));
@@ -44,8 +45,11 @@ export function setupComparison(data,evidence,chart) {
   function profile(id){return {state:$(id+'-state').value,kind:Number($(id+'-kind').value),area:Number($(id+'-area').value)}}
   function update(){
     current=compareProfiles(data,month.value,profile('a'),profile('b'));
+    $('compare-period').textContent=`${month.selectedOptions[0].textContent} · Data snapshot: ${data.snapshot_date} · HomePulse planning comparison`; 
     for(const id of ['a','b']){
       const r=current[id].result;
+      const selected=profile(id);$(id+'-art').innerHTML=homeArt(selected.kind);
+      $(id+'-profile').textContent=`${data.states[selected.state].name} · ${data.home_types[selected.kind]} · ${number(selected.area)} sq ft`; 
       $(id+'-area').removeAttribute('aria-invalid');
       $(id+'-value').textContent=r?`${number(r.estimate_kwh)} kWh / month`:'Estimate unavailable';
       $(id+'-support').textContent=r?`${r.geography} comparison · ${r.sample_n} survey homes · effective count ${r.effective_n.toFixed(1)}`:current[id].error;
@@ -54,7 +58,7 @@ export function setupComparison(data,evidence,chart) {
       if(!Number.isFinite(profile(id).area)||profile(id).area<200||profile(id).area>15000)$(id+'-area').setAttribute('aria-invalid','true');
     }
     const valid=current.difference_kwh!==null;
-    $('compare-download').disabled=!valid;
+    $('compare-download').disabled=!valid;$('compare-print').disabled=!valid;
     $('compare-difference').textContent=valid?(Math.abs(current.difference_kwh)<.5?'The two profiles have the same planning estimate.':`Home B is estimated at ${number(Math.abs(current.difference_kwh))} kWh ${current.difference_kwh>=0?'more':'less'} than Home A for this month.`):'Choose two supported profiles to compare. No difference is calculated when either estimate is unavailable.';
     const support=supportComparison(current);
     $('compare-support-note').textContent=support&&!support.same_geography?`These profiles use different survey groups: ${support.home_a_geography} and ${support.home_b_geography}. The difference is an approximate planning comparison, not the measured effect of changing home size.`:'';
@@ -66,5 +70,15 @@ export function setupComparison(data,evidence,chart) {
     const url=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));
     link.href=url;link.download=`HomePulse-two-homes-${month.value}.json`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
+  $('compare-print').addEventListener('click',()=>{if(current && current.difference_kwh!==null)window.print()});
   update();
+  return {
+    setHomeA(profile,selectedMonth){
+      if(!data.metadata.estimate_months.includes(selectedMonth))throw new Error('Choose an available comparison month.');
+      month.value=selectedMonth;
+      $('a-state').value=profile.state;$('a-kind').value=String(profile.kind);$('a-area').value=String(profile.area);
+      update();
+    }
+  };
 }
+

@@ -349,6 +349,8 @@ These checks establish implementation consistency separately from predictive acc
 
 ## 5. Demo — current guide and historical screenshots
 
+**November 30 interface update:** illustrated home choices, example profiles, a direct “Compare this home” action, and a printable comparison. [Changes and verification](docs/customer-experience-20261130.md). Existing calculations and evidence are unchanged.
+
 **Final demonstration:** follow the [current December walkthrough](docs/final-demo.md)
 and [readiness audit](docs/final-readiness.md). Current observations end September;
 October–December are available. The images in 5.1–5.6 below are dated midpoint

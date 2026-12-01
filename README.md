@@ -1,104 +1,564 @@
-# HomePulse website and public API
+# HomePulse
 
-The public planner and versioned JSON API share `public/model.js`. A Cloudflare
-Worker, built with Vinext/Vite, handles API requests; HTML/CSS/JavaScript and Plotly
-provide the existing browser planner. Python/SQLite preparation remains offline.
+**Household electricity planning · Final project**  
+Ghaida Aljuhani · MIT 1.125: Architecting and Engineering Software Systems  
+Updated November 30, 2026
 
-[Open the planner](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/)
-· [API playground](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/developers)
-· [OpenAPI contract](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/api/openapi.json)
+[Open the working app](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/) · [Installation and reproduction](docs/setup.md) · [Detailed architecture](docs/architecture.md) · [Supporting documents](docs/README.md)
 
-## Optional local property photos
+**Final presentation:** [PowerPoint with speaker notes](docs/final/HomePulse_Deliverable_3_Final.pptx) · [Slides-only PDF](docs/final/HomePulse_Deliverable_3_Final.pdf) · [Timed narration and demo clicks](docs/final/HomePulse_Final_5_Minute_Script.txt).
+The recording plan is **5:00 total, including a 60-second live app demo from 3:20 to 4:20**. The final video has not yet been recorded; the midpoint recording below is historical.
 
-`public/home-photo.js` provides file selection, mobile camera capture, local resizing,
-preview and removal. Estimate and comparison controllers keep separate in-memory
-photo references. Images are never sent to the API or saved in browser storage; reload
-clears them. Home type is selected manually and all calculation inputs remain unchanged.
+### What improved since the midpoint
 
-## Run locally
+| Area | At the midpoint | Final implementation |
+|---|---|---|
+| Forecast choice | XGBoost prototype; seasonal baseline reported | Seasonal average selected for users, with state errors and a new-month check |
+| Household evidence | Initial annual diagnostic and support trail | Independent reconstruction of the annual diagnostic, subgroup errors, and a separate real-bill study |
+| Customer workflow | One-home estimate and state-average chart | Two-home comparison, illustrated choices, printable results and JSON download |
+| Data and delivery | Saved research snapshot | Validated refresh/fallback workflow and a public API sharing the browser calculation |
 
-Use Node.js 22.13+ and pnpm 11.25.0. From this directory:
+The annual diagnostic already existed at midpoint; the later reconstruction checks it rather than creating a new untouched test. The final work improves the evidence and workflow, while individual monthly household reliability remains unestablished.
 
-```sh
-pnpm install --frozen-lockfile
-pnpm setup:local
-pnpm test
-pnpm build
-pnpm start
+**Household evaluation first:** [Abel's annual household review](reports/abel-household-review-20261129/report.md)
+reconstructs predictions from source data and frozen household groups. For apartments
+in buildings with 2–4 apartments, annual MAE is **3,009 kWh** versus **3,951** for a
+regional-median baseline; for buildings with 5+ apartments, it is **2,513** versus
+**4,216**. The report shows the larger misses, all home types and unsupported cases.
+These are historical annual results, not validated monthly error ranges.
+
+**John's final review:** [method decision, state errors and new-month check](reports/john-final-review-20261129/report.md).
+Users receive the seasonal average: it beat XGBoost in 48/51 historical state/DC series.
+Unchanged September forecasts were also checked against the newly downloaded observations:
+WAPE **11.17% seasonal vs 11.26% XGBoost**, with seasonal winning in 26/51 series.
+One new month is useful monitoring evidence, not a household accuracy result.
+The app now uses state data through **September 2026**, with October–December scenarios
+and the prior snapshot as fallback. [Focused final demo](docs/final-demo.md).
+
+**Monthly household evidence:** the [real-bill case study](reports/raleigh-billing-evaluation-20261129/report.md) tested 135 bills from 27 attached Raleigh homes. The current method had **265.7 kWh/bill MAE** versus **451.4** for the state-account baseline, but **R² −0.609** and substantial individual errors. A [heating/monthly-shape experiment](reports/heating-monthly-20261129/report.md) reduced MAE to **220.3**, with R² still negative; it is research, not the deployed calculation. These exact billing periods are not a nationwide calendar-month validation. [Final audit and remaining gaps](docs/final-audit-20261130.md) · [Reproduce the household evidence](docs/reproduce-household-evidence.md).
+
+**New public API:** [Try a request](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/developers) · [API documentation](docs/public-api.md). Other apps can request the same estimate, with provenance and survey support; no HomePulse key is required.
+
+The current app adds **Compare two homes**, a checked data-refresh/fallback workflow,
+and annual household error evidence. It now uses the **seasonal average** for state
+forecasts, because that method beat XGBoost in the historical comparison.
+
+[Final feedback response](docs/final-feedback-response.md) · [Evaluation and graphs](reports/final-evaluation-20261129/report.md) · [User test kit](docs/usability-test.md)
+
+The [midpoint README](docs/midpoint/README-at-midpoint.md) and recording remain archived.
+No prospective-user study was conducted. Automated checks and demonstration scenarios are not user feedback.
+
+**[Watch the midpoint check-in video (4:57)](https://www.youtube.com/watch?v=nplYGP2KTqo)**
+
+**Midpoint recording materials:** [PowerPoint with speaker notes](docs/midpoint/HomePulse_Deliverable_2_Final.pptx),
+[slides-only PDF](docs/midpoint/HomePulse_Deliverable_2_Final.pdf) and
+[4–5-minute script with live-demo cues](docs/midpoint/video-script.md).
+The recorded midpoint video runs **4:57**. The deck and supporting script are
+aligned with the recording, including the risks on slide 11 and next steps on slide 12.
+Speaker-note timings remain a 4:50 rehearsal guide, not exact video chapter timestamps.
+
+## 1. Introduction — what I built
+
+HomePulse is a working web prototype for **renters and homebuyers across the United
+States** who want to explore electricity use before moving into a home. A user
+selects a **state, month, home type and floor area** to obtain a monthly electricity
+planning estimate and compare it with the forecast average per residential account
+in that state.
+
+The implementation connects a Python data and modelling pipeline to an interactive
+web interface. It includes data preparation, SQLite storage, state forecasting,
+survey-based household comparisons, model evaluation, maps and charts.
+
+## 2. Pitch — the problem and intended users
+
+Someone considering a house or apartment may know its location, type and size but
+have no electricity history for that property. HomePulse makes those familiar details
+useful for comparing possible homes and exploring seasonal electricity patterns.
+Its intended users are U.S. renters, homebuyers and people comparing home
+profiles for early planning.
+
+The approach combines **state electricity forecasts** with **historical household
+profiles**. The user receives an exploratory estimate in kWh/month. The state forecast
+and household adjustment have separate evaluation evidence; individual monthly
+household accuracy remains an open part of the project.
+
+## 3. Technology — tools, data and system architecture
+
+### Technologies implemented
+
+| Technology | What it does | Where / when it runs |
+|---|---|---|
+| **Python** | Runs the data preparation, training, evaluation, database-building and export scripts | On the development machine when preparing a research snapshot |
+| **pandas** | Reads and checks the EIA and RECS files; creates past-sales features, size bands and survey comparison groups | In the Python data pipeline |
+| **scikit-learn** | Encodes state/month categories, combines preprocessing with XGBoost in one saved pipeline, and calculates R², MAE and RMSE | During model training and evaluation |
+| **XGBoost** | Trained and evaluated comparator for monthly state residential sales; the seasonal average is now selected for the public app | Offline research and evaluation |
+| **Seasonal average** | Mean of the same month in the previous three years, calculated separately for each state | Offline snapshot build and refresh |
+| **SQLite** | Stores prepared observations, saved forecast values, household profiles, evaluation results and build metadata | In the offline pipeline and local prototype; exported to aggregate JSON for the public app |
+| **EIA API v2 + Python HTTP client** | Retrieves residential state sales/account counts with pagination, unit checks and bounded retries; saved snapshots survive failures | Offline refresh; implementation tested with HTTP fixtures, live connection pending personal key |
+| **HomePulse API v1 · Vinext/Vite + Cloudflare Worker** | Validates HTTP requests, calls the shared calculation, returns JSON with survey support and provenance; uses saved fallback data | Public server; no per-request EIA fetch or model training |
+| **JavaScript** | Validates the four user inputs, looks up a saved forecast and profile factor, calculates the home estimate and creates the downloadable JSON report | In the user's browser |
+| **Plotly** | Draws the clickable U.S. map, state electricity outlook and state-average/home-profile comparison bars | In the public browser app; also used in the local prototype and evaluation charts |
+| **HTML + CSS** | Define the form, navigation, explanatory panels and responsive dark-theme layout | In the public browser app |
+| **Streamlit** | Provides the local Python development interface for inspecting estimates and charts | In the local prototype launched with `app.py` |
+
+**Two different stages:** Python, pandas, scikit-learn and XGBoost prepare the
+forecasts before publication. The published website uses JavaScript to retrieve
+those saved values and apply the household adjustment. Changing the form updates
+the calculation; it does not train or run XGBoost in the browser. Streamlit is the
+local prototype, while HTML, CSS and JavaScript power the shareable website.
+
+### Data used
+
+| Dataset | Data in the project | Purpose |
+|---|---|---|
+| [EIA monthly state electricity data](https://www.eia.gov/electricity/data/state/) | Frozen study: 10,200 observations through August 2026. Refreshed public snapshot: 10,251 through September 2026. Both cover 50 states plus D.C., residential sales and accounts | Evaluate state forecasts; refresh the current seasonal forecast and average per account |
+| [RECS 2020 public microdata](https://www.eia.gov/consumption/residential/data/2020/index.php?view=microdata) | 18,496 surveyed households with home characteristics, annual electricity use and survey weights | Build home-type/size comparison factors and investigate household prediction errors |
+
+**Included data files:** [original EIA Excel workbook](data/sources/eia_monthly_state_sales.xlsx)
+and [cleaned residential sales CSV](data/sources/monthly_residential_sales_2010_2026.csv).
+The CSV contains all 10,200 historical observations used by the state study. The [November 29 source archive](data/sources/refresh-20261129/manifest.json) preserves the newer workbook/CSV used by the public app. See the
+[data guide](data/README.md) for fields, coverage and checksums. The RECS household
+CSV is downloaded separately by the supplied source script.
+
+RECS stands for **Residential Energy Consumption Survey**. State electricity sales
+mean electricity quantity in **MWh**, not sales revenue. The app converts to **kWh**
+for the household scenario. Only the residential sector is used for the state forecast.
+
+### Implemented architecture
+
+```mermaid
+flowchart TD
+  API[EIA API v2: residential sales and accounts] --> CLIENT[Python client: pagination, units, bounded retries]
+  CLIENT --> V[pandas: dates, units, complete coverage]
+  E[EIA workbook: retained source option] --> V
+  CLIENT -->|request fails| KEEP[Keep last valid saved snapshot]
+  V --> EXP[Offline chronological evaluation: seasonal baseline and XGBoost]
+  EXP --> REPORT[Repository: overall and per-state errors]
+  V --> F[Chosen method: prior three-year same-month mean]
+  F --> SQL[(SQLite observations and forecasts)]
+  R[RECS 2020 household records] --> P[Weighted type and size groups; support thresholds]
+  P --> MATCH[State → region → US matching evidence]
+  MATCH --> J[Aggregate JSON candidate]
+  SQL --> J
+  J --> C[Python + JavaScript validation]
+  C --> ARCH[Timestamped snapshot and hash manifest]
+  ARCH --> A[Active snapshot + previous valid fallback]
+  A --> B[Browser validates active; falls back if necessary]
+  A --> W[Worker validates active; falls back if necessary]
+  EXT[Other apps: GET or POST /api/v1/estimate] --> W
+  W --> CALC
+  CALC --> JSON[API response: estimate, support, provenance and limitations]
+  U[State, month, home type, unit floor area] --> UI[Estimate or Compare two homes]
+  B --> UI
+  UI --> CALC[State MWh × 1000 ÷ accounts × survey factor]
+  CALC --> VIEW[Monthly planning scenarios, Plotly charts, support trail, download]
+  HE[Annual held-out household diagnostic] --> AE[Annual error evidence by home type]
+  AE --> VIEW
 ```
 
-Open `http://127.0.0.1:8787/` and `/developers.html`. In another terminal run
-`pnpm test:http -- http://127.0.0.1:8787` (or `node scripts/verify-http.mjs http://127.0.0.1:8787`).
-The setup command creates an ignored, credential-free local hosting config and never
-replaces an existing config. `dist/` is generated build output. `public/` is source.
-For a planner-only static preview, use `python3 -m http.server 8767 --directory public`;
-that static server does not implement API routes.
+**Model development happens offline.** The pipeline prepares and evaluates forecasts,
+then saves the results in SQLite. An exporter creates the compact aggregate snapshot
+used by the public app. The browser looks up a forecast and applies the household
+factor when inputs change. Individual survey records and fitted models are not loaded
+into the public interface. Technical XGBoost evaluation charts stay in the repository.
 
-## API contract
+The original proposal's data preparation, storage, training, saved-model and user
+interface stages are all represented. The published interface now uses JavaScript;
+Streamlit remains available as the local development prototype.
 
-- `GET /api/v1/options`: supported states, saved months, home types and size bands.
-- `GET` or `POST /api/v1/estimate`: state, month, home_type, area_sqft → monthly kWh,
-  comparison support, calculation, data provenance and limitations.
-- `GET /api/v1/health`: validated active/fallback availability, not data freshness.
-- `GET /api/openapi.json`: machine-readable OpenAPI 3.1 specification.
+## 4. Code — what has been implemented
 
-No HomePulse API key is required. CORS allows browser applications to read responses.
-POST JSON is limited to 4 KB. Invalid input/unsupported survey profiles return 422;
-unavailable active and fallback snapshots return 503. Both GET and POST are read-only.
-The API application does not persist request profiles. Hosting access logs may contain
-request metadata; do not send personal identifiers or bills. This academic prototype
-has no uptime guarantee or application-level per-client quota. Handle 429/5xx with
-bounded backoff. The EIA API credential belongs only to the separate offline refresh.
+For the important functions, engineering decisions and tests, see the
+[code walkthrough](docs/code-walkthrough.md).
 
-## Calculation and evidence
+### A. Data preparation and validation
 
-State forecast MWh × 1,000 ÷ assumed residential accounts × RECS home-profile factor.
-The selected seasonal baseline averages same-month state sales from the previous
-three years. RECS factors use weighted annual home-type/size groups with state →
-region → national fallback, minimum 50 records and effective count 30.
+The state preparation code confirms the source columns represent **residential sales
+in MWh**, converts numeric fields and dates, checks every state/month pair, and verifies
+a complete monthly sequence. All **10,200 state observations** are retained. No valid
+state observations or outliers were removed, and no missing values required imputation.
 
-The bundled snapshot is dated November 29, 2026; EIA observations end September 2026,
-and saved estimate months are October–December 2026. API requests do not retrieve
-fresh EIA data or retrain models. Updating and redeploying a checked snapshot updates
-both API and planner. Invalid active data falls back to the previous valid snapshot;
-the response identifies which source was used. No raw survey records are exposed.
+For the household profile calculation, 645 identified solar homes are excluded,
+leaving **17,851 records**. This documented rule distinguishes purchased electricity
+from total household use. Survey weights are retained so households contribute to
+comparison means according to their representation in RECS.
 
-The API reproduces the existing **planning estimate**, not a newly validated household
-prediction. Annual RECS factors are assumed to apply monthly. Monthly household error
-and prediction ranges remain unestablished; `prediction_interval` is null. The high
-state R² does not validate one home's estimate. XGBoost is an offline comparator;
-the seasonal baseline performed better in the historical state comparison.
+Relevant code: [state preparation](experiments/state-forecast-20261113/run_experiment.py)
+and [database builder](scripts/build_monthly.py).
 
-## Implementation guide
+### B. Historical features and model training
 
-- `public/index.html`, `styles.css`, `app.js`: planner, map and outlook.
-- `public/model.js`: shared validated calculation used in browser and Worker.
-- `public/compare.js`, `household-check.js`: two-home comparison, fallback and annual evidence.
-- `public/developers.*`: interactive API examples and documentation.
-- `public/openapi.json`: versioned request/response schema.
-- `lib/public-api.mjs`: validation, calculation response, errors, CORS and fallback.
-- `lib/api-runtime.ts`: bundle and validate the two saved snapshots once per Worker isolate.
-- `app/api/[...path]/route.ts`: HTTP route adapter; `app/route.ts` serves the planner.
-- `worker/`, `scripts/vite/`, `scripts/run-framework.mjs`: hosting/build adapter.
-- `tests/api.test.mjs`: 22 API tests including parity, invalid input and fallback.
-- `scripts/verify*.mjs`: Python/browser parity, corrupt payloads and live HTTP checks.
-- `scripts/export_snapshot.py`: historical SQLite exporter; requires a new empty `--output-dir`. Current releases use the validated refresh.
-- `evidence/model-results.json`: historical state evaluation, excluded from public assets.
+**Current forecast:** for a state and target month, average sales in that same month
+one, two and three years earlier. For November 2026, those are November 2025, 2024
+and 2023. The residential account count is held at August 2026. This method is selected
+for users because its historical error was lower. The state and month select the
+saved forecast; home type and size select the survey factor.
 
-The supplied framework adapter retains its Sites build integration. It does not add
-an LLM, database service or authentication requirement to estimate requests.
+**XGBoost research comparator:** XGBoost predicts the total electricity sold
+to **all residential accounts in one state during one month**, measured in MWh.
+The pipeline builds its inputs automatically from the EIA historical state data:
 
-## Refresh and publication
+| Forecast input | What the model uses it to learn |
+|---|---|
+| **State** | Differences in electricity-use patterns between states |
+| **Target month and year** | Recurring seasonal patterns and changes over time; the code also includes days in the month and cyclic month encodings |
+| **Past residential electricity sales** | Sales from 3, 4, 5, 6, 12, 13, 14, 15, 24 and 36 months earlier, expressed relative to the recent 12-month average |
+| **Typical recent use** | The recent 12-month average, supplied in logarithmic form |
+| **Growth and variability** | Changes in 12-month and three-month averages compared with the corresponding earlier year, plus variation around the recent average |
 
-Use the repository's `scripts/refresh_snapshot.py` to validate source data, archive
-dated snapshots and promote `public/assets/homepulse-data.json` locally. Its previous
-valid data becomes the fallback. Run the JS and API checks, build, then publish the
-same source revision and artifact. Runtime source fetch failures never replace the
-bundled saved data. EIA live retrieval still requires the owner's personal key.
+These historical inputs come from the dataset; users do not enter them. The app's
+**state and month** select the saved forecast. **Home type and floor area** are used
+later in the household adjustment described in section 4C.
 
-## Sources
+**Historical cutoff:** for a target month, all electricity-use inputs are at least
+**three months old**. For example, the November 2026 forecast uses observations
+through August 2026. The recent 12-month average ends at that cutoff:
 
-[EIA monthly state electricity data](https://www.eia.gov/electricity/data/state/) and
-[RECS 2020](https://www.eia.gov/consumption/residential/data/2020/index.php?view=microdata).
-Plotly.js retains its MIT license header. U.S. boundary data are bundled from Plotly.
-HomePulse is Ghaida Aljuhani's MIT 1.125 project, not an EIA product.
+```python
+g["recent_mean"] = y.shift(3).rolling(12).mean()
+```
+
+Categorical encoding and XGBoost are fitted together in a scikit-learn pipeline.
+The selected model learns a log ratio relative to recent annual-average sales;
+predictions are converted back to MWh before evaluation. The current app uses the seasonal forecasts instead.
+
+| Stage | Target months | Role |
+|---|---|---|
+| Training | January 2013–September 2021 | Fit candidate models; earlier observations supply lag history |
+| Validation | January 2022–September 2023 | Choose among six prespecified XGBoost settings using mean state WAPE |
+| Refit | Through September 2023 | Fit the selected configuration before the historical test |
+| Test | January 2024–August 2026 | Compare predictions with actual sales for 1,632 later state-month records |
+
+The target month's actual electricity sales are excluded from prediction inputs.
+Saved-model predictions, metrics and cutoff rules are independently checked. The test
+uses updated lag histories for each month and revised historical source data; it is
+not a single forecast made 32 months in advance.
+
+Relevant code: [training pipeline](experiments/state-forecast-20261113/run_experiment.py)
+and [independent verification](experiments/state-forecast-20261113/verify_and_report.py).
+
+### C. Household calculation and app integration
+
+**How does a state forecast become a home estimate?** The app combines the saved
+state forecast with a survey-based home-profile factor in four steps:
+
+1. **Look up the state forecast.** Use the selected state and month to retrieve the
+   saved seasonal forecast of residential electricity sales in MWh.
+2. **Calculate the state average per account.** Multiply by **1,000** to convert MWh
+   to kWh, then divide by the assumed number of residential electricity accounts.
+   The account count is held at the latest observation allowed by the three-month
+   cutoff; it is not separately forecast.
+3. **Find a comparable home profile.** Use the selected home type and floor-area
+   band to find similar RECS 2020 homes. Calculate their survey-weighted mean annual
+   electricity use and divide it by the weighted mean for all retained survey homes
+   in the same comparison geography. This produces a unitless adjustment factor.
+4. **Apply the factor.** Multiply the forecast monthly state average per account by
+   that factor to obtain the monthly household planning estimate in kWh.
+
+The implemented formulas are:
+
+```text
+Monthly household scenario (kWh)
+  = forecast state residential sales (MWh)
+  × 1,000
+  ÷ assumed residential account count
+  × survey-weighted home-profile factor
+
+Home-profile factor
+  = survey-weighted annual mean for the selected home type and size band
+  ÷ survey-weighted annual mean for all retained homes in the same geography
+```
+
+**Worked example from the current app:** Massachusetts, December 2026, an apartment
+in a building with 5+ apartments, and 1,000 sq ft:
+
+| Calculation | Value (rounded) |
+|---|---:|
+| Forecast state residential sales | 1,768,520 MWh |
+| Assumed residential accounts | 2,914,008 |
+| State average: forecast × 1,000 ÷ accounts | 606.90 kWh/account for the month |
+| RECS home-profile factor | 0.7066 |
+| Home estimate: state average × factor | **429 kWh for the month** |
+
+The factor uses **149 Northeast survey homes** in the selected type and size band.
+Matching tries the state, then region, then national sample. A comparison needs at
+least **50 survey records** and an **effective sample size of 30**; unsupported
+profiles receive no estimate. Floor area is grouped into bands, so homes with the
+same type, geography and size band receive the same adjustment.
+
+This calculation assumes that relative differences between annual RECS 2020 home
+profiles also apply to the selected forecast month. Residential accounts and
+occupied homes are different populations. The result is a **household planning
+scenario** whose individual monthly accuracy requires separate validation; the
+state forecast's R² does not establish that accuracy.
+
+The comparison engine now records the rejected and selected geography attempts,
+validates the survey records and caches weighted group summaries. Browser checks
+reject inconsistent forecasts, factors or support decisions before displaying an
+estimate. See [matching and validation details](docs/code-walkthrough.md).
+
+Relevant code: [survey matcher](src/homepulse/peer_matching.py),
+[Python calculation](src/homepulse/monthly.py),
+[SQLite-to-web export](web-app-20261116/scripts/export_snapshot.py),
+[browser calculation](web-app-20261116/public/model.js)
+and [public interface](web-app-20261116/public/app.js).
+
+### D. Evaluation and software verification
+
+**State forecasting — same 1,632 test observations:**
+
+| Metric | XGBoost | Prior three-year same-month mean |
+|---|---:|---:|
+| MAE, MWh per state-month | 151,477 | 133,306 |
+| WAPE | 6.09% | 5.36% |
+| Pooled R² (secondary) | 0.9902 | 0.9924 |
+
+R² measures how well predictions explain variation in the actual values. MAE is the
+average absolute error; WAPE is total absolute error divided by total actual sales.
+The seasonal baseline performs better overall. Pooled R² also reflects differences
+in state size; median within-state XGBoost R² is 0.852. All per-state results are kept
+in the [state metrics](reports/monthly/test-state-metrics.csv).
+
+**State-by-state evidence:** the seasonal method wins in 48/51 historical series;
+Maine, New Mexico and Oregon favour XGBoost. The same method is used for all users.
+
+![Historical errors by state](reports/final-evaluation-20261129/state-errors.png)
+
+**New-month check:** September 2026 was not in that historical test. Saved forecasts,
+without retraining, have MAE 317,248 MWh for seasonal versus 319,997 for XGBoost.
+Both underpredict substantially; the seasonal method wins in 26/51 series.
+[All September state results, source hashes and limitations](reports/john-final-review-20261129/report.md).
+
+![Predicted and actual state electricity sales](reports/monthly/overall-xgboost-predicted-vs-actual.png)
+
+*The graph evaluates state electricity sales. Its score does not measure individual
+household accuracy. See the [state evaluation report](reports/monthly/accuracy-check-20261114/accuracy-review.md).*
+
+**Current annual household follow-up:** 3,515 supported evaluation homes, MAE
+**4,264 kWh/year** versus **4,770** for a development-only regional median: **10.6%**
+improvement. R² is **0.279**. The original 15% improvement criterion was not met;
+56 more homes lacked support. Weighted MAE is 4,090 kWh/year. This is a follow-up
+on previously explored 2020 observations, not fresh external validation.
+
+![Annual household error by home type](reports/final-evaluation-20261129/household-errors.png)
+
+The [independent annual reconstruction](reports/abel-household-review-20261129/report.md)
+also reports median and 90th-percentile absolute errors, signed bias, home-type ×
+region results, and a second baseline without the household adjustment. All saved
+supported estimates and subgroup MAEs reproduce; no outcomes were trimmed to improve scores.
+
+![State forecast errors for both methods](reports/final-evaluation-20261129/state-errors.png)
+
+The [full report](reports/final-evaluation-20261129/report.md) includes subgroup errors,
+calibration coverage and limitations. Annual results do not establish monthly
+household accuracy. A seasonal state model does not materially improve the household
+error relative to the earlier XGBoost-based household calculation.
+
+**Software verification:** Python tests cover matching, calculations and refresh
+promotion. JavaScript checks cover 3,366 supported Python/browser scenarios, 408
+unsupported groups, 24 corrupted payloads, independent comparisons and fallback loading.
+See [verification evidence](docs/final-verification.md) for the executed checks and limits.
+
+These checks establish implementation consistency separately from predictive accuracy.
+
+## 5. Demo — current guide and historical screenshots
+
+**November 30 interface update:** illustrated home choices, example profiles, a direct “Compare this home” action, and a printable comparison. [Changes and verification](docs/customer-experience-20261130.md). Existing calculations and evidence are unchanged.
+
+**Final demonstration:** follow the [current December walkthrough](docs/final-demo.md)
+and [readiness audit](docs/final-readiness.md). Current observations end September;
+October–December are available. The images in 5.1–5.6 below are dated midpoint
+examples, retained as historical evidence. Their months and numbers are not the
+current final-demo instructions.
+
+[Open HomePulse](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/) to try
+the planner. These historical screenshots were captured from the published app on
+November 17, 2026. The example uses **Massachusetts, November 2026, a 1,000 sq ft
+apartment in a building with 5+ apartments**.
+
+### 5.1 Choose a location and month
+
+![HomePulse location map with Massachusetts selected and November 2026 chosen](docs/images/demo/01-location.jpg)
+
+Click a state on the interactive **Plotly U.S. map**, or select it from the dropdown.
+The selected state is highlighted in mint. Choose an available month from
+**September–November 2026**. These choices load the corresponding saved state forecast
+and update the estimate and charts. The screenshot shows Massachusetts and November.
+
+### 5.2 Describe the home and check its comparison group
+
+![Apartment type and 1,000 square foot input alongside the supporting survey group](docs/images/demo/02-home-details.jpg)
+
+Choose a home type and enter the floor area of the **individual home or apartment**,
+then click **Update my estimate**. “5+ apartments” means the number of apartments in
+the building, not bedrooms; 1,000 sq ft refers to this apartment alone. The support
+panel shows **149 comparable Northeast survey homes**. A regional group is used
+because the matching Massachusetts sample is too small. Survey weights are applied
+when calculating the comparison factor.
+
+### 5.3 Read the estimate and compare it with the state average
+
+![Monthly apartment estimate of 338 kWh compared with the state account average of 479 kWh](docs/images/demo/03-estimate.jpg)
+
+This example produces approximately **338 kWh for the selected month**, compared
+with **479 kWh per residential account** in the state. The Plotly bars show the
+forecast state average in blue and the adjusted home profile in mint—about **29%
+below** the state average. Both values are estimates. The household result is a
+planning scenario based on a state forecast and historical survey profiles; it is
+not a measured bill or a validated prediction for this individual apartment.
+
+### 5.4 Explore the state's electricity outlook
+
+![Massachusetts residential electricity outlook with recorded sales and a labeled forecast boundary](docs/images/demo/04-electricity-outlook.jpg)
+
+The blue line shows **recorded monthly residential electricity sales** for the whole
+state. The mint dashed line shows the saved **September–November 2026 forecasts**.
+August connects to September with a dashed segment, and **Forecast begins** marks
+the first forecast month. Hover over the Plotly chart to inspect monthly values.
+The vertical axis is **MWh for all residential accounts in the state**, whereas the
+home estimate above is **kWh for one home profile**.
+
+### 5.5 Understand the calculation and save the result
+
+![HomePulse How it works page explaining the location, home profile and household scenario formula](docs/images/demo/05-how-it-works.jpg)
+
+The **How it works** page explains the three user steps and the calculation:
+state forecast × 1,000 ÷ residential accounts × home-profile factor. It also provides
+data-source links and explains the research snapshot and comparison rules. Return
+to **Estimate** and choose **Download this estimate** to save a JSON report containing
+the selected profile, calculation results, snapshot date and source links. Planner
+entries stay in the browser. API playground requests are sent to the HomePulse server; the application does not persist them.
+
+### 5.6 Inspect the calculation and geographic fallback
+
+![Calculation and matching evidence in the November 18 local preview](docs/images/demo/06-calculation-evidence.png)
+
+Expand **See the calculation & matching evidence** below the estimate. Four steps
+show the state forecast, the account average, the survey factor and the final kWh.
+The decision table explains why Massachusetts' **17 matching homes** fail the support
+rules and the **149 Northeast homes** are used instead. Its effective count also
+checks whether a few large survey weights dominate the sample. The download includes
+this decision trail and the database checksum. This image was captured from the
+tested local November 18 update; the earlier walkthrough images show the November 17 release.
+
+To run the same prepared interface locally:
+
+```bash
+python3 -m http.server 8767 --directory web-app-20261116/public
+```
+
+Open `http://127.0.0.1:8767/`. This serves the planner only, without API routes. The prepared web snapshot does not require an ML package
+installation. For the website plus API, follow the Node setup in [API documentation](docs/public-api.md). Full build and verification commands are in [setup instructions](docs/setup.md).
+
+### 5.7 Compare two homes
+
+Open **Compare two homes**. Each card has its own state, home type and unit floor area;
+the month is shared. For **December 2026** in the current snapshot, Massachusetts apartments in
+5+ unit buildings at 1,000 and 1,800 sq ft give roughly **429 and 519 kWh/month**.
+The approximately 91 kWh difference (calculated before rounding) compares planning
+scenarios, not guaranteed savings. The screenshot below predates this refresh. Each card
+shows its support geography; the larger profile expands to national survey support.
+Open annual accuracy evidence and download both profiles with their assumptions.
+
+![Two-home comparison](docs/images/demo/07-compare-two-homes.jpg)
+
+### Photo-assisted home selection
+
+Buyers and renters can upload an exterior photo in Estimate or either comparison card.
+The server-side recognition implementation suggests detached, attached/townhouse,
+mobile/manufactured, apartment, or unknown. The visitor confirms a suggestion before
+it changes the calculation. Apartment buildings need the visitor to choose **2–4** or
+**5+ apartments**; the system does not guess a building’s exact unit count.
+
+The photo follows **Compare this home** into Home A. Each card can independently
+change/remove its photo. HomePulse keeps previews only in tab memory and excludes
+photos from JSON downloads. When connected, recognition sends a resized image to
+OpenAI through the server; the UI explains this before upload. It does not infer
+location, size or electricity use, or improve the validation of the numeric estimate.
+
+**Activation status:** the code and automated checks are ready. Hosted recognition
+still requires a server secret and available API credits; a successful live classification
+has not yet been verified. When the key is absent the published form clearly reports
+that recognition is not connected, while manual selection and photo previews work.
+See [photo implementation, setup and checks](docs/property-photos.md).
+
+### 5.8 Use the public API from another application
+
+Open the [API playground](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/developers),
+choose a profile and click **Send request**. The response includes monthly kWh,
+comparison-group support, the calculation and data dates. GET and POST use the same
+`public/model.js` calculation as the planner. Unsupported months or weak survey support
+return a structured error, not a made-up estimate. See the [API guide](docs/public-api.md)
+for curl, Python and JavaScript examples, OpenAPI, errors and the local server setup.
+
+This API exposes the existing planning calculation; it does not establish new monthly
+household accuracy. The offline EIA API adapter refreshes source data separately.
+
+## 6. Risks and evidence limits
+
+- **Household monthly accuracy:** RECS labels are annual. The separate Raleigh study
+  supplies actual billing-period evidence, with substantial errors; it does not
+  establish nationwide monthly accuracy. Annual MAE is not monthly error, and a
+  state forecast score does not validate one home's result.
+- **Changing data and behavior:** the household factors come from 2020; source releases
+  are delayed. Monthly state refreshes do not update the household survey.
+- **Weak comparison support:** some profiles require broader geography; unsupported
+  cases receive no estimate. Counts alone are not proof of accuracy.
+
+The [refresh workflow](docs/data-refresh.md) accepts EIA API v2 or workbook inputs,
+validates candidates before local promotion and preserves the last valid snapshot.
+The API client is implemented and tested with HTTP fixtures; live verification awaits
+a personal key. Automatic scheduling/publication and monthly household intervals are not implemented.
+
+## 7. Final status and evidence limits
+
+**Implemented:** state data preparation and forecasting, weighted household profiles,
+annual evaluation, the Raleigh billing-period study, two-home comparison, checked
+refresh/fallback, and the public HomePulse estimate API. The [final materials](docs/final/README.md)
+connect those changes to a renter's decision and include a one-minute live demo.
+
+**What the evidence does and does not establish:**
+
+- The seasonal method has lower historical state error overall. Its small advantage
+  in the new September check is one-month monitoring evidence, not proof for every state.
+- Annual household errors are reported by type and region against named baselines.
+  The independent reconstruction uses frozen historical groups; it is not a new
+  untouched validation sample.
+- The completed [Raleigh case study](reports/raleigh-billing-evaluation-20261129/report.md)
+  contains 135 bills from 27 homes. It improves on the state-account comparison in
+  average absolute error, but individual misses remain substantial. Exact bill
+  periods and a narrow local sample do not establish nationwide calendar-month
+  reliability or a validated monthly prediction interval.
+- A live workbook refresh and saved-data fallback were verified. The EIA API adapter
+  is implemented and fixture-tested, but authenticated live EIA retrieval awaits a
+  personal key. Automatic scheduling/publication is not implemented. This is
+  separate from the working public HomePulse API.
+- No prospective-user study was conducted. No participant findings are claimed.
+
+**Recording handoff:** the [five-minute script](docs/final/HomePulse_Final_5_Minute_Script.txt)
+reserves 3:20–4:20 for the app. Record that segment separately if preferred, then
+merge it at the slide 9 cue. Add the final video link after recording; the existing
+YouTube link is the midpoint video.
+
+Further development would test untouched state periods and broader monthly household
+observations, including uncertainty and weak-support cases. These are future validation
+opportunities, not completed results or prerequisites claimed to be finished.
+
+## Repository guide
+
+| Location | Contents |
+|---|---|
+| `README.md` | Project purpose, completed work, technology, code, demo, results and next steps |
+| `data/` | Original EIA state workbook, cleaned residential sales CSV and provenance |
+| `docs/` | Final and midpoint presentations, architecture, data/cleaning, evaluation, setup, feedback and RECS codebook |
+| `scripts/` | Source download, SQLite build, chart generation and repository checks |
+| `src/homepulse/` | Python calculation, data utilities and Streamlit prototype |
+| `experiments/` | Selected state, household and apartment investigations |
+| `reports/` | Evaluation graphs, metrics, test predictions and audit evidence |
+| `tests/` | Python tests for implementation behavior |
+| `web-app-20261116/` | Public web app, aggregate snapshot and browser/Python checks |
+
+The [file manifest](docs/github-upload-files.txt) lists the selected repository contents.
+The complete [architecture description](docs/architecture.md) explains storage,
+execution paths, units and model artifacts. [Instructor feedback responses](docs/feedback-response-20261114.md)
+connect the implementation evidence to Abel and John's suggestions.

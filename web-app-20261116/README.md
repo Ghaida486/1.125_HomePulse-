@@ -8,13 +8,6 @@ provide the existing browser planner. Python/SQLite preparation remains offline.
 · [API playground](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/developers)
 · [OpenAPI contract](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/api/openapi.json)
 
-## Optional local property photos
-
-`public/home-photo.js` provides file selection, mobile camera capture, local resizing,
-preview and removal. Estimate and comparison controllers keep separate in-memory
-photo references. Images are never sent to the API or saved in browser storage; reload
-clears them. Home type is selected manually and all calculation inputs remain unchanged.
-
 ## Run locally
 
 Use Node.js 22.13+ and pnpm 11.25.0. From this directory:
@@ -102,3 +95,38 @@ bundled saved data. EIA live retrieval still requires the owner's personal key.
 [RECS 2020](https://www.eia.gov/consumption/residential/data/2020/index.php?view=microdata).
 Plotly.js retains its MIT license header. U.S. boundary data are bundled from Plotly.
 HomePulse is Ghaida Aljuhani's MIT 1.125 project, not an EIA product.
+
+## Photo-assisted home selection
+
+The Estimate form and both comparison cards accept an exterior photo. The server-only
+`POST /api/home-type` route uses OpenAI Responses with `gpt-4.1-mini` and a strict
+category schema. A suggestion needs the visitor’s confirmation before changing the
+home-type input. Apartment photos require a separate choice of 2–4 or 5+ apartments
+in the building. Interiors and unclear photos leave selection manual. Classification
+does not infer size, state or electricity use, and does not validate the energy estimate.
+
+`GET /api/home-type` returns only whether the service has a configured key. If it is
+not connected, the UI keeps reference-photo uploads and manual type selection usable.
+The deployed recognition service needs `OPENAI_API_KEY` configured as a **server
+secret** and an API account with available credits. Adding a local file does not
+configure production. A real successful classification remains to be verified after
+hosted configuration and credit activation; automated tests use mocked provider responses.
+
+For local development, put `OPENAI_API_KEY` in the ignored `.env.local`, protect it
+with file permissions `600`, and run `pnpm dev`. Do not prefix it with `VITE_` or
+`NEXT_PUBLIC_`. For hosting, configure the same key through the hosting platform’s
+secret settings and redeploy. Never upload `.env.local` to GitHub or public assets.
+
+The browser resizes and re-encodes uploads before sending them; HomePulse does not
+persist the images. The upstream request uses `store: false`; this does not override
+the provider’s abuse-monitoring/data-retention policy. The UI discloses the upload.
+The handler rejects cross-origin requests, remote image URLs, oversized images and
+invalid image signatures; bounds request time/output; and returns safe errors.
+Its 6-per-client / 60-total-per-hour limiter is **per Worker isolate**, so it is a
+best-effort abuse control, not a global cost cap. Configure provider project limits
+and monitoring before broad use. No photos are included in JSON reports.
+
+Code: `public/home-photo.js`, `lib/home-type-recognition.mjs`,
+`app/api/home-type/route.ts`. Tests: `tests/home-type-recognition.test.mjs` and
+`tests/home-photo.test.mjs` (19 checks including confirmation, unit-band selection,
+unknown results, validation, throttling and failure fallback).

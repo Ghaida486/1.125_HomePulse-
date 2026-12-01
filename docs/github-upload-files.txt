@@ -311,3 +311,8 @@ web-app-20261116/tests/household-evidence.test.mjs
 web-app-20261116/tsconfig.json
 web-app-20261116/vite.config.ts
 web-app-20261116/worker/index.ts
+
+web-app-20261116/lib/home-type-recognition.mjs
+web-app-20261116/app/api/home-type/route.ts
+web-app-20261116/tests/home-type-recognition.test.mjs
+web-app-20261116/tests/home-photo.test.mjs

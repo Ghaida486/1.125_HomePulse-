@@ -1,30 +1,62 @@
-# Optional property photos — December 1, 2026
+# Photo-assisted home selection — December 1, 2026
 
-## Customer workflow
+## Workflow
 
-1. On Estimate, select the state and month.
-2. Under “What kind of home?”, choose an existing photo or use Take photo on a supported phone.
-3. Select the home type yourself and enter the floor area of your own unit.
-4. Read the estimate with the photo beside it. Compare this home carries its photo to Home A.
-5. Add a different image to Home B, or change/remove either comparison image independently.
+1. Choose a state and month, then upload a JPG, PNG or WebP exterior photo (up to 10 MiB).
+2. When the service is configured, the browser resizes it to at most 1,400 pixels and sends a JPEG without copying original EXIF metadata.
+3. The same-origin server endpoint calls OpenAI and validates a structured category response.
+4. Confirm the suggested type to update the estimate. For apartments, confirm the building’s unit band separately. Unclear photos remain manual.
+5. Enter the floor area of your own home or apartment. Compare this home carries its photo to Home A; Home B has a separate image.
 
-## Engineering
+## Architecture
 
-- `public/home-photo.js`: accepts nonempty JPEG/PNG/WebP images up to 10 MiB; browser decoding rejects corrupt images. Canvas resizes to at most 1,400 pixels on the longest edge and creates a JPEG preview without copying original file metadata.
-- Photo references are in JavaScript memory only. No image upload endpoint, external image service, browser storage or model inference is used. Reload clears all photos.
-- Each picker tracks pending selection revisions so a slow decode cannot restore a removed or superseded photo.
-- `app.js` and `compare.js` share the picker and renderer. The estimate/photo handoff copies the immutable preview reference; replacing or removing Home A does not mutate the original picker or Home B.
-- State, month, home type and floor area remain the only calculation inputs. `model.js`, forecast snapshots, survey matching and the API are unchanged.
-- Original photos are not in JSON reports. A user-initiated print may include the displayed thumbnail.
+```mermaid
+flowchart LR
+  U[Exterior photo upload] --> B[Browser resize and metadata removal]
+  B --> S[Server: POST /api/home-type]
+  S --> O[OpenAI Responses API: structured category]
+  O --> V[Server validates allowed category]
+  V --> C[Visitor confirms type / apartment unit band]
+  C --> E[Existing HomePulse planning calculation]
+```
 
-## Executed checks
+The photograph does not train the energy model or supply an electricity target. Only the confirmed home-type field changes; state, month and unit size remain user inputs. A type suggestion is not a certified property classification. No classification accuracy score has been established.
 
-- Existing parity/contract/final checks passed: 3,366 Python parity cases, 408 unsupported groups, and the API/household evidence tests (26 passed).
-- Accepted JPG/PNG/WebP; rejected SVG/HEIC, empty files and over-limit files.
-- Browser upload rendered the image. The same 1,800 sq ft Massachusetts detached profile remained at 653 kWh before and after upload.
-- Manual type and area changes remained functional with a photo: a 1,000 sq ft Massachusetts apartment in a 5+ unit building gave 429 kWh in December 2026.
-- Compare this home copied the photo to Home A only. Removing it there left the original estimate photo intact and the numeric output unchanged.
-- Reload removed the photo. Desktop and mobile layouts had no horizontal overflow.
-- Actual phone-camera hardware was not exercised; the capture input requests the rear-facing camera where the browser supports it, otherwise the platform file picker is used.
+## Secrets and privacy
 
-Test images were local demonstration fixtures, not photos submitted by real customers.
+- `OPENAI_API_KEY` lives in ignored `.env.local` locally (mode 600); production requires the hosting service’s secret settings and a redeployment.
+- No key is embedded in browser JavaScript, source control, images or the Sites manifest. Never create a `VITE_`/`NEXT_PUBLIC_` variant.
+- The UI discloses that recognition sends the resized image to OpenAI. Avoid uploading photos you do not have permission to use.
+- HomePulse does not persist photos or log provider payloads. Previews clear on reload; exported JSON excludes them. The printable comparison includes visible thumbnails.
+- Requests specify `store: false`. Provider retention/abuse-monitoring policies still apply; do not claim zero retention by the provider.
+
+## Bounded service
+
+`lib/home-type-recognition.mjs` accepts only same-origin JSON uploads, validates MIME/base64 and image signatures, caps decoded images at 2 MiB, rejects arbitrary URLs and extra prompt fields, sets a 25-second upstream timeout and 200-token output limit, and normalizes model output to fixed categories. Invalid/provider/refusal responses never silently choose a home type.
+
+A per-isolate limiter allows at most six requests per client and sixty total per hour. It is best-effort: Worker restarts, multiple isolates or spoofed non-browser callers can evade it. Origin checks are not authentication. Provider project limits and monitoring remain necessary for broader public use; no hard global spending cap is claimed.
+
+## Verification and current status
+
+- 19 new automated checks pass: categories, confirmation before selection, apartment unit-band clarification, unknown-photo handling, malformed and oversized input, cross-origin rejection, rate limiting, safe provider errors, and removal.
+- Existing data/API checks pass, including 3,366 Python parity cases, 408 unsupported groups, 22 public API tests and four household-evidence tests.
+- A local browser upload displayed its photo and left the existing estimate and manual controls usable when recognition failed.
+- The live OpenAI smoke test reached the service but returned a credit-exhaustion error. This is **not** a successful real classification or a classification-accuracy evaluation.
+- Hosted secret configuration is pending. The deployed form reports recognition as not connected until a server key is configured. Local `.env.local` does not automatically configure production.
+
+## Files
+
+- `web-app-20261116/public/home-photo.js`: upload, preview, request, confirmation and error UI.
+- `web-app-20261116/lib/home-type-recognition.mjs`: provider request, constraints and safe results.
+- `web-app-20261116/app/api/home-type/route.ts`: server-only Cloudflare/Vinext route.
+- `web-app-20261116/tests/home-type-recognition.test.mjs`: server checks with mocked provider results.
+- `web-app-20261116/tests/home-photo.test.mjs`: confirmation and apartment-choice behavior.
+
+## Setup
+
+1. Configure `OPENAI_API_KEY` in ignored `.env.local` for development; never paste it into a README or commit it.
+2. For public deployment, add that name as a secret in the hosting environment and redeploy the saved source.
+3. Ensure API billing has available credit and configure project usage limits.
+4. Run `pnpm test`, build and perform a real exterior-photo smoke test. Keep manual correction available.
+
+Documentation: [OpenAI image input](https://developers.openai.com/api/docs/guides/images-vision), [structured outputs](https://developers.openai.com/api/docs/guides/structured-outputs), and [provider data controls](https://platform.openai.com/docs/guides/your-data).

@@ -58,7 +58,7 @@ function download(){if(!current)return;const report={project:'HomePulse',descrip
 try{const loaded=await loadSnapshot(fetch,validateSnapshot);data=loaded.data; if(loaded.fallback){$('fallback-status').hidden=false;}
  evaluation=await loadAnnualEvidence(fetch);stateOptions($('state'));data.metadata.estimate_months.forEach(x=>$('month').add(new Option(monthName(x),x)));$('month').value=data.metadata.estimate_months.at(-1);
  comparison=setupComparison(data,evaluation,chart);
- homePhoto=mountHomePhoto($('home-photo'),{onChange:photo=>renderHomeReference($('result-home-art'),Number($('home-type').value),photo)});
+ homePhoto=mountHomePhoto($('home-photo'),{onChange:photo=>renderHomeReference($('result-home-art'),Number($('home-type').value),photo),onConfirm:kind=>{$('home-type').value=String(kind);update()}});
  mountHomeChoices($('home-type-cards'),kind=>{$('home-type').value=String(kind);update()});
  $('intro-home-a').innerHTML=homeArt(2);$('intro-home-b').innerHTML=homeArt(5);$('intro-home-c').innerHTML=homeArt(3);
  document.querySelectorAll('[data-preset]').forEach(button=>button.addEventListener('click',()=>{

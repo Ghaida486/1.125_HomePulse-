@@ -28,6 +28,10 @@ docs/final-evaluation-protocol.json
 docs/final-feedback-response.md
 docs/final-readiness.md
 docs/final-verification.md
+docs/final/HomePulse_Deliverable_3_Final.pdf
+docs/final/HomePulse_Deliverable_3_Final.pptx
+docs/final/HomePulse_Final_5_Minute_Script.txt
+docs/final/README.md
 docs/github-upload-files.txt
 docs/household-validation-plan-20261114.md
 docs/images/demo/01-location.jpg

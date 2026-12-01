@@ -13,6 +13,7 @@ technologies, architecture, code, demo, risks and next steps.
 
 | Document | Purpose |
 |---|---|
+| [Final presentation and five-minute recording guide](final/README.md) | Editable PowerPoint with notes, slides-only PDF and timed script; includes a 60-second live app demo and midpoint-to-final changes |
 | [Midpoint presentation and video script](midpoint/video-script.md) | Deck and notes aligned with the 4:57 recording; slide 11 risks and slide 12 final-project plan |
 | [Visual app walkthrough](../README.md#5-demo--what-currently-works) | Dated midpoint screenshots and a link to the current December walkthrough, with explanations of the inputs, estimate, forecast chart and calculation |
 | [Code walkthrough](code-walkthrough.md) | Forecast feature safeguards, survey matching, browser contracts and their challenge tests |
@@ -47,7 +48,7 @@ implement the guide's full replicate-weight uncertainty procedure.
 - [One renter’s decision: click-by-click demo](final-demo.md).
 - [John’s review: model choice, all-state errors and a new September check](../reports/john-final-review-20261129/report.md).
 - [Live workbook refresh provenance](../reports/john-final-review-20261129/refresh-receipt.json).
-- [Real-user test instructions](usability-test.md); no participant results yet.
+- [Prepared user-test instructions](usability-test.md); no prospective-user study was conducted.
 
 ## Evaluation evidence
 
@@ -59,7 +60,8 @@ implement the guide's full replicate-weight uncertainty procedure.
 - [Household historical report](../reports/household-validation-20261115/household-validation-report.md)
 - [Apartment input experiment](../reports/apartment-inputs-20261116/apartment-input-report.md)
 
-The current midpoint presentation and recording guide are included under `docs/midpoint/`.
+The current final presentation and five-minute recording guide are under `docs/final/`.
+The midpoint presentation and recording guide remain archived under `docs/midpoint/`.
 Older recording drafts, the course handout and duplicate figure formats are excluded.
 
 - [Public HomePulse API](public-api.md): endpoints, input contract, examples, fallback and verification.

@@ -1,10 +1,24 @@
 # HomePulse
 
-**Household electricity planning · Final development**  
+**Household electricity planning · Final project**  
 Ghaida Aljuhani · MIT 1.125: Architecting and Engineering Software Systems  
 Updated November 30, 2026
 
 [Open the working app](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/) · [Installation and reproduction](docs/setup.md) · [Detailed architecture](docs/architecture.md) · [Supporting documents](docs/README.md)
+
+**Final presentation:** [PowerPoint with speaker notes](docs/final/HomePulse_Deliverable_3_Final.pptx) · [Slides-only PDF](docs/final/HomePulse_Deliverable_3_Final.pdf) · [Timed narration and demo clicks](docs/final/HomePulse_Final_5_Minute_Script.txt).
+The recording plan is **5:00 total, including a 60-second live app demo from 3:20 to 4:20**. The final video has not yet been recorded; the midpoint recording below is historical.
+
+### What improved since the midpoint
+
+| Area | At the midpoint | Final implementation |
+|---|---|---|
+| Forecast choice | XGBoost prototype; seasonal baseline reported | Seasonal average selected for users, with state errors and a new-month check |
+| Household evidence | Initial annual diagnostic and support trail | Independent reconstruction of the annual diagnostic, subgroup errors, and a separate real-bill study |
+| Customer workflow | One-home estimate and state-average chart | Two-home comparison, illustrated choices, printable results and JSON download |
+| Data and delivery | Saved research snapshot | Validated refresh/fallback workflow and a public API sharing the browser calculation |
+
+The annual diagnostic already existed at midpoint; the later reconstruction checks it rather than creating a new untouched test. The final work improves the evidence and workflow, while individual monthly household reliability remains unestablished.
 
 **Household evaluation first:** [Abel's annual household review](reports/abel-household-review-20261129/report.md)
 reconstructs predictions from source data and frozen household groups. For apartments
@@ -32,7 +46,7 @@ forecasts, because that method beat XGBoost in the historical comparison.
 [Final feedback response](docs/final-feedback-response.md) · [Evaluation and graphs](reports/final-evaluation-20261129/report.md) · [User test kit](docs/usability-test.md)
 
 The [midpoint README](docs/midpoint/README-at-midpoint.md) and recording remain archived.
-No prospective-user results have been collected yet.
+No prospective-user study was conducted. Automated checks and demonstration scenarios are not user feedback.
 
 **[Watch the midpoint check-in video (4:57)](https://www.youtube.com/watch?v=nplYGP2KTqo)**
 
@@ -462,8 +476,10 @@ household accuracy. The offline EIA API adapter refreshes source data separately
 
 ## 6. Risks and evidence limits
 
-- **Household monthly accuracy:** current labels are annual. Annual MAE is not monthly
-  error, and a state forecast score does not validate one home's result.
+- **Household monthly accuracy:** RECS labels are annual. The separate Raleigh study
+  supplies actual billing-period evidence, with substantial errors; it does not
+  establish nationwide monthly accuracy. Annual MAE is not monthly error, and a
+  state forecast score does not validate one home's result.
 - **Changing data and behavior:** the household factors come from 2020; source releases
   are delayed. Monthly state refreshes do not update the household survey.
 - **Weak comparison support:** some profiles require broader geography; unsupported
@@ -474,25 +490,39 @@ validates candidates before local promotion and preserves the last valid snapsho
 The API client is implemented and tested with HTTP fixtures; live verification awaits
 a personal key. Automatic scheduling/publication and monthly household intervals are not implemented.
 
-## 7. Remaining final work
+## 7. Final status and evidence limits
 
-1. Run the [3–5-person user test](docs/usability-test.md), document actual observations
-   and fix misunderstandings. Results are currently blank.
-2. Run the [external monthly household check](docs/monthly-household-validation.md)
-   when suitable observed data is obtained. A two-step runner now freezes predictions
-   before reading actuals, compares with the state-account baseline and checks errors
-   and interval coverage by subgroup. NEEA RBSA is a candidate requiring access and
-   meter/coverage verification. No external monthly results are available yet;
-   outputs remain planning scenarios.
-3. Evaluate an untouched future state period when suitable observations are available.
-   The current method choice used an already inspected historical test.
-4. Record a focused final demo connecting a renter's comparison to the calculation,
-   method choice, evidence and limitations.
+**Implemented:** state data preparation and forecasting, weighted household profiles,
+annual evaluation, the Raleigh billing-period study, two-home comparison, checked
+refresh/fallback, and the public HomePulse estimate API. The [final materials](docs/final/README.md)
+connect those changes to a renter's decision and include a one-minute live demo.
 
-Implemented since midpoint: two-home comparison, seasonal default, annual diagnostic
-and support evidence, plus checked refresh/fallback and a public read-only estimate API. The EIA API adapter has now been
-added alongside the workbook option. A real API retrieval is still pending; no
-fixture-based check is reported as a successful live connection.
+**What the evidence does and does not establish:**
+
+- The seasonal method has lower historical state error overall. Its small advantage
+  in the new September check is one-month monitoring evidence, not proof for every state.
+- Annual household errors are reported by type and region against named baselines.
+  The independent reconstruction uses frozen historical groups; it is not a new
+  untouched validation sample.
+- The completed [Raleigh case study](reports/raleigh-billing-evaluation-20261129/report.md)
+  contains 135 bills from 27 homes. It improves on the state-account comparison in
+  average absolute error, but individual misses remain substantial. Exact bill
+  periods and a narrow local sample do not establish nationwide calendar-month
+  reliability or a validated monthly prediction interval.
+- A live workbook refresh and saved-data fallback were verified. The EIA API adapter
+  is implemented and fixture-tested, but authenticated live EIA retrieval awaits a
+  personal key. Automatic scheduling/publication is not implemented. This is
+  separate from the working public HomePulse API.
+- No prospective-user study was conducted. No participant findings are claimed.
+
+**Recording handoff:** the [five-minute script](docs/final/HomePulse_Final_5_Minute_Script.txt)
+reserves 3:20–4:20 for the app. Record that segment separately if preferred, then
+merge it at the slide 9 cue. Add the final video link after recording; the existing
+YouTube link is the midpoint video.
+
+Further development would test untouched state periods and broader monthly household
+observations, including uncertainty and weak-support cases. These are future validation
+opportunities, not completed results or prerequisites claimed to be finished.
 
 ## Repository guide
 
@@ -500,7 +530,7 @@ fixture-based check is reported as a successful live connection.
 |---|---|
 | `README.md` | Project purpose, completed work, technology, code, demo, results and next steps |
 | `data/` | Original EIA state workbook, cleaned residential sales CSV and provenance |
-| `docs/` | Architecture, data/cleaning, evaluation, setup, feedback and RECS codebook |
+| `docs/` | Final and midpoint presentations, architecture, data/cleaning, evaluation, setup, feedback and RECS codebook |
 | `scripts/` | Source download, SQLite build, chart generation and repository checks |
 | `src/homepulse/` | Python calculation, data utilities and Streamlit prototype |
 | `experiments/` | Selected state, household and apartment investigations |

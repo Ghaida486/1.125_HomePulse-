@@ -359,8 +359,6 @@ also reports median and 90th-percentile absolute errors, signed bias, home-type 
 region results, and a second baseline without the household adjustment. All saved
 supported estimates and subgroup MAEs reproduce; no outcomes were trimmed to improve scores.
 
-![State forecast errors for both methods](reports/final-evaluation-20261129/state-errors.png)
-
 The [full report](reports/final-evaluation-20261129/report.md) includes subgroup errors,
 calibration coverage and limitations. Annual results do not establish monthly
 household accuracy. A seasonal state model does not materially improve the household

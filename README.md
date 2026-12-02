@@ -289,6 +289,20 @@ and [public interface](web-app-20261116/public/app.js).
 
 **State forecasting — the same 1,632 historical test observations:**
 
+**XGBoost state forecasting — predicted versus actual electricity sales**
+
+XGBoost achieved a **pooled test R² of 0.990 (approximately 0.99)** across
+**1,632 state-month observations** from **January 2024 through August 2026**,
+covering all **50 states and Washington, D.C.** Each point compares recorded EIA
+residential electricity sales with the XGBoost prediction for one state and month.
+The axes are measured in **million MWh**.
+
+![XGBoost state forecasting: predicted versus actual monthly residential electricity sales; pooled R² 0.990](reports/monthly/overall-xgboost-predicted-vs-actual.png)
+
+*This R² evaluates state-level residential electricity sales. It is not a measure
+of an individual home's electricity-estimate accuracy. The pooled score also
+reflects differences in state size; the state-by-state errors below provide further context.*
+
 | Metric | XGBoost | Prior three-year same-month mean |
 |---|---:|---:|
 | MAE, MWh per state-month | 151,477 | 133,306 |

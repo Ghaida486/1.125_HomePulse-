@@ -15,11 +15,11 @@ at the project owner's request. This remains an unfulfilled suggestion, with no
 participant findings claimed. Further features are not needed to describe the work
 accurately; the final demonstration must preserve these distinctions.
 
-## Abel: request-by-request
+## Household evaluation requirements
 
 | Request | Evidence | Assessment |
 |---|---|---|
-| Put household evaluation before another feature | [Independent annual reconstruction](../reports/abel-household-review-20261129/report.md), frozen IDs and development-only profile factors | Addressed with historical annual evidence; not a new external test |
+| Put household evaluation before another feature | [Independent annual reconstruction](../reports/annual-household-evaluation-20261129/report.md), frozen IDs and development-only profile factors | Addressed with historical annual evidence; not a new external test |
 | Show how far an apartment estimate misses | Apartment categories have annual MAE, median/p90 error and signed bias; all five home types and regions retained | Addressed; nationwide category errors, not a Massachusetts monthly guarantee |
 | Compare with a simple method | Regional median and unadjusted state/account baseline, scored on the same supported households | Addressed; overall 4,264 vs 4,770 kWh/year MAE, a 10.6% improvement. Original 15% target was not met |
 | If observations are annual, keep the check annual | App labels annual evidence and API returns no monthly prediction interval | Addressed. Monthly accuracy remains unestablished, as the evidence limitation requires |
@@ -32,12 +32,12 @@ are not a prediction range for the apartment in the demo. The overall study acco
 for all 3,571 evaluation homes: 3,515 supported and 56 unsupported. Mobile homes do
 not beat the simple baselines. No subgroup is hidden to improve the narrative.
 
-## John: request-by-request
+## Forecasting and product requirements
 
 | Request | Evidence | Assessment |
 |---|---|---|
 | Make the baseline central and choose the user-facing method | Seasonal three-year same-month mean is the uniform public default. Historical MAE 133,306 vs XGBoost 151,477 MWh; all state errors are published | Addressed. No per-state winner selection after viewing test errors |
-| Report errors by state, not mainly pooled R² | [Historical and September state comparison](../reports/john-final-review-20261129/report.md), both complete state CSVs/charts | Addressed. New September WAPE 11.17% vs 11.26%; seasonal wins 26/51, a small advantage over one new month |
+| Report errors by state, not mainly pooled R² | [Historical and September state comparison](../reports/state-forecast-evaluation-20261129/report.md), both complete state CSVs/charts | Addressed. New September WAPE 11.17% vs 11.26%; seasonal wins 26/51, a small advantage over one new month |
 | Keep household results as planning estimates | Formula, data dates, annual assumption and no validated monthly range shown in planner/API/downloads | Addressed framing; predictive monthly evidence remains open |
 | Handle uncertainty and weak support | State → region → national trail; minimum 50 records and effective count 30; unsupported cases withheld; different-geography comparison notice | Implemented. Annual calibrated coverage is separate; no monthly uncertainty claim |
 | Compare two homes | Independent profiles, shared month, linked chart, support evidence and downloadable JSON report | Implemented and checked |

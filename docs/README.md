@@ -30,7 +30,7 @@ technologies, architecture, code, demo, risks and next steps.
 | [Raleigh billing-period protocol](raleigh-billing-evaluation.md) | Fixed methods, matched home details, bill-date alignment and eligibility chosen before scoring |
 | [Course alignment](course-alignment.md) | Relevant lecture concepts demonstrated by the implementation and remaining priorities |
 | [Installation and reproduction](setup.md) | Run the public app, rebuild data/models and execute checks |
-| [Final response to instructor feedback](final-feedback-response.md) | Current evidence for each Abel/John request, unresolved monthly reliability and omitted user study |
+| [Final response to instructor feedback](final-feedback-response.md) | Current evidence for each project review requirement, unresolved monthly reliability and omitted user study |
 | [Historical midpoint feedback response](feedback-response-20261114.md) | November 14 baseline, leakage, tuning, weights and uncertainty work |
 | [Household validation protocol](household-validation-plan-20261114.md) | Preserved design required to reproduce the historical household investigation |
 | [Fresh-build evidence, November 14](setup-verification-20261114.md) | Historical verification of installation and full model/data rebuilding |
@@ -53,15 +53,15 @@ implement the guide's full replicate-weight uncertainty procedure.
 - [Final-readiness audit](final-readiness.md): each instructor request, evidence and remaining gates.
 
 - [One renter’s decision: click-by-click demo](final-demo.md).
-- [John’s review: model choice, all-state errors and a new September check](../reports/john-final-review-20261129/report.md).
-- [Live workbook refresh provenance](../reports/john-final-review-20261129/refresh-receipt.json).
+- [State evaluation: model choice, all-state errors and a new September check](../reports/state-forecast-evaluation-20261129/report.md).
+- [Live workbook refresh provenance](../reports/state-forecast-evaluation-20261129/refresh-receipt.json).
 - [Prepared user-test instructions](usability-test.md); no prospective-user study was conducted, and it is omitted from final scope at the project owner's request.
 
 ## Evaluation evidence
 
 - [External household bills: results and graphs](../reports/raleigh-billing-evaluation-20261129/report.md): 27 Raleigh attached homes, 135 bills, HomePulse MAE 265.7 kWh versus baseline 451.4 kWh; conditional historical case study, not national monthly validation.
 - [Monthly household source review](../reports/monthly-source-review-20261129/report.md): inspected candidates, missing-data audit and a link to the completed billing-period evaluation.
-- [Abel-first annual household review](../reports/abel-household-review-20261129/report.md): independent reconstruction, apartment error distribution, named baselines and all home types.
+- [Annual household evaluation](../reports/annual-household-evaluation-20261129/report.md): independent reconstruction, apartment error distribution, named baselines and all home types.
 - [State forecast report](../reports/monthly/accuracy-check-20261114/accuracy-review.md)
 - [Overall XGBoost graph](../reports/monthly/overall-xgboost-predicted-vs-actual.png)
 - [Household historical report](../reports/household-validation-20261115/household-validation-report.md)

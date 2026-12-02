@@ -127,7 +127,7 @@ and database builder refuse to overwrite their evaluated outputs.
 
 For annual household evidence, follow the [frozen household study](../experiments/household-validation-20261115/README.md),
 [seasonal follow-up](../reports/final-evaluation-20261129/report.md) and
-[independent annual audit](../reports/abel-household-review-20261129/report.md).
+[independent annual audit](../reports/annual-household-evaluation-20261129/report.md).
 Install optional static chart dependencies with `python -m pip install '.[charts]'`.
 Annual errors must not be presented as monthly validation.
 

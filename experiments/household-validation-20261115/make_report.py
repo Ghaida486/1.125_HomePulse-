@@ -136,7 +136,7 @@ Suggested wording:
 
 > I tested the household calculation against withheld 2020 household outcomes, using separate development, calibration and evaluation homes. The household adjustment lowered average error by 10.7% compared with a regional median, but individual errors remain large and our 15% improvement benchmark was not met. State-level accuracy does not establish home-level accuracy. The next task is improving or limiting the household estimate and validating monthly outputs with compatible household outcomes.
 
-This directly addresses Abel's requests for a named baseline, error measure, improvement criterion, subgroup results, weight handling and uncertainty. Replicate-weight population confidence intervals and present-day/monthly external validation remain unfinished. John’s request is addressed by the bounded six-candidate state selection and explicit leakage checks, without further tuning against evaluation outcomes.
+This evaluation specifies a named baseline, error measure, improvement criterion, subgroup results, weight handling and uncertainty. Replicate-weight population confidence intervals and present-day/monthly external validation remain unfinished. State model selection is bounded to six candidates with explicit leakage checks, without further tuning against evaluation outcomes.
 
 ## Recommended next decision
 

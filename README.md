@@ -22,14 +22,14 @@ Updated December 1, 2026
 
 The annual diagnostic already existed at midpoint; the later reconstruction checks it rather than creating a new untouched test. The final work improves the evidence and workflow, while individual monthly household reliability remains unestablished.
 
-**Household evaluation first:** [Abel's annual household review](reports/abel-household-review-20261129/report.md)
+**Household evaluation first:** [Annual household evaluation](reports/annual-household-evaluation-20261129/report.md)
 reconstructs predictions from source data and frozen household groups. For apartments
 in buildings with 2–4 apartments, annual MAE is **3,009 kWh** versus **3,951** for a
 regional-median baseline; for buildings with 5+ apartments, it is **2,513** versus
 **4,216**. The report shows the larger misses, all home types and unsupported cases.
 These are historical annual results, not validated monthly error ranges.
 
-**John's final review:** [method decision, state errors and new-month check](reports/john-final-review-20261129/report.md).
+**State forecast evaluation:** [method decision, state errors and new-month check](reports/state-forecast-evaluation-20261129/report.md).
 Users receive the seasonal average: it beat XGBoost in 48/51 historical state/DC series.
 Unchanged September forecasts were also checked against the newly downloaded observations:
 WAPE **11.17% seasonal vs 11.26% XGBoost**, with seasonal winning in 26/51 series.
@@ -45,9 +45,9 @@ and the prior snapshot as fallback. [Focused final demo](docs/final-demo.md).
 
 | Request | Current evidence and status |
 |---|---|
-| Abel: household errors, simple comparison and annual scope | Annual errors by home type/region, named baselines and unsupported-case counts are reported. Annual evidence remains annual. |
-| John: justify the method and show state errors | Seasonal average selected for users; XGBoost comparison, all-state errors and a separate new-month check are published. |
-| John: comparison and reliable refresh/fallback | Two-home comparison and the workbook refresh/fallback route are implemented and checked. The EIA API adapter is fixture-tested; authenticated live retrieval is pending. |
+| household errors, simple comparison and annual scope | Annual errors by home type/region, named baselines and unsupported-case counts are reported. Annual evidence remains annual. |
+| justify the method and show state errors | Seasonal average selected for users; XGBoost comparison, all-state errors and a separate new-month check are published. |
+| comparison and reliable refresh/fallback | Two-home comparison and the workbook refresh/fallback route are implemented and checked. The EIA API adapter is fixture-tested; authenticated live retrieval is pending. |
 | Individual monthly household reliability | Real bills were tested, but individual errors remain large. Reliable monthly accuracy and monthly interval coverage are **not established**. |
 | Prospective-user feedback | **Not performed; omitted from the final scope at the project owner's request.** The prepared test kit is retained without any claimed participant findings. |
 
@@ -339,7 +339,7 @@ Maine, New Mexico and Oregon favour XGBoost. The same method is used for all use
 **New-month check:** September 2026 was not in that historical test. Saved forecasts,
 without retraining, have MAE 317,248 MWh for seasonal versus 319,997 for XGBoost.
 Both underpredict substantially; the seasonal method wins in 26/51 series.
-[All September state results, source hashes and limitations](reports/john-final-review-20261129/report.md).
+[All September state results, source hashes and limitations](reports/state-forecast-evaluation-20261129/report.md).
 
 ![Predicted and actual state electricity sales](reports/monthly/overall-xgboost-predicted-vs-actual.png)
 
@@ -354,7 +354,7 @@ on previously explored 2020 observations, not fresh external validation.
 
 ![Annual household error by home type](reports/final-evaluation-20261129/household-errors.png)
 
-The [independent annual reconstruction](reports/abel-household-review-20261129/report.md)
+The [independent annual reconstruction](reports/annual-household-evaluation-20261129/report.md)
 also reports median and 90th-percentile absolute errors, signed bias, home-type ×
 region results, and a second baseline without the household adjustment. All saved
 supported estimates and subgroup MAEs reproduce; no outcomes were trimmed to improve scores.
@@ -558,4 +558,4 @@ opportunities, not completed results or prerequisites claimed to be finished.
 The [file manifest](docs/github-upload-files.txt) lists the selected repository contents.
 The complete [architecture description](docs/architecture.md) explains storage,
 execution paths, units and model artifacts. [Final instructor feedback response](docs/final-feedback-response.md)
-connect the implementation evidence to Abel and John's suggestions.
+connect the implementation evidence to the project review recommendations.

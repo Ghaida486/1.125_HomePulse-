@@ -1,10 +1,10 @@
-# HomePulse — response to Abel and John's proposal feedback
+# HomePulse — response to proposal feedback
 
 Originally reviewed November 14; updated November 17, 2026 for the current public
 web app and completed historical diagnostics. This separates implemented responses
 from remaining work.
 
-## John: baseline, leakage and tuning time
+## Baseline, leakage and tuning time
 
 “Prevent target leakage” and “time-box XGBoost tuning” are separate requests.
 The first means keeping the answer and unavailable future information out of inputs.
@@ -17,7 +17,7 @@ The second means limiting model experimentation so the app and evaluation get ti
 | Limit tuning | Six prespecified state configurations, chosen on validation before reporting test results | No elapsed-time budget was recorded; do not claim one |
 | Manage survey cleaning | Documented RECS codes, survey weights, home categories, size bands and solar exclusions | Annual survey relationships are assumptions when used for a future month |
 
-## Abel: make evaluation and comparisons specific
+## Specific evaluation and household comparisons
 
 | Suggestion | Evidence now available | Still unresolved |
 |---|---|---|

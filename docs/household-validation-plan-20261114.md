@@ -77,4 +77,4 @@ The state forecasting stage has been evaluated against actual state records. Hou
 - EIA published monthly aggregate tables: https://www.eia.gov/consumption/residential/data/2020/index.php?view=consumption
 - Local `data/raw/recs2020_public_v7.csv` and `recs2020_codebook_v7.xlsx`: target, columns and weight availability verified.
 - Local `scripts/build_monthly.py`, `src/homepulse/monthly.py`, and current architecture documentation: current profile construction and inference rules verified.
-- Abel and John feedback supplied by the user.
+- Project review feedback supplied by the user.

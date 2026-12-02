@@ -107,7 +107,7 @@ See `tests/test_refresh.py`, `web-app-20261116/scripts/verify-final.mjs` and the
 [Public API playground](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/developers)
 · [Contract and usage](public-api.md).
 
-## Abel-first household evaluation audit — November 29, 2026
+## Annual household evaluation audit — November 29, 2026
 
 - Reconstructed annual seasonal estimates directly from the original monthly
   workbook, raw RECS records and frozen split IDs. Independently rebuilt weighted
@@ -127,9 +127,9 @@ See `tests/test_refresh.py`, `web-app-20261116/scripts/verify-final.mjs` and the
   verification and clearer error evidence, not a new accuracy improvement or a
   monthly household validation result.
 
-See the [report and reproduction instructions](../reports/abel-household-review-20261129/report.md).
+See the [report and reproduction instructions](../reports/annual-household-evaluation-20261129/report.md).
 
-## John-focused review, real source refresh and comparison — November 29, 2026
+## State forecast review, source refresh and comparison — November 29, 2026
 
 - Full Python suite: **93 passed, 8 skipped** in the existing environment. The eight
   optional legacy-artifact checks remain skips, not passing model validation.
@@ -163,8 +163,8 @@ See the [report and reproduction instructions](../reports/abel-household-review-
 - Monthly household validation and actual prospective-user testing remain pending.
   No monthly household error range or participant findings are invented.
 
-See [John's report](../reports/john-final-review-20261129/report.md), the
-[refresh receipt](../reports/john-final-review-20261129/refresh-receipt.json), and the
+See [State forecast report](../reports/state-forecast-evaluation-20261129/report.md), the
+[refresh receipt](../reports/state-forecast-evaluation-20261129/refresh-receipt.json), and the
 [focused final demonstration](final-demo.md).
 
 - Post-publication: **11 live HTTP checks passed**, including GET/POST estimation,

@@ -1,4 +1,4 @@
-# John's feedback: evidence and final demonstration
+# State forecast evaluation and final demonstration
 
 November 29, 2026
 
@@ -33,7 +33,7 @@ The public estimate is still a **monthly planning scenario**. Its annual RECS ty
 
 The annual diagnostic is visible by home type. Apartments in buildings with 5+ units have annual MAE **2,513 kWh**, median absolute error **2,008 kWh**, and 90th-percentile absolute error **4,915 kWh** in the supported historical evaluation group. The regional-median baseline MAE is **4,216 kWh/year**. These nationwide annual results do not establish accuracy for one Massachusetts renter or one month. The 90th-percentile error is descriptive, not a monthly prediction range.
 
-The [annual audit](../abel-household-review-20261129/report.md) retains all 3,571 evaluation homes in its accounting: 3,515 supported and 56 unsupported. State, region and national matching require at least 50 records and 30 effective observations. A wider group provides more survey support, not a measured confidence level. Unsupported profiles withhold both the estimate and the comparison difference.
+The [annual audit](../annual-household-evaluation-20261129/report.md) retains all 3,571 evaluation homes in its accounting: 3,515 supported and 56 unsupported. State, region and national matching require at least 50 records and 30 effective observations. A wider group provides more survey support, not a measured confidence level. Unsupported profiles withhold both the estimate and the comparison difference.
 
 **Monthly validation is still open.** The [freeze/score protocol](../../docs/monthly-household-validation.md) requires observed unit-level monthly bills, matched characteristics and separate calibration/evaluation households or buildings. It compares with an unadjusted state/account baseline, reports errors by type/geography/support and checks interval coverage. NEEA's RBSA is a candidate requiring access and meter-scope confirmation; no records or monthly accuracy results are claimed. Do not divide annual errors by twelve.
 
@@ -58,8 +58,8 @@ PYTHONPATH=src python scripts/review_saved_state_forecasts.py \
   --forecasts reports/monthly/state-forecasts.csv \
   --observations data/sources/refresh-20261129/monthly_residential_sales_2010_2026.csv \
   --snapshot web-app-20261116/public/assets/homepulse-data.json \
-  --month 2026-09 --out reports/john-final-review-20261129
-python scripts/make_john_review.py
+  --month 2026-09 --out reports/state-forecast-evaluation-20261129
+python scripts/make_state_review.py
 ```
 
 The chart renderer requires the optional `charts` dependencies. Evaluation does not retrain any model or rewrite saved predictions.

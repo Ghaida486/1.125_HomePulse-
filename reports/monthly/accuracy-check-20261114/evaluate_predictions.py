@@ -141,7 +141,7 @@ lines += ['', 'WAPE is total absolute error divided by total actual sales. Each 
           '| Month | Actual MWh | Predicted MWh | Absolute error |', '|---|---:|---:|---:|']
 for e in examples:
     lines.append(f"| {e['month']} | {e['actual_mwh']:,.0f} | {e['predicted_mwh']:,.0f} | {e['absolute_error_pct']:.2f}% |")
-lines += ['', '## What this answers for Abel', '',
+lines += ['', '## What this evaluation establishes', '',
           '- The actual-versus-predicted comparison, named baseline and error measures are explicit.',
           '- Every state has separate metrics in accuracy-results.json; the app also exposes state-specific results.',
           '- The baseline still performs better overall, so this is not evidence that XGBoost adds predictive value over it.',

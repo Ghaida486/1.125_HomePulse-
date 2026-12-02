@@ -140,7 +140,7 @@ def main():
         require(entry["path"] in listed, "Refresh source omitted from upload")
         require(hashlib.sha256((ROOT/entry["path"]).read_bytes()).hexdigest() == entry["sha256"],
                 "Refresh source hash mismatch")
-    forecasts = {(r["state"], r["month"]): r for r in read_csv("reports/john-final-review-20261129/refreshed-forecasts.csv")}
+    forecasts = {(r["state"], r["month"]): r for r in read_csv("reports/state-forecast-evaluation-20261129/refreshed-forecasts.csv")}
     require(len(forecasts) == len(data["forecasts"]) == 153, "Missing production forecasts")
     for row in data["forecasts"]:
         reference = forecasts[(row["state"], row["month"])]

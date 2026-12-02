@@ -8,7 +8,7 @@ publish a release automatically. The November 29 workbook download contains obse
 It passed validation for 10,251 rows and creates October–December forecasts.
 The previous through-August snapshot is retained as fallback. This verifies the
 workbook route; it is not a live authenticated EIA API test.
-[Download provenance and refresh receipt](../reports/john-final-review-20261129/refresh-receipt.json).
+[Download provenance and refresh receipt](../reports/state-forecast-evaluation-20261129/refresh-receipt.json).
 
 ## Run
 

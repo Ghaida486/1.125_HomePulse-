@@ -1,4 +1,4 @@
-# Abel's household evaluation — independently checked
+# Annual household evaluation — independently checked
 
 November 29, 2026.
 
@@ -62,7 +62,7 @@ The separate 3,524-home supported calibration sample gives a nominal 80% annual 
 
 **What remains uncertain:** individual monthly household accuracy and monthly prediction intervals. We cannot divide annual error by twelve to validate a month. Annual errors can cancel when months are summed. State totals do not reveal individual apartment bills. Actual matched monthly household observations are required for that check. RECS annual KWH itself includes EIA estimation/imputation, and 2020 behavior may differ from current behavior.
 
-## Response to Abel
+## Evaluation findings
 
 - Household evaluation first: audited the existing method before adding features.
 - Show household errors alongside a simple comparison: all five home types and both named baselines are reported.

@@ -72,8 +72,8 @@ Slide 10 gives annual household MAE by type and the separate, scoped Raleigh
 billing-period comparison. All underlying metrics remain in the reports.
 
 - [Final quality checks](../final-quality-checks-20261201.md)
-- [State method comparison and follow-up](../../reports/john-final-review-20261129/report.md)
-- [Annual household reconstruction](../../reports/abel-household-review-20261129/report.md)
+- [State method comparison and follow-up](../../reports/state-forecast-evaluation-20261129/report.md)
+- [Annual household reconstruction](../../reports/annual-household-evaluation-20261129/report.md)
 - [Raleigh billing-period study](../../reports/raleigh-billing-evaluation-20261129/report.md)
 - [Implemented architecture](../architecture.md)
 

@@ -111,7 +111,7 @@ def main():
     parser.add_argument("--household-results", type=Path, required=True)
     parser.add_argument("--observations", type=Path, default=ROOT/"data/sources/eia_monthly_state_sales.xlsx")
     parser.add_argument("--existing-evaluation", type=Path, default=ROOT/"reports/final-evaluation-20261129")
-    parser.add_argument("--output", type=Path, default=ROOT/"reports/abel-household-review-20261129")
+    parser.add_argument("--output", type=Path, default=ROOT/"reports/annual-household-evaluation-20261129")
     args = parser.parse_args()
     raw = pd.read_csv(args.recs, usecols=["DOEID", "state_postal", "REGIONC", "TYPEHUQ", "TOTSQFT_EN", "NWEIGHT", "KWH", "SOLAR"])
     source = raw.loc[raw.SOLAR.ne(1)].rename(columns={"DOEID": "survey_id", "state_postal": "state",
@@ -238,7 +238,7 @@ def write_report(summary, accounting, audit, out):
     baseline = pick("overall", "All homes", "Regional median")
     account = pick("overall", "All homes", "State account average")
     improvement = 100*(1-hp.mae_kwh/baseline.mae_kwh)
-    lines = ["# Abel's household evaluation — independently checked", "", "November 29, 2026.", "",
+    lines = ["# Annual household evaluation — independently checked", "", "November 29, 2026.", "",
         "**Question:** How far can HomePulse's estimate miss for an apartment like mine?", "",
         "We checked annual estimates against RECS 2020 annual household electricity (KWH). "
         "The earlier results reproduce from the original sources and frozen split IDs. "
@@ -301,7 +301,7 @@ def write_report(summary, accounting, audit, out):
         "We cannot divide annual error by twelve to validate a month. Annual errors can cancel when months are summed. "
         "State totals do not reveal individual apartment bills. Actual matched monthly household observations are required for that check. "
         "RECS annual KWH itself includes EIA estimation/imputation, and 2020 behavior may differ from current behavior.", "",
-        "## Response to Abel", "",
+        "## Evaluation findings", "",
         "- Household evaluation first: audited the existing method before adding features.",
         "- Show household errors alongside a simple comparison: all five home types and both named baselines are reported.",
         "- Help a renter understand the miss: added apartment medians, larger-error percentiles and bias, plus type × region tables.",

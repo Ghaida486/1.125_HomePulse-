@@ -6,7 +6,7 @@ Updated November 18, 2026
 
 [Open the working app](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/) · [Installation and reproduction](../../docs/setup.md) · [Detailed architecture](../../docs/architecture.md) · [Supporting documents](../../docs/README.md)
 
-This README follows the midpoint structure provided by Abel and John: introduction,
+This README follows the midpoint structure provided in the course instructions: introduction,
 pitch, technology, code, demo, risks and next steps. It describes the implementation
 completed so far and the evidence supporting it.
 
@@ -435,4 +435,4 @@ R² does not validate a single home's result.
 The [file manifest](../../docs/github-upload-files.txt) lists the selected repository contents.
 The complete [architecture description](../../docs/architecture.md) explains storage,
 execution paths, units and model artifacts. [Instructor feedback responses](../../docs/feedback-response-20261114.md)
-connect the implementation evidence to Abel and John's suggestions.
+connect the implementation evidence to the project review recommendations.

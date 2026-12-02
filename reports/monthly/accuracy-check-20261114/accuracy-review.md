@@ -31,7 +31,7 @@ The first three Massachusetts test months are shown below, without selection bas
 | 2024-02 | 1,751,571 | 1,675,800 | 4.33% |
 | 2024-03 | 1,660,660 | 1,564,120 | 5.81% |
 
-## What this answers for Abel
+## What this evaluation establishes
 
 - The actual-versus-predicted comparison, named baseline and error measures are explicit.
 - Every state has separate metrics in accuracy-results.json; the app also exposes state-specific results.

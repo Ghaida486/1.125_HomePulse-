@@ -24,13 +24,13 @@ a shorter live demo. Do not rush through the supporting evidence just to add fea
 
 ## Technical evidence to show alongside the demo
 
-1. [John's review](../reports/john-final-review-20261129/report.md): historical and
+1. [State forecast evaluation](../reports/state-forecast-evaluation-20261129/report.md): historical and
    September error comparisons by state. Seasonal is selected consistently, not
    switched per state after seeing test outcomes.
-2. [Refresh receipt](../reports/john-final-review-20261129/refresh-receipt.json): real
+2. [Refresh receipt](../reports/state-forecast-evaluation-20261129/refresh-receipt.json): real
    EIA workbook download, 10,251 checked rows, 153 October–December forecasts,
    retained previous snapshot and unchanged RECS profiles.
-3. [Annual household audit](../reports/abel-household-review-20261129/report.md):
+3. [Annual household audit](../reports/annual-household-evaluation-20261129/report.md):
    held-out IDs, development-only factors, named baselines and larger apartment misses.
 
 **Evidence status:** the completed [Raleigh billing-period study](../reports/raleigh-billing-evaluation-20261129/report.md) provides actual household bills but does not establish nationwide monthly accuracy or validated uncertainty. No prospective-user study was conducted. Annual errors cannot be divided by twelve to create a monthly accuracy range.

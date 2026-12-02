@@ -83,6 +83,15 @@ That remains a separate validation task. The
 [external monthly protocol and runner](monthly-household-validation.md) now specify
 how to freeze estimates, reveal monthly actuals, compare the state-account baseline,
 report errors by home type/geography and evaluate uncertainty on separate clusters.
-NEEA RBSA provides a documented candidate source, but access, individual meter scope
-and coverage still require verification. No monthly household accuracy result has
-been produced; software-test fixtures are not observations.
+
+**Completed billing-period check:** the [Raleigh household study](../reports/raleigh-billing-evaluation-20261129/report.md)
+compared the unchanged HomePulse calculation with **135 actual electricity bills
+from 27 attached homes**, matched to their exact billing dates from January to
+May 2013. Mean absolute error was **265.7 kWh per billing period**, compared with
+**451.4 kWh** for the unadjusted state-account baseline, a **41.1% reduction**.
+This is a retrospective historical case study using RECS 2020 profiles and
+revised state history; the report documents those assumptions and all metrics.
+It provides observed billing-period evidence, not validated calendar-month
+accuracy for every home or nationwide monthly prediction intervals. Broader
+independent household validation remains necessary; software-test fixtures are
+not observed household bills.

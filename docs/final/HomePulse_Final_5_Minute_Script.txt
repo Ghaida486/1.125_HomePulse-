@@ -1,7 +1,8 @@
 HOMEPULSE — FINAL VIDEO SCRIPT
 Ghaida Aljuhani · MIT 1.125
-Verified editor duration: 5:07.4 including the demo. 13 scenes / 13 companion slides.
-Times are rounded scene spans, not additional narration. The 0.5-second dissolves overlap scenes 10/11 and 11/12. Read only SAY.
+Published video duration: 5:07.4 including the demo. 13 scenes / 13 companion slides.
+December 2 text revision: scene 10 adds the household-study scope sentence. This addition is not yet in the published video and has not been recorded or retimed.
+Times refer to the unchanged published recording, not a verified runtime for this revised script. The 0.5-second dissolves overlap scenes 10/11 and 11/12. Read only SAY.
 Maya is a fictional renter portrayed by a built-in AI avatar in scenes 2, 11 and 13.
 Final submission video: https://www.youtube.com/watch?v=qIKdxZ_m0xw
 Google Vids remains the private editing copy.
@@ -54,7 +55,7 @@ The seasonal method had lower historical error: five point three six percent, co
 SCENE / SLIDE 10 — HOUSEHOLD EVALUATION — 3:23.9–4:04.9
 SHOW: Show annual errors by home type and the scoped Raleigh billing-period comparison. Keep annual, billing-period and state results distinct.
 SAY:
-I tested annual estimates on households kept out of the calculation. For apartments in buildings with five or more units, average error was two thousand five hundred thirteen kilowatt-hours per year, versus four thousand two hundred sixteen for the regional-median baseline. Separately, across one hundred thirty-five bills from twenty-seven Raleigh homes, average error was two hundred sixty-six kilowatt-hours per billing period, versus four hundred fifty-one using the state average alone. That is forty-one percent lower error in this test. Now let's follow Maya through three steps: choose a home, compare the second apartment, and download the results.
+I tested annual estimates on households kept out of the calculation. For apartments in buildings with five or more units, average error was two thousand five hundred thirteen kilowatt-hours per year, versus four thousand two hundred sixteen for the regional-median baseline. Separately, across one hundred thirty-five bills from twenty-seven Raleigh homes, average error was two hundred sixty-six kilowatt-hours per billing period, versus four hundred fifty-one using the state average alone. That is forty-one percent lower error in this test. This small historical study reduced error against the state-average baseline; it does not establish accuracy for every apartment's monthly bill. Now let's follow Maya through three steps: choose a home, compare the second apartment, and download the results.
 
 SCENE / SLIDE 11 — MAYA COMPARES TWO APARTMENTS — 4:04.4–4:38.0
 SHOW: Edited app-screen walkthrough with Maya in a reserved corner. Follow the visible guide: 1 Choose a home → 2 Compare homes → 3 Save results. Show Massachusetts / December 2026 / a building with 5+ apartments / unit size 1,000 sq ft (429 kWh). Show the survey support (149 Northeast homes), then the second profile at 1,800 sq ft (519 kWh, 91 U.S. homes) and comparison/download controls. These are real app captures with short crossfades, not a continuous live recording. The approximately 91 kWh difference is calculated before rounding. Avoid a print dialog during the timed demo.
@@ -72,7 +73,7 @@ SAY:
 Now I can compare both apartments, see the data behind each number, and save the results. HomePulse helps me ask better questions before signing a lease.
 
 RECORDING AND EVIDENCE NOTES — NOT SPOKEN
-The PowerPoint is an editable visual companion with notes from the earlier 5:20 edit. This text script and the narration-only file are authoritative for the latest 5:07.4 video; the earlier PPTX notes have not been regenerated in this text-only update. The moving avatars and app recording live in Google Vids; they are not embedded in this PPTX/PDF.
+The PowerPoint is an editable visual companion with notes from the earlier 5:20 edit. This text script and the narration-only file include the December 2 scene 10 clarification for a future recording; they are not exact transcripts of the unchanged 5:07.4 video. The earlier PPTX notes have not been regenerated in this text-only update. The moving avatars and app recording live in Google Vids; they are not embedded in this PPTX/PDF.
 Scene 10 reconstructs a previously explored annual household diagnostic from frozen groups; it is not a new untouched test. The separate Raleigh study covers 135 bills from 27 attached homes in 2013. Its MAE improvement is relative to the named state-account baseline, not to EIA as a data provider. Full metrics and reproducible evaluation details remain in the repository reports.
 Annual errors cannot be divided by twelve into monthly intervals. State forecasting performance does not validate one household. No prospective-user testing is claimed.
 The demo is approximately 34 seconds, already included in 5:07.4. Maya’s 24.64-second source narration plays at 0.75x, about 32.85 seconds. The 33.57-second screen sequence includes a short final hold. The preceding scene has a one-second tail before the transition. Source values are snapshot-specific and rounded for display.

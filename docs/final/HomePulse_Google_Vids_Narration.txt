@@ -1,6 +1,8 @@
 STORY VERSION
-Google Vids runtime verified December 1, 2026: 5 minutes 7.4 seconds, including the app demo.
-13 scenes. The editor is currently private; export or grant viewing access before submission.
+Published video runtime: 5 minutes 7.4 seconds, including the app demo.
+December 2 text revision: scene 10 adds the household-study scope sentence. This addition is not yet in the published video and has not been recorded or retimed; 5:07 refers to the unchanged recording.
+13 scenes. Final submission video: https://www.youtube.com/watch?v=qIKdxZ_m0xw
+Google Vids remains the private editing copy.
 Maya is a fictional renter portrayed by a built-in AI avatar, not a real customer testimonial. Avatar dialogue: scenes 2, 11 and 13. Ghaida project narration: scenes 1, 3–10 and 12.
 
 SCENE 1 — GHAIDA INTRODUCTION
@@ -31,7 +33,7 @@ SCENE 9
 The seasonal method had lower historical error: five point three six percent, compared with six point zero nine for XGBoost. It performed better in forty-eight of fifty-one state-level areas, so I selected it for the app. September’s follow-up showed higher errors for both methods, with differences across states. I evaluate household estimates separately because state performance measures a different task.
 
 SCENE 10
-I tested annual estimates on households kept out of the calculation. For apartments in buildings with five or more units, average error was two thousand five hundred thirteen kilowatt-hours per year, versus four thousand two hundred sixteen for the regional-median baseline. Separately, across one hundred thirty-five bills from twenty-seven Raleigh homes, average error was two hundred sixty-six kilowatt-hours per billing period, versus four hundred fifty-one using the state average alone. That is forty-one percent lower error in this test. Now let's follow Maya through three steps: choose a home, compare the second apartment, and download the results.
+I tested annual estimates on households kept out of the calculation. For apartments in buildings with five or more units, average error was two thousand five hundred thirteen kilowatt-hours per year, versus four thousand two hundred sixteen for the regional-median baseline. Separately, across one hundred thirty-five bills from twenty-seven Raleigh homes, average error was two hundred sixty-six kilowatt-hours per billing period, versus four hundred fifty-one using the state average alone. That is forty-one percent lower error in this test. This small historical study reduced error against the state-average baseline; it does not establish accuracy for every apartment's monthly bill. Now let's follow Maya through three steps: choose a home, compare the second apartment, and download the results.
 
 SCENE 11
 Let's compare two apartments. I choose Massachusetts, December, and a building with five or more apartments. For my own unit, I enter one thousand square feet. HomePulse shows four hundred twenty-nine kilowatt-hours. I check the survey support, then add a second home at eighteen hundred square feet. It shows five hundred nineteen. I compare both homes and download the results.

@@ -1,6 +1,6 @@
 # HomePulse final presentation
 
-Ghaida Aljuhani · MIT 1.125 · Verified December 1, 2026
+Ghaida Aljuhani · MIT 1.125 · Documentation updated December 2, 2026
 
 - [Watch the final project video on YouTube (5:07)](https://www.youtube.com/watch?v=qIKdxZ_m0xw)
 - [PowerPoint with speaker notes](HomePulse_Deliverable_3_Final.pptx)
@@ -10,10 +10,13 @@ Ghaida Aljuhani · MIT 1.125 · Verified December 1, 2026
 - [Owner’s Google Vids working video — currently private](https://docs.google.com/videos/d/1aq-23Ld7-bhldFLY1AtbsLngm-fU-iVIBPQoPTloxsI/edit)
 - [Working app](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/)
 
-**Verified editor duration: 5:07.4 (about 5:07), including the app demo.** There are 13 scenes.
-The linked text scripts match the latest Google Vids narration and timing. The
-PowerPoint/PDF remain visual companions with one slide per scene; the PowerPoint
-speaker notes retain the earlier 5:20 edit. Use the updated text scripts for recording.
+**Published video duration: 5:07.4 (about 5:07), including the app demo.** There are 13 scenes.
+The linked text scripts were revised on December 2 to add a scope clarification
+in scene 10: the small historical billing study does not establish accuracy for
+every apartment's monthly bill. That added sentence is not in the published video;
+the revised scripts have not been recorded or retimed. Times below refer to the
+unchanged published recording. The PowerPoint/PDF remain visual companions with
+one slide per scene; the PowerPoint speaker notes retain the earlier 5:20 edit.
 The moving avatars and app recording are in Google Vids, not embedded in these files.
 
 **Final submission video:** [Watch the uploaded final recording on YouTube](https://www.youtube.com/watch?v=qIKdxZ_m0xw).

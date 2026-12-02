@@ -2,6 +2,7 @@
 
 Ghaida Aljuhani · MIT 1.125 · Verified December 1, 2026
 
+- [Watch the final project video on YouTube (5:07)](https://www.youtube.com/watch?v=qIKdxZ_m0xw)
 - [PowerPoint with speaker notes](HomePulse_Deliverable_3_Final.pptx)
 - [Slides-only PDF](HomePulse_Deliverable_3_Final.pdf)
 - [Timed script and demo cues](HomePulse_Final_5_Minute_Script.txt)
@@ -15,10 +16,9 @@ PowerPoint/PDF remain visual companions with one slide per scene; the PowerPoint
 speaker notes retain the earlier 5:20 edit. Use the updated text scripts for recording.
 The moving avatars and app recording are in Google Vids, not embedded in these files.
 
-**Submission access:** the editor showed “Saved to Drive” and “Private to only me”
-when checked. Export the final video or grant instructors viewing access before
-submitting it. The YouTube video linked elsewhere in the repository is the midpoint.
-No publicly accessible final video URL is claimed here.
+**Final submission video:** [Watch the uploaded final recording on YouTube](https://www.youtube.com/watch?v=qIKdxZ_m0xw).
+Use this link for the final project. The private Google Vids editor is retained as
+an authoring reference; the separately labeled midpoint recording is an earlier deliverable.
 
 | Video time (rounded) | Scene / companion slide |
 |---|---|

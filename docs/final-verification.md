@@ -1,4 +1,18 @@
-# Current verification — November 30, 2026
+# Current verification — December 1, 2026
+
+See the [final quality-check report](final-quality-checks-20261201.md) for a clean
+GitHub clone and fresh Python/Node dependency installation. The full Python suite
+reported **91 passed, 15 skipped**; browser/API/build checks, 3,366 calculation
+parity scenarios and temporary refresh checks passed. Actual browser JSON exports
+were downloaded and inspected. Final PPTX/PDF/narration match the 13-scene video.
+The Google Vids editor remains private until shared or exported for submission.
+
+These are software and artifact checks. They do not change the household accuracy
+results or claim a prospective-user study. The dated sections below are history.
+
+---
+
+# November 30 verification
 
 The dated sections below are the development history, not the latest status.
 See the [final audit](final-audit-20261130.md) and

@@ -64,10 +64,20 @@ Current pipeline tests that need no local legacy model/database:
 python -m pytest -q tests/test_peer_matching.py tests/test_refresh.py tests/test_eia_api.py tests/test_annual_audit.py tests/test_saved_forecast_review.py tests/test_monthly_household_check.py
 ```
 
-One optional monthly-household integration check skips if its legacy SQLite is
-absent; the remaining tests include constructed fixtures and the bundled state
-source. Tests are not real-user feedback. The full historical suite also requires
-generated databases/models; an absent artifact is not evidence of model failure.
+To run the complete discovered suite:
+
+```bash
+python -m pytest -q -rs
+```
+
+The December 1 clean-clone check produced **91 passed, 15 skipped**. Skips are
+historical integration tests that need separately generated SQLite databases,
+trained models or raw source data. They are reported as skipped, not passed;
+follow section 6 to build the relevant historical artifacts. Split/imputation unit
+tests use explicit synthetic fixtures, which test behavior rather than accuracy.
+The current public website/API uses its included aggregate snapshot and is checked
+separately. [Executed checks and limits](final-quality-checks-20261201.md).
+Tests are not real-user feedback.
 On macOS, XGBoost may need an installed OpenMP runtime (`libomp`).
 
 ## 5. Rebuild the current seasonal snapshot safely

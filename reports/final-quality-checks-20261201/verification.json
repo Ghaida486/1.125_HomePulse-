@@ -1,0 +1,131 @@
+{
+  "checked_local_date": "2026-12-01",
+  "timezone": "America/New_York",
+  "base_commit": "bec3c4456b037d68b3dcb4b03a50c32e4cf10462",
+  "environment": {
+    "fresh_clone": true,
+    "isolated_python": "3.12.16",
+    "node": "24.22.3",
+    "pnpm": "11.25.0",
+    "locked_python_install": "passed",
+    "pip_check": "passed",
+    "frozen_node_install": "passed"
+  },
+  "python": {
+    "passed": 91,
+    "skipped": 15,
+    "skip_reason": "Optional historical raw data, trained models and generated SQLite not included in clean checkout"
+  },
+  "javascript": {
+    "supported_parity_cases": 3366,
+    "unsupported_groups": 408,
+    "corrupt_payloads_rejected": 24,
+    "api_tests_passed": 22,
+    "household_evidence_tests_passed": 4,
+    "comparison_and_fallback_contracts": "passed",
+    "build": "passed"
+  },
+  "http": {
+    "local": {
+      "origin": "http://127.0.0.1:8787",
+      "passed": 11,
+      "estimate_kwh": 428.8151970507402,
+      "snapshot": "2026-11-29",
+      "source": "active"
+    },
+    "public": {
+      "origin": "https://homepulse-energy-planner.aljuhanighaida.chatgpt.site",
+      "passed": 11,
+      "estimate_kwh": 428.8151970507402,
+      "snapshot": "2026-11-29",
+      "source": "active"
+    }
+  },
+  "refresh": {
+    "source": "included November 29 workbook, no new EIA fetch",
+    "input_rows": 10251,
+    "state_forecasts_checked": 153,
+    "parity_cases": 3366,
+    "public_snapshot_changed": false
+  },
+  "browser": {
+    "single_download_parsed": true,
+    "comparison_download_parsed": true,
+    "home_a_display_kwh": 429,
+    "home_b_display_kwh": 519,
+    "comparison_difference_display_kwh": 91,
+    "support_a": "Northeast, 149",
+    "support_b": "U.S., 91",
+    "native_print_dialog": "not verified; browser action timed out"
+  },
+  "video": {
+    "duration_seconds": 320.1,
+    "scenes": 13,
+    "demo_start_seconds": 242.576,
+    "demo_end_seconds": 288.117,
+    "saved_to_drive": true,
+    "sharing": "private to owner at inspection",
+    "full_audio_review": false,
+    "new_final_mp4_review": false
+  },
+  "scope": {
+    "predictive_accuracy_changed": false,
+    "production_method_changed": false,
+    "individual_monthly_accuracy_established": false,
+    "prospective_user_study_performed": false
+  },
+  "logs": {
+    "python-tests.log": "8557b64602af6ab0e58085cc9ca4bf21272b740d00695f4e1ca6f63ff4656fe5",
+    "web-tests.log": "64ffb749448104fdc6ff040dcc37813fff5aa713f5af592362709ecf8e51ef3a",
+    "web-build.log": "5dc104a3f73b8c6219fdc3ab8f74725eeef9c3efb6b2e0c9706967d253b2ad3d",
+    "http-local.log": "99f43b165a5857d8e29aa041f8e8609d7bab607403ee6629834eb61bc680908d",
+    "http-public.log": "6f339a42dfa702804ad26ef69b50b4373f9e3cd4be0af511b599cfeb37790f84",
+    "refresh-rebuild.log": "f28d285b35ca8948cfbb1310807d9db15b6e3d9bb2f06817256341032ba8a05b"
+  },
+  "artifacts": {
+    "docs/final/HomePulse_Deliverable_3_Final.pptx": {
+      "bytes": 2919258,
+      "sha256": "ddf45828ee13f308546482353eacd28ef94954d329f474febfc34c43d95dad3e"
+    },
+    "docs/final/HomePulse_Deliverable_3_Final.pdf": {
+      "bytes": 902213,
+      "sha256": "319a9ff0bc9bb185d1bf49b6c1b62cdfe963267b0516f27b365a5634675c9506"
+    },
+    "docs/final/HomePulse_Final_5_Minute_Script.txt": {
+      "bytes": 8531,
+      "sha256": "3fc767547315a66635a043adc092f858cc617d46f8cb77bfec1eeffa745cf2bd"
+    },
+    "docs/final/HomePulse_Google_Vids_Narration.txt": {
+      "bytes": 5140,
+      "sha256": "8f1a9847f56d518b0f88777df3cf64185611f8d4cc2d409cea5593d674bca14d"
+    }
+  },
+  "presentation": {
+    "slides": 13,
+    "notes": 13,
+    "native_charts": 2,
+    "native_tables": 5,
+    "pdf_pages": 13,
+    "visual_review": "All 13 slide renders and all 13 PDF pages reviewed; embedded logos repaired",
+    "finalizer_package_findings": 0,
+    "finalizer_layout_findings": 0,
+    "table_fit_warning": "Slide 4 estimated wrap warning reviewed visually; text not clipped",
+    "native_powerpoint_open": "not performed"
+  },
+  "submission_check": {
+    "status": "passed",
+    "selected_files": 321,
+    "python_sources_parsed": 74,
+    "json_files_parsed": 57,
+    "local_document_links_checked": 339,
+    "historical_source_rows": 10200,
+    "historical_test_rows": 1632,
+    "production_forecasts_matched": 153
+  },
+  "saved_household_evidence": {
+    "verified_original_bills": 135,
+    "variants_checked_on_same_bills": 4,
+    "metrics_changed": false
+  },
+  "log_format": "Command output retained; build-log trailing whitespace normalized."
+}

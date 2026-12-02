@@ -18,7 +18,8 @@ technologies, architecture, code, demo, risks and next steps.
 
 | Document | Purpose |
 |---|---|
-| [Final presentation and five-minute recording guide](final/README.md) | Editable PowerPoint with notes, slides-only PDF and timed script; includes a 60-second live app demo and midpoint-to-final changes |
+| [Final quality checks](final-quality-checks-20261201.md) | Clean clone, fresh dependencies, software checks, real browser downloads, slide/PDF review and video access status |
+| [Final presentation and five-minute recording guide](final/README.md) | Editable PowerPoint with notes, slides-only PDF and timed script; matches the 13-scene, 5:20.1 Google Vids edit, including its approximately 46-second app demo |
 | [Midpoint presentation and video script](midpoint/video-script.md) | Deck and notes aligned with the 4:57 recording; slide 11 risks and slide 12 final-project plan |
 | [Visual app walkthrough](../README.md#5-demo--what-currently-works) | Dated midpoint screenshots and a link to the current December walkthrough, with explanations of the inputs, estimate, forecast chart and calculation |
 | [Code walkthrough](code-walkthrough.md) | Forecast feature safeguards, survey matching, browser contracts and their challenge tests |

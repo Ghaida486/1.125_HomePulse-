@@ -1,0 +1,19 @@
+....s..............................ss.ss.ssssss...................s..... [ 67%]
+................sss...............                                       [100%]
+=========================== short test summary info ============================
+SKIPPED [1] tests/test_app.py:7: Requires the trained local artifact
+SKIPPED [1] tests/test_home_profile.py:39: Requires the trained 12-input artifact
+SKIPPED [1] tests/test_home_profile.py:59: Requires the trained 12-input artifact
+SKIPPED [1] tests/test_location_estimator.py:26: Requires the deployed artifact
+SKIPPED [1] tests/test_location_estimator.py:52: Requires the deployed artifact
+SKIPPED [1] tests/test_monthly.py:21: Historical Streamlit integration requires the generated monthly SQLite; see docs/setup.md section 6
+SKIPPED [1] tests/test_monthly.py:35: Historical Streamlit integration requires the generated monthly SQLite; see docs/setup.md section 6
+SKIPPED [1] tests/test_monthly.py:52: Historical Streamlit integration requires the generated monthly SQLite; see docs/setup.md section 6
+SKIPPED [1] tests/test_monthly.py:62: Historical Streamlit integration requires the generated monthly SQLite; see docs/setup.md section 6
+SKIPPED [1] tests/test_monthly.py:80: Historical Streamlit integration requires the generated monthly SQLite; see docs/setup.md section 6
+SKIPPED [1] tests/test_monthly_household_check.py:49: Rebuild local SQLite for the production-data integration check
+SKIPPED [1] tests/test_monthly_map.py:47: Historical Streamlit integration requires the generated monthly SQLite; see docs/setup.md section 6
+SKIPPED [1] tests/test_practical.py:47: Requires official source data
+SKIPPED [1] tests/test_practical.py:58: Requires trained state model
+SKIPPED [1] tests/test_practical.py:77: Requires trained state model
+91 passed, 15 skipped in 7.63s

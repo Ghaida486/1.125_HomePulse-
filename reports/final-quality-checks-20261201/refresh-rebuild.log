@@ -1,0 +1,18 @@
+{
+  "status": "validated",
+  "snapshot": "20261202T020625126977Z-b3fe1c4b48",
+  "sha256": "b3fe1c4b48d4e6cf900dfdde85bf08cb4c4600db52fe0c6bfeceadfe57e381c5",
+  "latest_observation": "2026-09",
+  "method": "same_month_three_year_mean",
+  "source_rows": 10251,
+  "forecast_rows": 153,
+  "source": {
+    "provider": "EIA",
+    "mode": "workbook",
+    "retrieved_at": "2026-12-02T02:06:24.045563+00:00",
+    "workbook_sha256": "ac60d38ab6d0ab28093b123e11a696f3f62ecb8d68d3adcba000f797ef6a3ed6"
+  },
+  "normalized_source_sha256": "9fdff51ed664d3a3dde4902d1d088ea8578f11c6f2ca47506db5b2183e2ab26a",
+  "completed_at": "2026-12-02T02:06:25.424143+00:00"
+}
+{"state_forecasts_checked": 153, "python_parity_cases": 3366}

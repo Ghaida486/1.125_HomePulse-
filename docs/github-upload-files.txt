@@ -26,11 +26,13 @@ docs/final-audit-20261130.md
 docs/final-demo.md
 docs/final-evaluation-protocol.json
 docs/final-feedback-response.md
+docs/final-quality-checks-20261201.md
 docs/final-readiness.md
 docs/final-verification.md
 docs/final/HomePulse_Deliverable_3_Final.pdf
 docs/final/HomePulse_Deliverable_3_Final.pptx
 docs/final/HomePulse_Final_5_Minute_Script.txt
+docs/final/HomePulse_Google_Vids_Narration.txt
 docs/final/README.md
 docs/github-upload-files.txt
 docs/household-validation-plan-20261114.md
@@ -41,6 +43,7 @@ docs/images/demo/04-electricity-outlook.jpg
 docs/images/demo/05-how-it-works.jpg
 docs/images/demo/06-calculation-evidence.png
 docs/images/demo/07-compare-two-homes.jpg
+docs/images/demo/08-final-comparison.png
 docs/midpoint/HomePulse_Deliverable_2_Final.pdf
 docs/midpoint/HomePulse_Deliverable_2_Final.pptx
 docs/midpoint/README-at-midpoint.md
@@ -111,6 +114,13 @@ reports/final-evaluation-20261129/report.md
 reports/final-evaluation-20261129/seasonal-2020-state-months.csv
 reports/final-evaluation-20261129/state-errors.csv
 reports/final-evaluation-20261129/state-errors.png
+reports/final-quality-checks-20261201/http-local.log
+reports/final-quality-checks-20261201/http-public.log
+reports/final-quality-checks-20261201/python-tests.log
+reports/final-quality-checks-20261201/refresh-rebuild.log
+reports/final-quality-checks-20261201/verification.json
+reports/final-quality-checks-20261201/web-build.log
+reports/final-quality-checks-20261201/web-tests.log
 reports/final-readiness-20261129/metadata-review.json
 reports/final-readiness-20261129/verification.json
 reports/heating-monthly-20261129/actual-versus-estimated.png

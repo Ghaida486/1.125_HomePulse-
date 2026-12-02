@@ -44,6 +44,7 @@ def test_callback_only_changes_location_and_never_resets_on_deselection(monkeypa
     assert session["monthly_state"] == "TX"
 
 
+@pytest.mark.skipif(not DATABASE.exists(), reason="Historical Streamlit integration requires the generated monthly SQLite; see docs/setup.md section 6")
 def test_dropdown_rerender_updates_map_and_estimate_together():
     app=AppTest.from_file(str(ROOT/"app.py")).run(timeout=60)
     for state in ["TX", "DC", "HI"]:

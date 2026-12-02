@@ -7,7 +7,7 @@ Updated December 1, 2026
 [Open the working app](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/) · [Installation and reproduction](docs/setup.md) · [Detailed architecture](docs/architecture.md) · [Supporting documents](docs/README.md)
 
 **Final presentation:** [PowerPoint with speaker notes](docs/final/HomePulse_Deliverable_3_Final.pptx) · [Slides-only PDF](docs/final/HomePulse_Deliverable_3_Final.pdf) · [Timed narration and demo clicks](docs/final/HomePulse_Final_5_Minute_Script.txt) · [Narration only for Google Vids](docs/final/HomePulse_Google_Vids_Narration.txt).
-The recording plan is **5:25 total, including a 70-second live app demo from 3:40 to 4:50**. The final video has not yet been recorded; the midpoint recording below is historical.
+The final Google Vids edit is **5:20.1 total, including the approximately 46-second app demo at 4:02.6–4:48.1**, with 13 scenes. [Owner’s working video — currently private](https://docs.google.com/videos/d/1aq-23Ld7-bhldFLY1AtbsLngm-fU-iVIBPQoPTloxsI/edit). Export it or grant viewing access before submitting; the YouTube recording below is the midpoint. [Final quality checks](docs/final-quality-checks-20261201.md) record the clean installation, tests, exports and access check.
 
 ### What improved since the midpoint
 
@@ -475,11 +475,12 @@ Open **Compare two homes**. Each card has its own state, home type and unit floo
 the month is shared. For **December 2026** in the current snapshot, Massachusetts apartments in
 5+ unit buildings at 1,000 and 1,800 sq ft give roughly **429 and 519 kWh/month**.
 The approximately 91 kWh difference (calculated before rounding) compares planning
-scenarios, not guaranteed savings. The screenshot below predates this refresh. Each card
+scenarios, not guaranteed savings. The screenshot below was captured from the clean
+local build on December 1, using the same checked snapshot as the public app. Each card
 shows its support geography; the larger profile expands to national survey support.
 Open annual accuracy evidence and download both profiles with their assumptions.
 
-![Two-home comparison](docs/images/demo/07-compare-two-homes.jpg)
+![Final two-apartment comparison with December results and support trails](docs/images/demo/08-final-comparison.png)
 
 ### Visual home-type selection
 
@@ -524,7 +525,7 @@ a personal key. Automatic scheduling/publication and monthly household intervals
 **Implemented:** state data preparation and forecasting, weighted household profiles,
 annual evaluation, the Raleigh billing-period study, two-home comparison, checked
 refresh/fallback, and the public HomePulse estimate API. The [final materials](docs/final/README.md)
-connect those changes to a renter's decision and include a one-minute live demo.
+connect those changes to a renter's decision and include an approximately 46-second app demo within the 5:20.1 video.
 
 **What the evidence does and does not establish:**
 
@@ -545,10 +546,10 @@ connect those changes to a renter's decision and include a one-minute live demo.
 - No prospective-user study was conducted; it was omitted from the final scope at
   the project owner's request. No participant findings are claimed.
 
-**Recording handoff:** the [5:25 script](docs/final/HomePulse_Final_5_Minute_Script.txt)
-reserves 3:40–4:50 for the app. Record that segment separately if preferred, then
-merge it at the slide 10 cue. Add the final video link after recording; the existing
-YouTube link is the midpoint video.
+**Final video handoff:** the [synchronized script](docs/final/HomePulse_Final_5_Minute_Script.txt)
+matches 13 scenes and the 5:20.1 Google Vids edit. Scene 11 contains the app demo
+from 4:02.6 to 4:48.1. The editor is currently private; export or share viewing access
+for submission. The existing YouTube link is the midpoint video.
 
 Further development would test untouched state periods and broader monthly household
 observations, including uncertainty and weak-support cases. These are future validation

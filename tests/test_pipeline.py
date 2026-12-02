@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 from homepulse.config import FEATURES, CATEGORIES, NUMERIC, REPLICATES
-from homepulse.data import clean_records, weighted_comparison, load_data
+from homepulse.data import clean_records, weighted_comparison
 from homepulse.prediction import validate_profile
 from homepulse.training import partition, conformal_radius, make_pipeline
 
@@ -10,6 +10,21 @@ from homepulse.training import partition, conformal_radius, make_pipeline
 def sample_profile():
     return {**{k: float(v[1]) for k, v in NUMERIC.items()},
             **{k: next(iter(v.values())) for k, v in CATEGORIES.items()}}
+
+
+@pytest.fixture
+def clean_households():
+    """Synthetic inputs test split/imputation behavior, not model accuracy."""
+    rows = []
+    for i in range(400):
+        row = {"DOEID": i, "KWH": 5000. + 30 * i, "NWEIGHT": 1.,
+               **{k: 1. for k in REPLICATES},
+               **{k: v[1] for k, v in NUMERIC.items()},
+               **{k: next(iter(v)) for k, v in CATEGORIES.items()}}
+        row.update(TOTSQFT_EN=600 + 10 * i, TYPEHUQ=2 + i % 2,
+                   REGIONC="NORTHEAST" if i % 4 < 2 else "SOUTH")
+        rows.append(row)
+    return clean_records(pd.DataFrame(rows))
 
 
 def test_predictor_allowlist_cannot_leak_target_or_costs():
@@ -28,8 +43,8 @@ def test_special_equipment_code_is_not_treated_as_a_number():
     assert pd.isna(clean.NUMFRIG.iloc[0])
 
 
-def test_partitions_are_disjoint_reproducible_and_complete():
-    df = load_data()
+def test_partitions_are_disjoint_reproducible_and_complete(clean_households):
+    df = clean_households
     a, b = partition(df), partition(df)
     ids = [set(v.DOEID) for v in a.values()]
     assert sum(map(len, ids)) == len(set.union(*ids)) == len(df)
@@ -46,8 +61,8 @@ def test_survey_weighted_mean_and_replicate_se():
     assert result.sample_households == 2
 
 
-def test_training_imputer_does_not_learn_from_test_inputs():
-    df = load_data().iloc[:20].copy()
+def test_training_imputer_does_not_learn_from_test_inputs(clean_households):
+    df = clean_households.iloc[:20].copy()
     df.loc[df.index[0], "TOTSQFT_EN"] = np.nan
     pipeline = make_pipeline(dict(n_estimators=2, max_depth=2, learning_rate=.1))
     pipeline.fit(df[FEATURES], df.KWH)

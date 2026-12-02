@@ -1,0 +1,60 @@
+$ node scripts/verify.mjs && node scripts/verify-contracts.mjs && node scripts/verify-final.mjs && node --test tests/api.test.mjs && node --test tests/household-evidence.test.mjs
+{
+  "status": "passed",
+  "python_parity_cases": 3366,
+  "unsupported_groups_checked": 408,
+  "state_month_test_rows": 1632,
+  "snapshot_schema_validated": 3,
+  "recomputed_pooled_r2": 0.9902358247446271,
+  "household_rows_exported": 0
+}
+{
+  "status": "passed",
+  "corrupt_snapshot_cases_rejected": 24,
+  "duplicate_lookup_rejected": true,
+  "calculation_trace_checked": true,
+  "size_band_behavior_checked": true
+}
+Passed independent profiles, invalid-input suppression, report consistency, and missing/corrupt snapshot fallback.
+✔ GET and POST exactly match the website calculation and disclose provenance (24.279333ms)
+✔ all supported state/type/band requests preserve website parity (103.926833ms)
+✔ options and health expose supported months and data freshness (0.357084ms)
+✔ OpenAPI is returned and requires all four inputs (0.198708ms)
+✔ reject state (0.135083ms)
+✔ reject month (0.105541ms)
+✔ reject area (0.078625ms)
+✔ reject number as string (0.069708ms)
+✔ reject type (0.094625ms)
+✔ reject boolean (0.1235ms)
+✔ reject unknown field (0.082792ms)
+✔ missing fields, null and arrays rejected (0.166041ms)
+✔ duplicate GET inputs rejected (0.133292ms)
+✔ unsupported survey groups return evidence without estimate (0.377125ms)
+✔ malformed JSON rejected safely (0.093083ms)
+✔ wrong content type rejected (0.117625ms)
+✔ oversize streamed body without length rejected (0.268917ms)
+✔ CORS preflight and method allow list (0.185541ms)
+✔ unknown API routes produce JSON 404 (0.071708ms)
+✔ invalid active snapshot uses a labelled valid fallback (5.774083ms)
+✔ both invalid snapshots return 503 without an estimate (0.128375ms)
+✔ requests do not mutate shared data (11.2285ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 231.247958
+✔ real evidence contains a matched baseline for all five home types (0.673958ms)
+✔ missing or corrupt evidence does not invalidate a usable forecast (0.365792ms)
+✔ no partial, duplicated, nonfinite or mismatched-count evidence is shown (0.899958ms)
+✔ unavailable evidence replaces stale displayed numbers with a clear notice (22.813875ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 82.68825

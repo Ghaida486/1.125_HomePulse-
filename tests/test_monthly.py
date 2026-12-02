@@ -7,6 +7,8 @@ from homepulse.monthly import DATABASE, ROOT, load_store, size_band, estimate_ho
 
 @pytest.fixture(scope="module")
 def store():
+    if not DATABASE.exists():
+        pytest.skip("Historical Streamlit integration requires the generated monthly SQLite; see docs/setup.md section 6")
     return load_store(DATABASE)
 
 def test_size_boundaries_and_invalid_values():

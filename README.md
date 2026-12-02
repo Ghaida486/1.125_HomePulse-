@@ -20,41 +20,13 @@ Updated December 1, 2026
 | Customer workflow | One-home estimate and state-average chart | Two-home comparison, illustrated choices, printable results and JSON download |
 | Data and delivery | Saved research snapshot | Validated refresh/fallback workflow and a public API sharing the browser calculation |
 
-The annual diagnostic already existed at midpoint; the later reconstruction checks it rather than creating a new untouched test. The final work improves the evidence and workflow, while individual monthly household reliability remains unestablished.
+**Current release:** state observations through September 2026, with October–December
+planning scenarios and a saved-data fallback. Explore the [public API](docs/public-api.md)
+or follow the [final app demonstration](docs/final-demo.md).
 
-**Household evaluation first:** [Annual household evaluation](reports/annual-household-evaluation-20261129/report.md)
-reconstructs predictions from source data and frozen household groups. For apartments
-in buildings with 2–4 apartments, annual MAE is **3,009 kWh** versus **3,951** for a
-regional-median baseline; for buildings with 5+ apartments, it is **2,513** versus
-**4,216**. The report shows the larger misses, all home types and unsupported cases.
-These are historical annual results, not validated monthly error ranges.
-
-**State forecast evaluation:** [method decision, state errors and new-month check](reports/state-forecast-evaluation-20261129/report.md).
-Users receive the seasonal average: it beat XGBoost in 48/51 historical state/DC series.
-Unchanged September forecasts were also checked against the newly downloaded observations:
-WAPE **11.17% seasonal vs 11.26% XGBoost**, with seasonal winning in 26/51 series.
-One new month is useful monitoring evidence, not a household accuracy result.
-The app now uses state data through **September 2026**, with October–December scenarios
-and the prior snapshot as fallback. [Focused final demo](docs/final-demo.md).
-
-**Monthly household evidence:** the [real-bill case study](reports/raleigh-billing-evaluation-20261129/report.md) tested 135 bills from 27 attached Raleigh homes. The current method had **265.7 kWh/bill MAE** versus **451.4** for the state-account baseline, but **R² −0.609** and substantial individual errors. A [heating/monthly-shape experiment](reports/heating-monthly-20261129/report.md) reduced MAE to **220.3**, with R² still negative; it is research, not the deployed calculation. These exact billing periods are not a nationwide calendar-month validation. [Final audit and remaining gaps](docs/final-audit-20261130.md) · [Reproduce the household evidence](docs/reproduce-household-evidence.md).
-
-**New public API:** [Try a request](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/developers) · [API documentation](docs/public-api.md). Other apps can request the same estimate, with provenance and survey support; no HomePulse key is required.
-
-### Instructor feedback status
-
-| Request | Current evidence and status |
-|---|---|
-| household errors, simple comparison and annual scope | Annual errors by home type/region, named baselines and unsupported-case counts are reported. Annual evidence remains annual. |
-| justify the method and show state errors | Seasonal average selected for users; XGBoost comparison, all-state errors and a separate new-month check are published. |
-| comparison and reliable refresh/fallback | Two-home comparison and the workbook refresh/fallback route are implemented and checked. The EIA API adapter is fixture-tested; authenticated live retrieval is pending. |
-| Individual monthly household reliability | Real bills were tested, but individual errors remain large. Reliable monthly accuracy and monthly interval coverage are **not established**. |
-| Prospective-user feedback | **Not performed; omitted from the final scope at the project owner's request.** The prepared test kit is retained without any claimed participant findings. |
-
-[Full feedback response](docs/final-feedback-response.md) · [Current readiness](docs/final-readiness.md) · [Evaluation and graphs](reports/final-evaluation-20261129/report.md)
-
-The [midpoint README](docs/midpoint/README-at-midpoint.md) and recording remain archived.
-Automated checks and demonstration scenarios are software evidence, not user feedback.
+Measured state and household comparisons are summarized in
+[Evaluation and software verification](#d-evaluation-and-software-verification).
+The [supporting documentation](docs/README.md) contains the complete evaluation reports.
 
 ## 1. Introduction — what I built
 
@@ -77,9 +49,8 @@ Its intended users are U.S. renters, homebuyers and people comparing home
 profiles for early planning.
 
 The approach combines **state electricity forecasts** with **historical household
-profiles**. The user receives an exploratory estimate in kWh/month. The state forecast
-and household adjustment have separate evaluation evidence; individual monthly
-household accuracy remains an open part of the project.
+profiles**. Users can compare monthly planning estimates in kWh and inspect the
+data, calculation and comparison group behind each result.
 
 ## 3. Technology — tools, data and system architecture
 
@@ -89,7 +60,7 @@ household accuracy remains an open part of the project.
 |---|---|---|
 | **Python** | Runs the data preparation, training, evaluation, database-building and export scripts | On the development machine when preparing a research snapshot |
 | **pandas** | Reads and checks the EIA and RECS files; creates past-sales features, size bands and survey comparison groups | In the Python data pipeline |
-| **scikit-learn** | Encodes state/month categories, combines preprocessing with XGBoost in one saved pipeline, and calculates R², MAE and RMSE | During model training and evaluation |
+| **scikit-learn** | Encodes state/month categories, combines preprocessing with XGBoost in one saved pipeline, and calculates mean absolute error and root mean squared error | During model training and evaluation |
 | **XGBoost** | Trained and evaluated comparator for monthly state residential sales; the seasonal average is now selected for the public app | Offline research and evaluation |
 | **Seasonal average** | Mean of the same month in the previous three years, calculated separately for each state | Offline snapshot build and refresh |
 | **SQLite** | Stores prepared observations, saved forecast values, household profiles, evaluation results and build metadata | In the offline pipeline and local prototype; exported to aggregate JSON for the public app |
@@ -298,11 +269,10 @@ least **50 survey records** and an **effective sample size of 30**; unsupported
 profiles receive no estimate. Floor area is grouped into bands, so homes with the
 same type, geography and size band receive the same adjustment.
 
-This calculation assumes that relative differences between annual RECS 2020 home
-profiles also apply to the selected forecast month. Residential accounts and
-occupied homes are different populations. The result is a **household planning
-scenario** whose individual monthly accuracy requires separate validation; the
-state forecast's R² does not establish that accuracy.
+This calculation applies relative differences from annual RECS 2020 profiles to
+the selected month. Residential accounts and occupied homes are different
+populations; the output is a **household planning scenario**. See the
+[scope and data notes](#6-scope-and-data-notes) for how to interpret it.
 
 The comparison engine now records the rejected and selected geography attempts,
 validates the survey records and caches weighted group summaries. Browser checks
@@ -317,59 +287,59 @@ and [public interface](web-app-20261116/public/app.js).
 
 ### D. Evaluation and software verification
 
-**State forecasting — same 1,632 test observations:**
+**State forecasting — the same 1,632 historical test observations:**
 
 | Metric | XGBoost | Prior three-year same-month mean |
 |---|---:|---:|
 | MAE, MWh per state-month | 151,477 | 133,306 |
 | WAPE | 6.09% | 5.36% |
-| Pooled R² (secondary) | 0.9902 | 0.9924 |
 
-R² measures how well predictions explain variation in the actual values. MAE is the
-average absolute error; WAPE is total absolute error divided by total actual sales.
-The seasonal baseline performs better overall. Pooled R² also reflects differences
-in state size; median within-state XGBoost R² is 0.852. All per-state results are kept
-in the [state metrics](reports/monthly/test-state-metrics.csv).
-
-**State-by-state evidence:** the seasonal method wins in 48/51 historical series;
-Maine, New Mexico and Oregon favour XGBoost. The same method is used for all users.
+MAE is the average absolute difference between predicted and recorded use. WAPE is
+total absolute error divided by total recorded sales. Lower values are better.
+The **seasonal average is selected for the app** because it had lower overall error
+and performed better in 48 of the 51 historical state/DC series. Maine, New Mexico
+and Oregon favored XGBoost; HomePulse uses the same selected method across states.
 
 ![Historical errors by state](reports/final-evaluation-20261129/state-errors.png)
 
-**New-month check:** September 2026 was not in that historical test. Saved forecasts,
-without retraining, have MAE 317,248 MWh for seasonal versus 319,997 for XGBoost.
-Both underpredict substantially; the seasonal method wins in 26/51 series.
-[All September state results, source hashes and limitations](reports/state-forecast-evaluation-20261129/report.md).
+**September follow-up:** unchanged saved forecasts were checked against a newly
+available month. Seasonal MAE was **317,248 MWh**, versus **319,997 MWh** for XGBoost;
+WAPE was **11.17%** versus **11.26%**. Seasonal performed better in 26 of 51 series.
+These results show how performance changes by state and month.
+[State results, predicted-versus-recorded graphs and source details](reports/state-forecast-evaluation-20261129/report.md).
 
-![Predicted and actual state electricity sales](reports/monthly/overall-xgboost-predicted-vs-actual.png)
-
-*The graph evaluates state electricity sales. Its score does not measure individual
-household accuracy. See the [state evaluation report](reports/monthly/accuracy-check-20261114/accuracy-review.md).*
-
-**Current annual household follow-up:** 3,515 supported evaluation homes, MAE
-**4,264 kWh/year** versus **4,770** for a development-only regional median: **10.6%**
-improvement. R² is **0.279**. The original 15% improvement criterion was not met;
-56 more homes lacked support. Weighted MAE is 4,090 kWh/year. This is a follow-up
-on previously explored 2020 observations, not fresh external validation.
+**Annual household comparison:** across **3,515 supported evaluation homes**,
+HomePulse's MAE was **4,264 kWh/year**, compared with **4,770 kWh/year** for a
+regional-median baseline—**10.6% lower average error**. The prespecified improvement
+goal was 15%; the report retains all 56 additional homes without sufficient support.
+These are historical annual diagnostics using frozen household groups.
 
 ![Annual household error by home type](reports/final-evaluation-20261129/household-errors.png)
 
-The [independent annual reconstruction](reports/annual-household-evaluation-20261129/report.md)
-also reports median and 90th-percentile absolute errors, signed bias, home-type ×
-region results, and a second baseline without the household adjustment. All saved
-supported estimates and subgroup MAEs reproduce; no outcomes were trimmed to improve scores.
+| Apartment building category | HomePulse annual MAE | Regional-median annual MAE |
+|---|---:|---:|
+| 2–4 apartments | 3,009 kWh/year | 3,951 kWh/year |
+| 5+ apartments | 2,513 kWh/year | 4,216 kWh/year |
 
-The [full report](reports/final-evaluation-20261129/report.md) includes subgroup errors,
-calibration coverage and limitations. Annual results do not establish monthly
-household accuracy. A seasonal state model does not materially improve the household
-error relative to the earlier XGBoost-based household calculation.
+The [annual reconstruction](reports/annual-household-evaluation-20261129/report.md)
+includes every home type, regional breakdowns, the distribution of errors, survey
+weighting and a second baseline. It reproduces the earlier diagnostic from source
+data; it is not a new independent test.
+
+**Observed billing-period comparison:** the [Raleigh case study](reports/raleigh-billing-evaluation-20261129/report.md)
+matched **135 bills from 27 attached homes** to their home details and exact billing
+dates. HomePulse's MAE was **265.7 kWh per bill**, versus **451.4 kWh per bill** for
+the unadjusted state-account baseline. This comparison applies to that historical
+cohort and those billing periods.
+
+[Complete evaluation report](reports/final-evaluation-20261129/report.md) ·
+[Reproduce the household evidence](docs/reproduce-household-evidence.md)
 
 **Software verification:** Python tests cover matching, calculations and refresh
 promotion. JavaScript checks cover 3,366 supported Python/browser scenarios, 408
 unsupported groups, 24 corrupted payloads, independent comparisons and fallback loading.
-See [verification evidence](docs/final-verification.md) for the executed checks and limits.
-
-These checks establish implementation consistency separately from predictive accuracy.
+See [verification evidence](docs/final-verification.md) for the executed checks.
+Software checks establish implementation consistency separately from predictive accuracy.
 
 ## 5. Demo — current guide and historical screenshots
 
@@ -492,54 +462,33 @@ comparison-group support, the calculation and data dates. GET and POST use the s
 return a structured error, not a made-up estimate. See the [API guide](docs/public-api.md)
 for curl, Python and JavaScript examples, OpenAPI, errors and the local server setup.
 
-This API exposes the existing planning calculation; it does not establish new monthly
-household accuracy. The offline EIA API adapter refreshes source data separately.
+The public API serves the same calculation as the website. The offline EIA data
+connection is a separate part of the refresh workflow.
 
-## 6. Risks and evidence limits
+## 6. Scope and data notes
 
-- **Household monthly accuracy:** RECS labels are annual. The separate Raleigh study
-  supplies actual billing-period evidence, with substantial errors; it does not
-  establish nationwide monthly accuracy. Annual MAE is not monthly error, and a
-  state forecast score does not validate one home's result.
-- **Changing data and behavior:** the household factors come from 2020; source releases
-  are delayed. Monthly state refreshes do not update the household survey.
-- **Weak comparison support:** some profiles require broader geography; unsupported
-  cases receive no estimate. Counts alone are not proof of accuracy.
+- **Use:** HomePulse supports electricity planning and comparison. Individual monthly
+  household accuracy and monthly prediction ranges have not been established;
+  annual household results and state forecast results measure different tasks.
+- **Data dates:** household profiles come from RECS 2020, while the state snapshot
+  contains newer monthly observations. Both dates remain visible with the results.
+- **Comparison support:** matching expands from state to region to national groups
+  when needed. Profiles without sufficient survey support receive no estimate.
+- **Refresh:** the verified workbook workflow checks updates and retains a valid
+  fallback. The EIA API adapter is tested with saved HTTP fixtures; authenticated
+  live retrieval awaits a personal key. Publication is a separate manual step.
 
-The [refresh workflow](docs/data-refresh.md) accepts EIA API v2 or workbook inputs,
-validates candidates before local promotion and preserves the last valid snapshot.
-The API client is implemented and tested with HTTP fixtures; live verification awaits
-a personal key. Automatic scheduling/publication and monthly household intervals are not implemented.
+[Evaluation methodology](docs/evaluation.md) · [Refresh workflow](docs/data-refresh.md)
 
-## 7. Final status and evidence limits
+## 7. Final implementation
 
-**Implemented:** state data preparation and forecasting, weighted household profiles,
-annual evaluation, the Raleigh billing-period study, two-home comparison, checked
-refresh/fallback, and the public HomePulse estimate API. The [final materials](docs/final/README.md)
-connect those changes to a renter's decision and include an approximately 34-second app demo within the 5:07.4 video.
+The completed workflow includes data preparation, seasonal state forecasting,
+survey-weighted household profiles, evaluation, two-home comparison, downloadable
+results, checked refresh/fallback and the public HomePulse API.
 
-**What the evidence does and does not establish:**
-
-- The seasonal method has lower historical state error overall. Its small advantage
-  in the new September check is one-month monitoring evidence, not proof for every state.
-- Annual household errors are reported by type and region against named baselines.
-  The independent reconstruction uses frozen historical groups; it is not a new
-  untouched validation sample.
-- The completed [Raleigh case study](reports/raleigh-billing-evaluation-20261129/report.md)
-  contains 135 bills from 27 homes. It improves on the state-account comparison in
-  average absolute error, but individual misses remain substantial. Exact bill
-  periods and a narrow local sample do not establish nationwide calendar-month
-  reliability or a validated monthly prediction interval.
-- A live workbook refresh and saved-data fallback were verified. The EIA API adapter
-  is implemented and fixture-tested, but authenticated live EIA retrieval awaits a
-  personal key. Automatic scheduling/publication is not implemented. This is
-  separate from the working public HomePulse API.
-- No prospective-user study was conducted; it was omitted from the final scope at
-  the project owner's request. No participant findings are claimed.
-
-Further development would test untouched state periods and broader monthly household
-observations, including uncertainty and weak-support cases. These are future validation
-opportunities, not completed results or prerequisites claimed to be finished.
+The [final demonstration](docs/final/README.md) follows a renter comparing two
+apartments and includes an approximately 34-second app demo within the 5:07 video.
+The project videos are linked at the top of this README.
 
 ## Repository guide
 

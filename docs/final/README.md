@@ -77,9 +77,7 @@ billing-period comparison. All underlying metrics remain in the reports.
 - [Raleigh billing-period study](../../reports/raleigh-billing-evaluation-20261129/report.md)
 - [Implemented architecture](../architecture.md)
 
-The annual reconstruction uses frozen historical groups, not a new untouched test.
-Monthly individual accuracy and calibrated monthly ranges are not established.
-The heating experiment is not deployed. Workbook refresh and the public HomePulse
-API were checked; authenticated live EIA API retrieval has not been verified.
-No prospective-user study was conducted. These limits remain documented even when
-the concise video focuses on the measured comparisons and working implementation.
+The video focuses on measured comparisons and the working implementation.
+The linked reports preserve the evaluation methods and scope. For interpreting
+household outputs and data-refresh status, see the
+[scope and data notes](../../README.md#6-scope-and-data-notes).

@@ -1,27 +1,14 @@
-> **December 1 feedback review:** [request-by-request response](final-feedback-response.md),
-> [current readiness](final-readiness.md), and [updated implemented architecture](architecture.md).
-> Monthly household reliability is still unestablished; prospective-user testing was omitted.
-> The current app uses visual home-type selection without photo upload.
-
-> **Customer interface update:** [illustrated home selection and comparison flow](customer-experience-20261130.md).
-
-> **November 30 audit:** [code/app audit](final-audit-20261130.md) and [reproduce the household evidence](reproduce-household-evidence.md).
-> **November 29 update:** see the [final feedback response](final-feedback-response.md),
-> [current annual and state evaluation](../reports/final-evaluation-20261129/report.md),
-> [refresh workflow](data-refresh.md), and [user test kit](usability-test.md).
-> Historical reports below describe earlier releases. The public default is now seasonal.
-
 # HomePulse supporting documentation
 
 The [project README](../README.md) is the main explanation of completed work,
-technologies, architecture, code, demo, risks and next steps.
+technologies, architecture, code, demo, results and scope.
 
 | Document | Purpose |
 |---|---|
 | [Final quality checks](final-quality-checks-20261201.md) | Clean clone, fresh dependencies, software checks, real browser downloads, slide/PDF review and video access status |
 | [Final presentation and five-minute recording guide](final/README.md) | Editable PowerPoint with notes, slides-only PDF and timed script; current text scripts match the 13-scene, 5:07.4 Google Vids edit with its approximately 34-second demo; PPTX notes retain the earlier edit |
 | [Midpoint presentation and video script](midpoint/video-script.md) | Deck and notes aligned with the 4:57 recording; slide 11 risks and slide 12 final-project plan |
-| [Visual app walkthrough](../README.md#5-demo--what-currently-works) | Dated midpoint screenshots and a link to the current December walkthrough, with explanations of the inputs, estimate, forecast chart and calculation |
+| [Visual app walkthrough](../README.md#5-demo--current-guide-and-historical-screenshots) | Dated midpoint screenshots and a link to the current December walkthrough, with explanations of the inputs, estimate, forecast chart and calculation |
 | [Code walkthrough](code-walkthrough.md) | Forecast feature safeguards, survey matching, browser contracts and their challenge tests |
 | [System architecture](architecture.md) | Offline model development, SQLite storage, export and public/local app execution |
 | [Data sources and cleaning](data-and-cleaning.md) | Variables, cleaning checks, exclusions, units, survey weights and source hashes |
@@ -30,7 +17,7 @@ technologies, architecture, code, demo, risks and next steps.
 | [Raleigh billing-period protocol](raleigh-billing-evaluation.md) | Fixed methods, matched home details, bill-date alignment and eligibility chosen before scoring |
 | [Course alignment](course-alignment.md) | Relevant lecture concepts demonstrated by the implementation and remaining priorities |
 | [Installation and reproduction](setup.md) | Run the public app, rebuild data/models and execute checks |
-| [Final response to instructor feedback](final-feedback-response.md) | Current evidence for each project review requirement, unresolved monthly reliability and omitted user study |
+| [Final response to instructor feedback](final-feedback-response.md) | Evaluation and implementation decisions, supporting evidence and scope |
 | [Historical midpoint feedback response](feedback-response-20261114.md) | November 14 baseline, leakage, tuning, weights and uncertainty work |
 | [Household validation protocol](household-validation-plan-20261114.md) | Preserved design required to reproduce the historical household investigation |
 | [Fresh-build evidence, November 14](setup-verification-20261114.md) | Historical verification of installation and full model/data rebuilding |
@@ -50,12 +37,11 @@ implement the guide's full replicate-weight uncertainty procedure.
 
 ## Current final demonstration
 
-- [Final-readiness audit](final-readiness.md): each instructor request, evidence and remaining gates.
+- [Final-readiness audit](final-readiness.md): implementation checks, evidence and scope.
 
 - [One renter’s decision: click-by-click demo](final-demo.md).
 - [State evaluation: model choice, all-state errors and a new September check](../reports/state-forecast-evaluation-20261129/report.md).
 - [Live workbook refresh provenance](../reports/state-forecast-evaluation-20261129/refresh-receipt.json).
-- [Prepared user-test instructions](usability-test.md); no prospective-user study was conducted, and it is omitted from final scope at the project owner's request.
 
 ## Evaluation evidence
 

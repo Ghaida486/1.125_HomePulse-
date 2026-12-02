@@ -6,8 +6,10 @@ Updated December 1, 2026
 
 [Open the working app](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/) · [Installation and reproduction](docs/setup.md) · [Detailed architecture](docs/architecture.md) · [Supporting documents](docs/README.md)
 
+**[Watch the final project video (5:07)](https://www.youtube.com/watch?v=qIKdxZ_m0xw)** — includes the app demonstration.
+
 **Final presentation:** [PowerPoint with speaker notes](docs/final/HomePulse_Deliverable_3_Final.pptx) · [Slides-only PDF](docs/final/HomePulse_Deliverable_3_Final.pdf) · [Timed narration and demo clicks](docs/final/HomePulse_Final_5_Minute_Script.txt) · [Narration only for Google Vids](docs/final/HomePulse_Google_Vids_Narration.txt).
-The final Google Vids edit is **5:07.4 total, including the approximately 34-second app demo at 4:04.4–4:38.0**, with 13 scenes. [Owner’s working video — currently private](https://docs.google.com/videos/d/1aq-23Ld7-bhldFLY1AtbsLngm-fU-iVIBPQoPTloxsI/edit). Export it or grant viewing access before submitting; the YouTube recording below is the midpoint. [Final quality checks](docs/final-quality-checks-20261201.md) record the clean installation, tests, exports and access check.
+The final Google Vids edit is **5:07.4 total, including the approximately 34-second app demo at 4:04.4–4:38.0**, with 13 scenes. [Watch the final recording on YouTube](https://www.youtube.com/watch?v=qIKdxZ_m0xw). The separate recording below is clearly labeled as the midpoint check-in. [Final quality checks](docs/final-quality-checks-20261201.md) record the clean installation, tests, exports and access check.
 
 **Latest video revision:** the demo now follows **choose → compare → download**, with Maya
 in a reserved corner, short screen crossfades and smoother scene transitions. The
@@ -553,8 +555,8 @@ connect those changes to a renter's decision and include an approximately 34-sec
 
 **Final video handoff:** the [synchronized script](docs/final/HomePulse_Final_5_Minute_Script.txt)
 matches 13 scenes and the 5:07.4 Google Vids edit. Scene 11 contains the app demo
-from approximately 4:04.4 to 4:38.0. The editor is currently private; export or share viewing access
-for submission. The existing YouTube link is the midpoint video.
+from approximately 4:04.4 to 4:38.0. [Watch the final submission video](https://www.youtube.com/watch?v=qIKdxZ_m0xw).
+The earlier YouTube recording remains separately labeled as the midpoint check-in.
 
 Further development would test untouched state periods and broader monthly household
 observations, including uncertainty and weak-support cases. These are future validation

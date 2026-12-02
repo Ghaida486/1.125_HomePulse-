@@ -1,5 +1,5 @@
 STORY VERSION
-Google Vids runtime verified December 1, 2026: 5 minutes 20.1 seconds, including the app demo.
+Google Vids runtime verified December 1, 2026: 5 minutes 7.4 seconds, including the app demo.
 13 scenes. The editor is currently private; export or grant viewing access before submission.
 Maya is a fictional renter portrayed by a built-in AI avatar, not a real customer testimonial. Avatar dialogue: scenes 2, 11 and 13. Ghaida project narration: scenes 1, 3–10 and 12.
 
@@ -31,13 +31,13 @@ SCENE 9
 The seasonal method had lower historical error: five point three six percent, compared with six point zero nine for XGBoost. It performed better in forty-eight of fifty-one state-level areas, so I selected it for the app. September’s follow-up showed higher errors for both methods, with differences across states. I evaluate household estimates separately because state performance measures a different task.
 
 SCENE 10
-I tested annual estimates on households kept out of the calculation. For apartments in buildings with five or more units, average error was two thousand five hundred thirteen kilowatt-hours per year, versus four thousand two hundred sixteen for the regional-median baseline. Separately, across one hundred thirty-five bills from twenty-seven Raleigh homes, average error was two hundred sixty-six kilowatt-hours per billing period, versus four hundred fifty-one using the state average alone. That is forty-one percent lower error in this test. HomePulse presents approximate planning estimates alongside their comparison evidence. Let's see Maya compare two apartments.
+I tested annual estimates on households kept out of the calculation. For apartments in buildings with five or more units, average error was two thousand five hundred thirteen kilowatt-hours per year, versus four thousand two hundred sixteen for the regional-median baseline. Separately, across one hundred thirty-five bills from twenty-seven Raleigh homes, average error was two hundred sixty-six kilowatt-hours per billing period, versus four hundred fifty-one using the state average alone. That is forty-one percent lower error in this test. Now let's follow Maya through three steps: choose a home, compare the second apartment, and download the results.
 
 SCENE 11
-I select Massachusetts, December, and an apartment in a 5-plus unit building. At 1,000 square feet, the estimate is 429 kilowatt-hours, using 149 Northeast homes. At 1,800 square feet, it is 519, using 91 U.S. homes. I compare the two profiles, check their survey support, and download the results. These are planning estimates, not guaranteed bills.
+Let's compare two apartments. I choose Massachusetts, December, and a building with five or more apartments. For my own unit, I enter one thousand square feet. HomePulse shows four hundred twenty-nine kilowatt-hours. I check the survey support, then add a second home at eighteen hundred square feet. It shows five hundred nineteen. I compare both homes and download the results.
 
 SCENE 12
 Each data update passes checks for dates, units and coverage before becoming a release. The workflow archives the data and keeps a valid fallback, so the app can continue using a checked snapshot. The public HomePulse API lets other applications request the same calculation and comparison evidence as the website.
 
 SCENE 13
-Now I can compare both apartments and see what supports each number. These are planning estimates, so I'd still ask the landlord about actual bills. HomePulse gives me a starting point for that conversation.
+Now I can compare both apartments, see the data behind each number, and save the results. HomePulse helps me ask better questions before signing a lease.

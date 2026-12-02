@@ -1,6 +1,6 @@
 # Final demo: one renter, two apartments
 
-**Current video:** [final deck and synchronized script](final/README.md), **5:20.1 including the approximately 46-second demo at 4:02.6–4:48.1**. Use scene/slide 11. The fuller walkthrough below is reference material, not additional video time.
+**Current video:** [final deck and synchronized script](final/README.md), **5:07.4 including the approximately 34-second demo at 4:04.4–4:38.0**. Use scene/slide 11. The edited app captures use short crossfades and a three-step guide, with Maya in a reserved corner. Text scripts reflect the latest narration; PPTX notes retain the earlier edit. The fuller walkthrough below is reference material, not additional video time.
 
 Use the [public HomePulse app](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/).
 This is a **demonstration scenario**, not a real user study. Numbers below refer to

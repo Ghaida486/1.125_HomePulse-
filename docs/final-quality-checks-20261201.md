@@ -59,7 +59,15 @@ The native print dialog was not verified in this run: the browser-control action
 timed out. The download route was verified; the final video uses that route.
 These checks are an engineering walkthrough, not prospective-user feedback.
 
-## Presentation, PDF and video
+## Presentation, PDF and video — initial verification snapshot
+
+**Later video revision:** the Google Vids editor was subsequently verified at
+**5:07.4**, with a shorter, smoother demo and revised narration in scenes 10, 11
+and 13. The current [timing and text scripts](final/README.md) supersede the video
+timing below. The following checks and machine-readable receipt describe the
+earlier 5:20.1 revision; they have not been rewritten as new test results.
+The PPTX/PDF binaries and their earlier speaker notes were not regenerated in
+this README/script update. App code and measured results are unchanged.
 
 - The deck and script now contain **13 slides/scenes**, matching the final story:
   Ghaida's introduction, fictional renter Maya, problem, progress, data,

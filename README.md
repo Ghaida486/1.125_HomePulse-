@@ -7,7 +7,12 @@ Updated December 1, 2026
 [Open the working app](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/) · [Installation and reproduction](docs/setup.md) · [Detailed architecture](docs/architecture.md) · [Supporting documents](docs/README.md)
 
 **Final presentation:** [PowerPoint with speaker notes](docs/final/HomePulse_Deliverable_3_Final.pptx) · [Slides-only PDF](docs/final/HomePulse_Deliverable_3_Final.pdf) · [Timed narration and demo clicks](docs/final/HomePulse_Final_5_Minute_Script.txt) · [Narration only for Google Vids](docs/final/HomePulse_Google_Vids_Narration.txt).
-The final Google Vids edit is **5:20.1 total, including the approximately 46-second app demo at 4:02.6–4:48.1**, with 13 scenes. [Owner’s working video — currently private](https://docs.google.com/videos/d/1aq-23Ld7-bhldFLY1AtbsLngm-fU-iVIBPQoPTloxsI/edit). Export it or grant viewing access before submitting; the YouTube recording below is the midpoint. [Final quality checks](docs/final-quality-checks-20261201.md) record the clean installation, tests, exports and access check.
+The final Google Vids edit is **5:07.4 total, including the approximately 34-second app demo at 4:04.4–4:38.0**, with 13 scenes. [Owner’s working video — currently private](https://docs.google.com/videos/d/1aq-23Ld7-bhldFLY1AtbsLngm-fU-iVIBPQoPTloxsI/edit). Export it or grant viewing access before submitting; the YouTube recording below is the midpoint. [Final quality checks](docs/final-quality-checks-20261201.md) record the clean installation, tests, exports and access check.
+
+**Latest video revision:** the demo now follows **choose → compare → download**, with Maya
+in a reserved corner, short screen crossfades and smoother scene transitions. The
+linked text scripts contain the current narration; PPTX speaker notes retain the
+earlier edit. See the [current scene timing and demo guide](docs/final/README.md).
 
 ### What improved since the midpoint
 
@@ -525,7 +530,7 @@ a personal key. Automatic scheduling/publication and monthly household intervals
 **Implemented:** state data preparation and forecasting, weighted household profiles,
 annual evaluation, the Raleigh billing-period study, two-home comparison, checked
 refresh/fallback, and the public HomePulse estimate API. The [final materials](docs/final/README.md)
-connect those changes to a renter's decision and include an approximately 46-second app demo within the 5:20.1 video.
+connect those changes to a renter's decision and include an approximately 34-second app demo within the 5:07.4 video.
 
 **What the evidence does and does not establish:**
 
@@ -547,8 +552,8 @@ connect those changes to a renter's decision and include an approximately 46-sec
   the project owner's request. No participant findings are claimed.
 
 **Final video handoff:** the [synchronized script](docs/final/HomePulse_Final_5_Minute_Script.txt)
-matches 13 scenes and the 5:20.1 Google Vids edit. Scene 11 contains the app demo
-from 4:02.6 to 4:48.1. The editor is currently private; export or share viewing access
+matches 13 scenes and the 5:07.4 Google Vids edit. Scene 11 contains the app demo
+from approximately 4:04.4 to 4:38.0. The editor is currently private; export or share viewing access
 for submission. The existing YouTube link is the midpoint video.
 
 Further development would test untouched state periods and broader monthly household

@@ -6,15 +6,10 @@ Updated December 1, 2026
 
 [Open the working app](https://homepulse-energy-planner.aljuhanighaida.chatgpt.site/) · [Installation and reproduction](docs/setup.md) · [Detailed architecture](docs/architecture.md) · [Supporting documents](docs/README.md)
 
-**[Watch the final project video (5:07)](https://www.youtube.com/watch?v=qIKdxZ_m0xw)** — includes the app demonstration.
+### Project videos
 
-**Final presentation:** [PowerPoint with speaker notes](docs/final/HomePulse_Deliverable_3_Final.pptx) · [Slides-only PDF](docs/final/HomePulse_Deliverable_3_Final.pdf) · [Timed narration and demo clicks](docs/final/HomePulse_Final_5_Minute_Script.txt) · [Narration only for Google Vids](docs/final/HomePulse_Google_Vids_Narration.txt).
-The final Google Vids edit is **5:07.4 total, including the approximately 34-second app demo at 4:04.4–4:38.0**, with 13 scenes. [Watch the final recording on YouTube](https://www.youtube.com/watch?v=qIKdxZ_m0xw). The separate recording below is clearly labeled as the midpoint check-in. [Final quality checks](docs/final-quality-checks-20261201.md) record the clean installation, tests, exports and access check.
-
-**Latest video revision:** the demo now follows **choose → compare → download**, with Maya
-in a reserved corner, short screen crossfades and smoother scene transitions. The
-linked text scripts contain the current narration; PPTX speaker notes retain the
-earlier edit. See the [current scene timing and demo guide](docs/final/README.md).
+- [Midpoint check-in (4:57)](https://www.youtube.com/watch?v=nplYGP2KTqo)
+- [Final project demonstration (5:07)](https://www.youtube.com/watch?v=qIKdxZ_m0xw)
 
 ### What improved since the midpoint
 
@@ -60,15 +55,6 @@ and the prior snapshot as fallback. [Focused final demo](docs/final-demo.md).
 
 The [midpoint README](docs/midpoint/README-at-midpoint.md) and recording remain archived.
 Automated checks and demonstration scenarios are software evidence, not user feedback.
-
-**[Watch the midpoint check-in video (4:57)](https://www.youtube.com/watch?v=nplYGP2KTqo)**
-
-**Midpoint recording materials:** [PowerPoint with speaker notes](docs/midpoint/HomePulse_Deliverable_2_Final.pptx),
-[slides-only PDF](docs/midpoint/HomePulse_Deliverable_2_Final.pdf) and
-[4–5-minute script with live-demo cues](docs/midpoint/video-script.md).
-The recorded midpoint video runs **4:57**. The deck and supporting script are
-aligned with the recording, including the risks on slide 11 and next steps on slide 12.
-Speaker-note timings remain a 4:50 rehearsal guide, not exact video chapter timestamps.
 
 ## 1. Introduction — what I built
 
@@ -552,11 +538,6 @@ connect those changes to a renter's decision and include an approximately 34-sec
   separate from the working public HomePulse API.
 - No prospective-user study was conducted; it was omitted from the final scope at
   the project owner's request. No participant findings are claimed.
-
-**Final video handoff:** the [synchronized script](docs/final/HomePulse_Final_5_Minute_Script.txt)
-matches 13 scenes and the 5:07.4 Google Vids edit. Scene 11 contains the app demo
-from approximately 4:04.4 to 4:38.0. [Watch the final submission video](https://www.youtube.com/watch?v=qIKdxZ_m0xw).
-The earlier YouTube recording remains separately labeled as the midpoint check-in.
 
 Further development would test untouched state periods and broader monthly household
 observations, including uncertainty and weak-support cases. These are future validation

@@ -87,11 +87,15 @@ this README/script update. App code and measured results are unchanged.
 - The PDF is slides-only. Moving avatars and the app recording remain in Google
   Vids rather than being embedded in the PPTX/PDF. Maya is explicitly fictional.
 
-**Delivery action remains:** Google Vids showed **“Private to only me.”** Export
-the finished video or grant the instructors viewing access before submitting.
-The repository's existing YouTube video is the midpoint, not the final. This pass
-did not re-listen to the complete soundtrack, certify name pronunciation, or
-inspect a newly exported final MP4. The duration is the editor's displayed duration.
+**Delivery update — December 2, 2026:** The finished recording is available as the
+[final project video (5:07)](https://www.youtube.com/watch?v=qIKdxZ_m0xw).
+The [midpoint video](https://www.youtube.com/watch?v=nplYGP2KTqo) remains separately
+labeled. The final YouTube page was checked and shows an unlisted video with a
+5:07 duration. Google Vids is the private editing copy, not the submission link.
+
+The initial verification pass documented above did not re-listen to the complete
+soundtrack, certify name pronunciation, or inspect a newly exported final MP4.
+Its original duration was the editor's displayed duration at that time.
 
 ## Rubric coverage and evidence limits
 

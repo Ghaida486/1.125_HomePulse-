@@ -558,4 +558,4 @@ opportunities, not completed results or prerequisites claimed to be finished.
 The [file manifest](docs/github-upload-files.txt) lists the selected repository contents.
 The complete [architecture description](docs/architecture.md) explains storage,
 execution paths, units and model artifacts. [Final instructor feedback response](docs/final-feedback-response.md)
-connect the implementation evidence to the project review recommendations.
+connects the implementation evidence to the project review recommendations.
